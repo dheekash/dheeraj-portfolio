@@ -5,9 +5,9 @@ import { createContext, useContext, useEffect, useState } from "react";
 type Theme = "light" | "dark";
 
 /* Keeps <meta name="theme-color"> on the page background so browser chrome
-   matches the page: reads --paper (palette- and theme-aware), with the Midnight
+   matches the page: reads --paper (palette- and theme-aware), with the Void
    palette's values as a fallback. */
-const THEME_COLOR: Record<Theme, string> = { light: "#F5F7FD", dark: "#05060F" };
+const THEME_COLOR: Record<Theme, string> = { light: "#F7F8F8", dark: "#08090A" };
 
 function syncThemeColor(theme: Theme) {
   let tag = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');

@@ -26,9 +26,9 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "64px 72px",
-          background: "#05060F",
+          background: "#08090A",
           fontFamily: "system-ui, sans-serif",
-          color: "#D8ECF8",
+          color: "#FFFFFF",
           position: "relative",
         }}
       >
@@ -40,7 +40,7 @@ export default function OpengraphImage() {
             width: "720px",
             height: "620px",
             borderRadius: "50%",
-            background: "radial-gradient(circle, rgba(102, 58, 243,0.32) 0%, rgba(102, 58, 243,0) 70%)",
+            background: "radial-gradient(circle, rgba(208, 214, 224,0.10) 0%, rgba(208, 214, 224,0) 70%)",
             display: "flex",
           }}
         />
@@ -52,7 +52,7 @@ export default function OpengraphImage() {
             width: "520px",
             height: "520px",
             borderRadius: "50%",
-            background: "radial-gradient(circle, rgba(102, 58, 243,0.16) 0%, rgba(102, 58, 243,0) 70%)",
+            background: "radial-gradient(circle, rgba(208, 214, 224,0.06) 0%, rgba(208, 214, 224,0) 70%)",
             display: "flex",
           }}
         />
@@ -61,7 +61,7 @@ export default function OpengraphImage() {
           <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={LOGO_SRC} width={165} height={56} alt="" />
-            <div style={{ display: "flex", fontSize: "22px", color: "#A9B6CE" }}>{host}</div>
+            <div style={{ display: "flex", fontSize: "22px", color: "#B0B6C0" }}>{host}</div>
           </div>
           <div
             style={{
@@ -81,9 +81,9 @@ export default function OpengraphImage() {
 
         <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
           <div style={{ display: "flex", fontSize: "84px", fontWeight: 800, letterSpacing: "-3px", lineHeight: 1 }}>
-            Dheeraj Kashyap<span style={{ color: "#663AF3" }}>.</span>
+            Dheeraj Kashyap<span style={{ color: "#E4F222" }}>.</span>
           </div>
-          <div style={{ display: "flex", fontSize: "34px", color: "#A9B6CE", maxWidth: "980px", lineHeight: 1.3 }}>
+          <div style={{ display: "flex", fontSize: "34px", color: "#B0B6C0", maxWidth: "980px", lineHeight: 1.3 }}>
             BI &amp; Analytics Engineer building Power BI and Microsoft Fabric systems that cut reporting from hours to minutes.
           </div>
         </div>
@@ -98,14 +98,14 @@ export default function OpengraphImage() {
                 gap: "4px",
                 padding: "18px 22px",
                 borderRadius: "16px",
-                border: "1px solid rgba(186,215,247,0.12)",
-                background: "#0C0E1A",
+                border: "1px solid rgba(255,255,255,0.12)",
+                background: "#0F1011",
                 width: "300px",
               }}
             >
-              <div style={{ display: "flex", fontSize: "40px", fontWeight: 800, color: "#B6D9FC", letterSpacing: "-1px" }}>{r.value}</div>
-              <div style={{ display: "flex", fontSize: "20px", color: "#D8ECF8" }}>{r.label}</div>
-              <div style={{ display: "flex", fontSize: "17px", color: "#A9B6CE" }}>{r.from}</div>
+              <div style={{ display: "flex", fontSize: "40px", fontWeight: 800, color: "#D0D6E0", letterSpacing: "-1px" }}>{r.value}</div>
+              <div style={{ display: "flex", fontSize: "20px", color: "#FFFFFF" }}>{r.label}</div>
+              <div style={{ display: "flex", fontSize: "17px", color: "#B0B6C0" }}>{r.from}</div>
             </div>
           ))}
         </div>

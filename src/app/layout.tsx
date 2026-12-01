@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, Inter, Manrope, Space_Grotesk } from "next/font/google";
+import { IBM_Plex_Mono, Inter } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
@@ -17,29 +17,13 @@ const isoMonth = (earned: string) => {
 };
 import "./globals.css";
 
-/* Three roles, three faces:
-   Manrope        your name and headings
-   Inter          body text, navigation and buttons
-   IBM Plex Mono  small technical labels and figures */
-const manrope = Manrope({
-  subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
-  variable: "--font-manrope",
-  display: "swap",
-});
-
+/* Two faces:
+   Inter          headings, body text, navigation and buttons (variable weight)
+   IBM Plex Mono  small technical labels and figures (the free stand-in for
+                  the style reference's monospace) */
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
-  display: "swap",
-});
-
-/* Headings and figures: Space Grotesk, the free stand-in for the style
-   reference's display face. */
-const grotesk = Space_Grotesk({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-grotesk",
   display: "swap",
 });
 
@@ -56,7 +40,7 @@ const siteUrl = SITE_URL;
    Dark is the default theme; ThemeProvider keeps this in sync when the
    visitor switches. */
 export const viewport: Viewport = {
-  themeColor: "#05060F",
+  themeColor: "#08090A",
 };
 
 export const metadata: Metadata = {
@@ -169,12 +153,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-palette="midnight"
+      data-palette="void"
       suppressHydrationWarning
-      className={`dark ${manrope.variable} ${inter.variable} ${plexMono.variable} ${grotesk.variable}`}
+      className={`dark ${inter.variable} ${plexMono.variable}`}
     >
       <head>
-        {/* Dark is the default (set on <html>, with the Midnight palette).
+        {/* Dark is the default (set on <html>, with the Void palette).
             Light is applied before paint only when the visitor chose it on
             an earlier visit. */}
         <script
