@@ -4,6 +4,8 @@ import { Mark } from "@/components/common/Mark";
 import { caseStudies } from "@/data/work";
 import { layers } from "@/data/skills";
 
+const toolCount = new Set(layers.flatMap((l) => l.items)).size;
+
 /* Each card links to a case study that used its tools: the one sharing the
    most of them, preferring featured studies and ones no earlier card took. */
 const ordered = [...caseStudies.filter((s) => s.featured), ...caseStudies.filter((s) => !s.featured)];
@@ -24,9 +26,11 @@ export function Technologies() {
     <section id="skills" className="section sx" aria-labelledby="skills-title">
       <div className="container">
         <header className="sx-head reveal">
+          <p className="sx-eyebrow">What I work with</p>
           <h2 id="skills-title" className="sx-title">
-            Technical expertise<span className="sx-dot">.</span>
+            Skills<span className="sx-dot">.</span>
           </h2>
+          <p className="sx-intro">{toolCount} technologies across {layers.length} layers of the data stack.</p>
         </header>
 
         <ul className="sk reveal">

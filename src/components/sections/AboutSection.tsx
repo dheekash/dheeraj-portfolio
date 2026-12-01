@@ -1,5 +1,4 @@
-import Image from "next/image";
-import { Network, Users, Workflow } from "lucide-react";
+import { Building2, MapPin, Network, Target, Users, Workflow, Wrench } from "lucide-react";
 
 /* Figures from the current role in the experience section. Years of
    experience are shown once, in the hero. */
@@ -14,6 +13,7 @@ export function AboutSection() {
     <section id="about" className="section sx" aria-labelledby="about-title">
       <div className="container">
         <header className="sx-head reveal">
+          <p className="sx-eyebrow">Introduction</p>
           <h2 id="about-title" className="sx-title">
             About Me<span className="sx-dot">.</span>
           </h2>
@@ -40,9 +40,6 @@ export function AboutSection() {
           </div>
 
           <div className="sx-about-side">
-            <div className="sx-portrait">
-              <Image src="/images/portrait.webp" alt="Dheeraj Kashyap" width={1000} height={1340} sizes="(min-width: 1000px) 360px, 80vw" />
-            </div>
           <dl className="sx-stats">
             {stats.map(({ Icon, value, label }) => (
               <div key={label} className="sx-stat">
@@ -58,6 +55,12 @@ export function AboutSection() {
           </div>
         </div>
 
+        <dl className="sx-facts reveal">
+          <div><dt><MapPin size={14} aria-hidden /> Based in</dt><dd>Bengaluru, India · IST (UTC+5:30)</dd></div>
+          <div><dt><Target size={14} aria-hidden /> Focus</dt><dd>Semantic models, lakehouses, pipelines, executive reporting</dd></div>
+          <div><dt><Wrench size={14} aria-hidden /> Core tools</dt><dd translate="no">Power BI, Fabric, SQL, Azure, Python, Databricks, Snowflake</dd></div>
+          <div><dt><Building2 size={14} aria-hidden /> Industries</dt><dd>Manufacturing, sales, risk &amp; fraud, retail, customer analytics</dd></div>
+        </dl>
       </div>
     </section>
   );
