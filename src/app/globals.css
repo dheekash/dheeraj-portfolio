@@ -2443,7 +2443,7 @@ h1, h2, h3, .sx-title, .fx-name, .fx-hello, .sk-title, .ht-role { font-family: v
    --on-btn carry the button fill and its text. */
 
 :root { --btn: var(--p-btn); --btn-hover: var(--p-btn-hover); --on-btn: var(--p-on); }
-.dark { --btn: var(--d-btn); --btn-hover: var(--d-btn-hover); --on-btn: var(--d-on); }
+.dark, .band, .nav.is-on-dark { --btn: var(--d-btn); --btn-hover: var(--d-btn-hover); --on-btn: var(--d-on); }
 .btn-primary, .dark .btn-primary, .band .btn-primary, .nav .btn-primary, .dark .nav .btn-primary,
 .nav-link-cta, .nav-link-cta[aria-current="true"], .dark .nav-link-cta, .nav.is-on-dark .nav-link-cta { background: var(--btn); border-color: var(--btn); color: var(--on-btn); }
 .btn-primary:hover, .dark .btn-primary:hover, .band .btn-primary:hover, .nav .btn-primary:hover, .nav.is-on-dark .btn-primary:hover,
@@ -2451,13 +2451,13 @@ h1, h2, h3, .sx-title, .fx-name, .fx-hello, .sk-title, .ht-role { font-family: v
 .xt-current { background: var(--btn); color: var(--on-btn); }
 ::selection { background: var(--btn); color: var(--on-btn); }
 /* The logo's accent and the last flow dots switch to the dark-mode shade on dark grounds */
-.dark, .band, .nav.is-on-dark { --logo-d: var(--d-btn); }
-:root { --logo-d: var(--accent-ink); }
+:root { --logo-d: var(--p-acc); }
+.dark, .band, .nav.is-on-dark { --logo-d: var(--d-acc); }
 .dark .hflow-step:last-child .hflow-dot { background: var(--d-acc); }
 
 /* Void: the site palette (from a Linear-style token set). A near-black
-   canvas with one-step surfaces, grey hairlines and a single acid-lime
-   accent for the main actions. Light mode is a quiet daylight version. */
+   canvas with one-step surfaces and grey hairlines; the main actions are
+   white (dark in light mode). Light mode is a quiet daylight version. */
 :root,
 :root[data-palette="void"] {
   --p-bg: #F7F8F8;
@@ -2485,9 +2485,9 @@ h1, h2, h3, .sx-title, .fx-name, .fx-hello, .sk-title, .ht-role { font-family: v
   --p-grey2: #62666D;
   --p-grey3: #4B4F57;
   --p-ink-acc: #15181D;
-  --p-btn: #E4F222;
-  --p-btn-hover: #D6E41A;
-  --p-on: #08090A;
+  --p-btn: #08090A;
+  --p-btn-hover: #23252A;
+  --p-on: #FFFFFF;
   --d-bg: #08090A;
   --d-bg2: #08090A;
   --d-sheet: #0F1011;
@@ -2507,8 +2507,8 @@ h1, h2, h3, .sx-title, .fx-name, .fx-hello, .sk-title, .ht-role { font-family: v
   --d-grey-hi: #E5E5E6;
   --d-grey-hi2: #D0D6E0;
   --d-grey-mid: #383B3F;
-  --d-btn: #E4F222;
-  --d-btn-hover: #EEFA4A;
+  --d-btn: #FFFFFF;
+  --d-btn-hover: #E5E5E6;
   --d-on: #08090A;
 }
 
@@ -2534,7 +2534,6 @@ h1, h2, h3, .sx-title, .fx-name, .fx-hello, .sk-title, .ht-role { font-family: v
   --r-md: 6px;
   --depth-1: none; --depth-2: none; --depth-3: none; --depth-in: none;
   --surface-low: var(--paper); --surface-high: var(--sheet); --surface-top: var(--sheet-raised);
-  --logo-d: var(--accent-ink);
   --glass-bg: color-mix(in srgb, var(--paper) 82%, transparent); --glass-edge: transparent; --glass-spec: transparent;
   --glass-under: transparent; --glass-sheen: transparent; --glass-shadow: transparent;
   }
@@ -2861,7 +2860,7 @@ h1, h2, h3, .sx-title, .fx-name, .fx-hello, .sk-title, .ht-role { font-family: v
 .pj-link { color: inherit; text-decoration: none; }
 .pj-link::after { content: ""; position: absolute; inset: 0; }
 .pj-link:focus-visible { outline: none; }
-.pj-card:focus-within { outline: 2px solid var(--ink); outline-offset: 3px; }
+.pj-card:has(.pj-link:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; }
 .pj-story { display: grid; gap: 10px; margin: 0; }
 .pj-story dt { font-size: var(--fs-xs); font-weight: 700; color: var(--sage); }
 .pj-story dd { margin: 2px 0 0; font-size: var(--fs-sm); line-height: 1.55; color: var(--muted-ink); }
@@ -2883,12 +2882,14 @@ h1, h2, h3, .sx-title, .fx-name, .fx-hello, .sk-title, .ht-role { font-family: v
    and centred, spaced section labels. Lime marks actions and the active
    place; everything else stays grey. */
 :root {
-  --accent-ink: #4D5500;
+  --accent-ink: #08090A;
   --grid-line: rgba(8, 9, 10, 0.045);
   --grid-line-hero: rgba(8, 9, 10, 0.08);
   --beam: rgba(8, 9, 10, 0.07);
   --beam-soft: rgba(8, 9, 10, 0.03);
   --halo: rgba(8, 9, 10, 0.07);
+  --spot: rgba(8, 9, 10, 0.045);
+  --dot: rgba(8, 9, 10, 0.16);
   --glass-a: rgba(255, 255, 255, 0);
   --glass-b: rgba(255, 255, 255, 0);
   --glass-line: #E1E3E6;
@@ -2900,12 +2901,14 @@ h1, h2, h3, .sx-title, .fx-name, .fx-hello, .sk-title, .ht-role { font-family: v
   --field-line: #858A93;
 }
 .dark, .band {
-  --accent-ink: #E4F222;
+  --accent-ink: #FFFFFF;
   --grid-line: rgba(255, 255, 255, 0.035);
   --grid-line-hero: rgba(255, 255, 255, 0.065);
   --beam: rgba(208, 214, 224, 0.14);
   --beam-soft: rgba(208, 214, 224, 0.06);
   --halo: rgba(208, 214, 224, 0.12);
+  --spot: rgba(255, 255, 255, 0.06);
+  --dot: rgba(255, 255, 255, 0.16);
   --glass-a: rgba(255, 255, 255, 0.02);
   --glass-b: rgba(255, 255, 255, 0);
   --glass-line: #23252A;
@@ -2931,7 +2934,7 @@ main > section:not(.ph) { background-color: transparent; }
 /* Glass panels */
 :root[data-palette="void"] :is(.pj-card, .sk-card, .ph-stats, .sx-stat dd, .cf-form .card, .edu-card, .cs2-facts, .cs2-result dd, .cs2-pn) {
   border: 1px solid var(--glass-line); border-radius: 12px;
-  background: linear-gradient(180deg, var(--glass-a), var(--glass-b)), var(--sheet);
+  background: radial-gradient(260px circle at var(--mx, -400px) var(--my, -400px), var(--spot), transparent 70%), linear-gradient(180deg, var(--glass-a), var(--glass-b)), var(--sheet);
   box-shadow: inset 0 1px 0 var(--glass-hi), 0 4px 12px -4px var(--glass-drop);
 }
 :root[data-palette="void"] :is(.pj-card, .sk-card, .cs2-pn):is(:hover, :focus-within, :focus-visible) { border-color: var(--glass-line-hi); }
@@ -2971,4 +2974,33 @@ main > section:not(.ph) { background-color: transparent; }
 
 @media print {
   main::before { content: none; }
+}
+
+/* ═══ Depth and motion ═════════════════════════════════════════════════ */
+/* Project covers: a dot pattern fading out from the corner */
+.pj-cover::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(var(--dot) 1px, transparent 1.4px) 0 0 / 16px 16px;
+  -webkit-mask-image: radial-gradient(90% 130% at 100% 0%, #000, transparent 72%);
+  mask-image: radial-gradient(90% 130% at 100% 0%, #000, transparent 72%);
+}
+.pj-lead { position: relative; }
+
+/* Sections are divided by a hairline that fades out at both ends */
+main > .section + .section { border-top-color: transparent; }
+main > section:not(.ph) { position: relative; }
+main > section:not(.ph)::before {
+  content: ""; position: absolute; top: 0; left: 50%; translate: -50% 0; pointer-events: none;
+  width: min(calc(100% - 2 * var(--gutter, 20px)), var(--container, 72rem)); height: 1px;
+  background: linear-gradient(90deg, transparent, var(--glass-line-hi) 50%, transparent);
+}
+
+/* The lines beside a section label draw outwards when the section opens */
+.sx-head .sx-eyebrow::before { transform-origin: right center; }
+.sx-head .sx-eyebrow::after { transform-origin: left center; }
+@media (prefers-reduced-motion: no-preference) {
+  html.reveal-ready .sx-head.reveal:not(.is-in) .sx-eyebrow::before,
+  html.reveal-ready .sx-head.reveal:not(.is-in) .sx-eyebrow::after { transform: scaleX(0); }
+  html.reveal-ready .sx-head.reveal.is-in .sx-eyebrow::before,
+  html.reveal-ready .sx-head.reveal.is-in .sx-eyebrow::after { transition: transform 900ms var(--e-out) 200ms; }
 }

@@ -81,7 +81,7 @@ export default function OpengraphImage() {
 
         <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
           <div style={{ display: "flex", fontSize: "84px", fontWeight: 800, letterSpacing: "-3px", lineHeight: 1 }}>
-            Dheeraj Kashyap<span style={{ color: "#E4F222" }}>.</span>
+            Dheeraj Kashyap<span style={{ color: "#D0D6E0" }}>.</span>
           </div>
           <div style={{ display: "flex", fontSize: "34px", color: "#B0B6C0", maxWidth: "980px", lineHeight: 1.3 }}>
             BI &amp; Analytics Engineer building Power BI and Microsoft Fabric systems that cut reporting from hours to minutes.
