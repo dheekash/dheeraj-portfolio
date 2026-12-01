@@ -30,7 +30,7 @@ export default async function CaseStudyImage({ params }: { params: Promise<{ slu
         </div>
 
         <div style={{ display: "flex", gap: "18px", alignItems: "stretch" }}>
-          <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", gap: "4px", padding: "20px 26px", borderRadius: "16px", background: OG.cobalt, width: "420px" }}>
+          <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", gap: "4px", padding: "20px 26px", borderRadius: "16px", background: OG.violet, width: "420px" }}>
             <div style={{ display: "flex", fontSize: "48px", fontWeight: 800, letterSpacing: "-1.5px" }}>{headline.value}</div>
             <div style={{ display: "flex", fontSize: "21px", color: OG.soft }}>{headline.label}</div>
           </div>

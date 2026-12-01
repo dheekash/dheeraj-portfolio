@@ -1,12 +1,14 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { DownloadButton } from "@/components/common/DownloadButton";
 import { RotatingWords } from "@/components/common/RotatingWords";
 import { Mark } from "@/components/common/Mark";
 import { LinkedinIcon } from "@/components/common/SocialIcons";
+import { Figure } from "@/components/common/Figure";
 import { profile } from "@/data/profile";
 import { allCredentials } from "@/data/credentials";
-import { caseStudies } from "@/data/work";
+import { caseStudies, getStudy } from "@/data/work";
 
 const stats = [
   { value: "7+", label: "Years experience" },
@@ -15,9 +17,15 @@ const stats = [
   { value: "15", label: "Country markets" },
 ];
 
+/* The three cards beside the portrait: the lead result of three case
+   studies, read from the case-study data. */
+const highlights = ["fabric-lakehouse-migration", "manufacturing-analytics-suite", "seller-analytics-platform"].map(
+  (slug) => getStudy(slug)!,
+);
+
 /**
  * A portfolio opening: who I am and how to reach me, with my portrait
- * beside it and four facts along the bottom.
+ * and three results beside it, and four facts along the bottom.
  */
 export function Hero() {
   return (
@@ -52,15 +60,28 @@ export function Hero() {
             </div>
           </div>
 
-          <div className="ph-photo">
-            <Image
-              src="/images/portrait.webp"
-              alt="Dheeraj Kashyap"
-              width={1000}
-              height={1340}
-              priority
-              sizes="(min-width: 1024px) 400px, 80vw"
-            />
+          <div className="ph-visual">
+            <div className="ph-photo">
+              <Image
+                src="/images/portrait.webp"
+                alt="Dheeraj Kashyap"
+                width={1000}
+                height={1340}
+                priority
+                sizes="(min-width: 1024px) 400px, 80vw"
+              />
+            </div>
+            <ul className="ph-floats" aria-label="Selected results">
+              {highlights.map((s) => (
+                <li key={s.slug}>
+                  <Link href={`/work/${s.slug}`} className="ph-float">
+                    <strong><Figure value={s.impact[0].value} /></strong>
+                    <span className="ph-float-label">{s.impact[0].label}</span>
+                    <span className="sr-only">, from the {s.title} case study</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 
