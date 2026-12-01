@@ -20,7 +20,7 @@ export default function CvImage() {
 
         <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
           <div style={{ display: "flex", fontSize: "84px", fontWeight: 800, letterSpacing: "-3px", lineHeight: 1 }}>
-            Dheeraj Kashyap<span style={{ color: OG.violet }}>.</span>
+            Dheeraj Kashyap<span style={{ color: OG.accent }}>.</span>
           </div>
           <div style={{ display: "flex", fontSize: "34px", color: OG.soft }}>{resume.headline}</div>
           <div style={{ display: "flex", gap: "10px", marginTop: "6px" }}>
