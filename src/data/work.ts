@@ -17,9 +17,13 @@ export type FlowStep = {
   output?: boolean;
 };
 export type Metric = { value: string; label: string };
+/** The area a project belongs to, for the filter above the project grid. */
+export type Track = "BI & Analytics" | "Data Engineering" | "Data Science";
+export const tracks: Track[] = ["BI & Analytics", "Data Engineering", "Data Science"];
 
 export type CaseStudy = {
   slug: string;
+  track: Track;
   domain: string;
   type: string;
   title: string;
@@ -56,6 +60,7 @@ export type CaseStudy = {
 export const caseStudies: CaseStudy[] = [
   {
     slug: "fabric-lakehouse-migration",
+    track: "Data Engineering",
     domain: "Platform engineering",
     type: "Lakehouse migration",
     title: "Enterprise Fabric Lakehouse Migration",
@@ -122,6 +127,7 @@ WHERE event_ts >= @start_ds
   },
   {
     slug: "seller-analytics-platform",
+    track: "BI & Analytics",
     domain: "Global e-commerce",
     type: "Self-serve analytics platform",
     title: "Seller Analytics Self-Serve Platform",
@@ -199,6 +205,7 @@ RETURN
   },
   {
     slug: "manufacturing-analytics-suite",
+    track: "BI & Analytics",
     domain: "Manufacturing",
     type: "Enterprise BI",
     title: "Global Manufacturing Analytics Suite",
@@ -242,6 +249,7 @@ RETURN
   },
   {
     slug: "real-time-fraud-monitoring",
+    track: "Data Engineering",
     domain: "Risk & compliance",
     type: "Real-time analytics",
     title: "Real-Time Fraud Monitoring Platform",
@@ -316,6 +324,7 @@ scored = model.transform(
   },
   {
     slug: "sales-intelligence-platform",
+    track: "Data Engineering",
     domain: "Sales intelligence",
     type: "Real-time analytics",
     title: "Real-Time Sales Intelligence Platform",
@@ -357,6 +366,7 @@ scored = model.transform(
   },
   {
     slug: "customer-churn-platform",
+    track: "Data Science",
     domain: "Customer intelligence",
     type: "Data science",
     title: "Customer Segmentation & Churn Platform",
