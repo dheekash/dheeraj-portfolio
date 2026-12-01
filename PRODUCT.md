@@ -30,7 +30,7 @@ A personal portfolio for Dheeraj Kashyap, Senior BI & Analytics Engineer (Bengal
 ## Capabilities and Constraints
 
 - Keep all current content and facts: projects, experience, certifications, education, CV download, contact form. No new claims or figures without the owner's approval.
-- Page order requested by the owner: Hero → Impact & highlights → Featured projects → Experience → Technical expertise → Certifications & education → About & contact.
+- Page order chosen by the owner: Hero → About → Skills → Projects → Experience → Certifications & education → Contact. The site must read clearly as a personal portfolio.
 - Must stay fast on mobile (Lighthouse mobile ~90 target) and accessible (WCAG AA contrast; keyboard; reduced motion).
 - Content lives in `src/data/` (work.ts, roles.ts, skills.ts, credentials.ts, resume.ts, profile.ts).
 
