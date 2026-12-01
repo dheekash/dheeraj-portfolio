@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 
 /* The panels that catch a soft light under the pointer. */
-const PANELS = ".pj-card, .sk-card, .edu-card, .cs2-pn, .cs2-facts, .cs2-result dd, .ph-stats, .cf-form .card";
+const PANELS = ".pj-card, .sk-card, .xp-card, .cc-card, .sx-fact, .edu-card, .cs2-pn, .cs2-facts, .cs2-result dd, .ph-stats, .cf-form .card";
 
 /**
  * Sets --mx / --my on the panel under the pointer so its CSS can draw a

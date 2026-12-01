@@ -25,11 +25,15 @@ Inter (variable) at weight 510 with tight tracking for headings and figures, Int
 - **Section motion:** each section is divided by a hairline that fades at both ends; the lines beside a section label draw outwards as the section opens (off under reduced motion).
 - **Grid and spotlight:** a faint 80px grid behind every page, faded at the edges; the hero has a brighter patch and a soft grey beam from above.
 - **Section openings:** centred, with a spaced mono capitals label between two fading lines. The contact label stays left with one trailing line.
-- **Hero:** status pill, "Hi, I'm", name, role, tagline with a rotating tool name, Contact / Download CV / LinkedIn / GitHub, portrait in a soft grey halo, four-figure strip below.
-- **Floating cards:** three case-study results beside the portrait, tilted over its edges from 1024px up and in a row under it below that. They link to their case studies and read from `src/data/work.ts`.
-- **Projects:** every case study as a card in a 3 / 2 / 1 column grid. The whole card is the link.
-- **Experience:** horizontal chevron timeline; vertical list on narrow screens.
-- **Certifications:** timeline of key certifications, then education cards.
+- **Hero:** status pill, "Hi, I'm", name, role, tagline with a rotating tool name, Contact / Download CV / LinkedIn / GitHub, portrait in a soft grey halo, a row of three case-study results under it (linking to their case studies, read from `src/data/work.ts`), four-figure strip below.
+- **About:** two paragraphs and a left-bordered callout ("Does this help people make better decisions?") on the left; three figures and a 2x2 grid of facts on the right.
+- **Projects:** every case study as a card in a 3 / 2 / 1 column grid: headline result on a dotted cover, title, a short summary, top four tools. The full problem, solution and results are on the case-study page. The whole card is the link.
+- **Experience:** one vertical timeline, current role first, dates on a rail at the left, one card per role (title, three figures, bullets), all left-aligned, with a "Current" badge. Dates sit above each card on narrow screens.
+- **Certifications:** six key certifications as cards (newest first) with a "View all 14 certifications" button, then centred education cards.
+- **Contact:** the four contact tiles in one row; the form states "Replies within 24 hours".
+- **Section surfaces:** every other section sits on a slightly different tint, with a fading hairline between sections.
+- **Theme toggle:** a plain grey line icon (sun / moon) in a bordered circle.
+- **Headings:** Title Case with a trailing full stop ("About Me.", "Work Experience.", "Certifications & Education.", "Let's Work Together.").
 
 ## Rules
 

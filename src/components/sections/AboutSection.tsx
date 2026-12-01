@@ -29,10 +29,12 @@ export function AboutSection() {
             </p>
             <p>
               In 7+ years I&rsquo;ve moved from support-floor reporting, to risk and fraud analytics
-              at Amazon, to Fabric lakehouse platforms for clients across 15 countries.
-              One question drives every project: <strong>&ldquo;Does this help people make better
-              decisions?&rdquo;</strong>
+              at Amazon, to Fabric lakehouse platforms for clients across 15 countries. One question
+              drives every project:
             </p>
+            <blockquote className="sx-quote">
+              &ldquo;Does this help people make better decisions?&rdquo;
+            </blockquote>
             <p className="small">
               Outside the data world, you&rsquo;ll usually find me lifting, watching football,
               exploring anime and movies, or looking for good food.
@@ -40,27 +42,27 @@ export function AboutSection() {
           </div>
 
           <div className="sx-about-side">
-          <dl className="sx-stats">
-            {stats.map(({ Icon, value, label }) => (
-              <div key={label} className="sx-stat">
-                <dt className="sr-only">{label}</dt>
-                <dd>
-                  <Icon size={18} strokeWidth={1.9} aria-hidden className="sx-stat-icon" />
-                  <span className="sx-stat-value">{value}</span>
-                  <span className="sx-stat-label" aria-hidden>{label}</span>
-                </dd>
-              </div>
-            ))}
-          </dl>
+            <dl className="sx-stats">
+              {stats.map(({ Icon, value, label }) => (
+                <div key={label} className="sx-stat">
+                  <dt className="sr-only">{label}</dt>
+                  <dd>
+                    <Icon size={18} strokeWidth={1.9} aria-hidden className="sx-stat-icon" />
+                    <span className="sx-stat-value">{value}</span>
+                    <span className="sx-stat-label" aria-hidden>{label}</span>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+
+            <dl className="sx-facts">
+              <div className="sx-fact"><dt><MapPin size={14} aria-hidden /> Based in</dt><dd>Bengaluru, India · IST (UTC+5:30)</dd></div>
+              <div className="sx-fact"><dt><Target size={14} aria-hidden /> Focus</dt><dd>Semantic models, lakehouses, pipelines, executive reporting</dd></div>
+              <div className="sx-fact"><dt><Wrench size={14} aria-hidden /> Core tools</dt><dd translate="no">Power BI, Fabric, SQL, Azure, Python, Databricks, Snowflake</dd></div>
+              <div className="sx-fact"><dt><Building2 size={14} aria-hidden /> Industries</dt><dd>Manufacturing, sales, risk &amp; fraud, retail, customer analytics</dd></div>
+            </dl>
           </div>
         </div>
-
-        <dl className="sx-facts reveal">
-          <div><dt><MapPin size={14} aria-hidden /> Based in</dt><dd>Bengaluru, India · IST (UTC+5:30)</dd></div>
-          <div><dt><Target size={14} aria-hidden /> Focus</dt><dd>Semantic models, lakehouses, pipelines, executive reporting</dd></div>
-          <div><dt><Wrench size={14} aria-hidden /> Core tools</dt><dd translate="no">Power BI, Fabric, SQL, Azure, Python, Databricks, Snowflake</dd></div>
-          <div><dt><Building2 size={14} aria-hidden /> Industries</dt><dd>Manufacturing, sales, risk &amp; fraud, retail, customer analytics</dd></div>
-        </dl>
       </div>
     </section>
   );

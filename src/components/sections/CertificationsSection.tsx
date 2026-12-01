@@ -1,37 +1,42 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, GraduationCap } from "lucide-react";
+import { ArrowUpRight, GraduationCap } from "lucide-react";
 import { resume } from "@/data/resume";
 import { allCredentials, flagshipCredentials } from "@/data/credentials";
 import { Mark } from "@/components/common/Mark";
 
-/* The product each credential certifies, for its mark and colour. */
-const productOf: Record<string, { name: string; colour: string }> = {
-  "PL-300": { name: "Power BI", colour: "#E6AD10" },
-  "DP-600": { name: "Microsoft Fabric", colour: "#1B8A7A" },
-  "DP-700": { name: "Microsoft Fabric", colour: "#1B8A7A" },
-  "AZ-104": { name: "Azure", colour: "#0A7BD6" },
-  "DE-A": { name: "Databricks", colour: "#FF3621" },
-  SnowPro: { name: "Snowflake", colour: "#29B5E8" },
-  "Airflow 3": { name: "Apache Airflow", colour: "#017CEE" },
+/* The product each credential certifies, for its mark. */
+const productOf: Record<string, string> = {
+  "PL-300": "Power BI",
+  "DP-600": "Microsoft Fabric",
+  "DP-700": "Microsoft Fabric",
+  "AZ-104": "Azure",
+  "DE-A": "Databricks",
+  SnowPro: "Snowflake",
+  "Airflow 3": "Apache Airflow",
 };
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-/** "Sep 2021" as a month count, for ordering and spotting gaps. */
+/** "Sep 2021" as a month count, for ordering. */
 const monthIndex = (earned: string) => {
   const [m, y] = earned.split(" ");
   return Number(y) * 12 + MONTHS.indexOf(m);
 };
 
+/* Six key credentials by relevance to BI and data platforms (the Azure
+   administrator certificate stays in the full list), newest first. */
+const SHOWN = 6;
+const key = [...flagshipCredentials]
+  .filter((c) => c.code !== "AZ-104")
+  .slice(0, SHOWN)
+  .sort((a, b) => monthIndex(b.earned) - monthIndex(a.earned));
+
 /**
- * The flagship credentials as a learning timeline, earliest first.
- * Stops are evenly spaced, not to scale; each carries its own date, and a
- * break on the line marks a gap of more than a year. The full register
- * lives on /certifications. Status is not shown because it has not been
- * re-checked: each stop states when it was earned, which is verifiable.
+ * The key credentials as cards, newest first, then a link to the full list
+ * on /certifications. Status is not shown because it has not been
+ * re-checked: each card states when it was earned, which is verifiable.
  */
 export function CertificationsSection() {
   const issuers = new Set(allCredentials.map((c) => c.issuer)).size;
-  const timeline = [...flagshipCredentials].sort((a, b) => monthIndex(a.earned) - monthIndex(b.earned));
 
   return (
     <section id="certifications" className="section sx" aria-labelledby="certs-title">
@@ -39,49 +44,43 @@ export function CertificationsSection() {
         <header className="sx-head reveal">
           <p className="sx-eyebrow">Credentials</p>
           <h2 id="certs-title" className="sx-title">
-            Certifications &amp; education<span className="sx-dot">.</span>
+            Certifications &amp; Education<span className="sx-dot">.</span>
           </h2>
           <p className="sx-intro">
-            {allCredentials.length} certifications from {issuers} vendors. These seven matter most for
-            BI and data-platform work.
+            {allCredentials.length} certifications from {issuers} vendors. These {key.length} matter most
+            for BI and data-platform work.
           </p>
         </header>
 
-        <ol className="ct reveal" aria-label="Key certifications, earliest first">
-          {timeline.map((c, i) => {
+        <ul className="cc" aria-label="Key certifications, newest first">
+          {key.map((c) => {
             const product = productOf[c.code];
-            const gap = i > 0 && monthIndex(c.earned) - monthIndex(timeline[i - 1].earned) > 12;
             return (
-              <li
-                key={c.code}
-                className="ct-item"
-                style={{ "--n": i, "--cert": product?.colour } as React.CSSProperties}
-              >
-                {gap && <span className="ct-break" aria-hidden />}
-                <p className="ct-date">{c.earned}</p>
-                <span className="ct-dot" aria-hidden />
+              <li key={c.code} className="cc-card reveal">
                 {product && (
-                  <span className="ct-mark" title={product.name}>
-                    <Mark name={product.name} size={28} />
+                  <span className="cc-mark" title={product}>
+                    <Mark name={product} size={26} />
                   </span>
                 )}
-                <p className="ct-code" translate="no">{c.code}</p>
-                <h3 className="ct-name">{c.name}</h3>
-                <p className="ct-issuer">{c.issuer}</p>
-                {c.url && (
-                  <a href={c.url} target="_blank" rel="noopener noreferrer" className="ct-link">
-                    Exam details <ArrowUpRight size={14} aria-hidden />
-                    <span className="sr-only">for {c.code} {c.name} (opens in a new tab)</span>
-                  </a>
-                )}
+                <div className="cc-body">
+                  <p className="cc-code" translate="no">{c.code}</p>
+                  <h3 className="cc-name">{c.name}</h3>
+                  <p className="cc-meta"><span translate="no">{c.issuer}</span> · {c.earned}</p>
+                  {c.url && (
+                    <a href={c.url} target="_blank" rel="noopener noreferrer" className="cc-link">
+                      Exam details <ArrowUpRight size={14} aria-hidden />
+                      <span className="sr-only">for {c.code} {c.name} (opens in a new tab)</span>
+                    </a>
+                  )}
+                </div>
               </li>
             );
           })}
-        </ol>
+        </ul>
 
-        <div className="after-grid reveal">
-          <Link href="/certifications" className="link-arrow">
-            View all {allCredentials.length} credentials <ArrowRight size={16} className="arrow" aria-hidden />
+        <div className="after-grid cc-all reveal">
+          <Link href="/certifications" className="btn btn-secondary">
+            View all {allCredentials.length} certifications
           </Link>
         </div>
 
