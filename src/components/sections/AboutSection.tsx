@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Network, Users, Workflow } from "lucide-react";
 
 /* Figures from the current role in the experience section. Years of
@@ -13,7 +14,6 @@ export function AboutSection() {
     <section id="about" className="section sx" aria-labelledby="about-title">
       <div className="container">
         <header className="sx-head reveal">
-          <p className="sx-eyebrow">Introduction</p>
           <h2 id="about-title" className="sx-title">
             About Me<span className="sx-dot">.</span>
           </h2>
@@ -40,6 +40,9 @@ export function AboutSection() {
           </div>
 
           <div className="sx-about-side">
+            <div className="sx-portrait">
+              <Image src="/images/portrait.webp" alt="Dheeraj Kashyap" width={1000} height={1340} sizes="(min-width: 1000px) 360px, 80vw" />
+            </div>
           <dl className="sx-stats">
             {stats.map(({ Icon, value, label }) => (
               <div key={label} className="sx-stat">

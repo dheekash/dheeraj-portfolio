@@ -1,0 +1,639 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T14:30:02+00:00",
+  "title": "Design System: Dheeraj Kashyap Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "case-velvet": {
+        "role": "neutral",
+        "displayName": "Case Velvet",
+        "canonical": "#0E2C2A",
+        "tonalRamp": [
+          "#1A3231",
+          "#295C58",
+          "#358883",
+          "#3CB8B0",
+          "#66C7C1",
+          "#94D1CD",
+          "#C2E0DE",
+          "#EFF6F5"
+        ]
+      },
+      "velvet-sheet": {
+        "role": "neutral",
+        "displayName": "Velvet Sheet",
+        "canonical": "#133A37",
+        "tonalRamp": [
+          "#1A3230",
+          "#2A5B57",
+          "#358781",
+          "#3EB7AE",
+          "#67C6BF",
+          "#94D1CC",
+          "#C2E0DE",
+          "#EFF6F5"
+        ]
+      },
+      "velvet-raised": {
+        "role": "neutral",
+        "displayName": "Velvet Raised",
+        "canonical": "#1A4642",
+        "tonalRamp": [
+          "#1B312F",
+          "#2C5955",
+          "#39837D",
+          "#44B1A7",
+          "#6BC2BA",
+          "#97CEC9",
+          "#C3DFDC",
+          "#EFF5F5"
+        ]
+      },
+      "velvet-band": {
+        "role": "neutral",
+        "displayName": "Velvet Band",
+        "canonical": "#0B2422",
+        "tonalRamp": [
+          "#1A3331",
+          "#285C58",
+          "#338982",
+          "#3BBAB0",
+          "#64C9C1",
+          "#93D2CD",
+          "#C1E1DE",
+          "#EFF6F5"
+        ]
+      },
+      "velvet-line": {
+        "role": "neutral",
+        "displayName": "Velvet Line",
+        "canonical": "#24504C",
+        "tonalRamp": [
+          "#1D2F2E",
+          "#305551",
+          "#407D77",
+          "#4DA8A0",
+          "#73BAB4",
+          "#9CC9C5",
+          "#C6DCDA",
+          "#F0F5F4"
+        ]
+      },
+      "velvet-line-strong": {
+        "role": "neutral",
+        "displayName": "Velvet Line Strong",
+        "canonical": "#4F7570",
+        "tonalRamp": [
+          "#222B2A",
+          "#394C49",
+          "#4F6E6A",
+          "#63928C",
+          "#84A9A4",
+          "#A7BEBB",
+          "#CBD7D5",
+          "#F1F3F3"
+        ]
+      },
+      "ivory-ink": {
+        "role": "neutral",
+        "displayName": "Ivory Ink",
+        "canonical": "#F1ECE2",
+        "tonalRamp": [
+          "#2E291E",
+          "#534831",
+          "#7B6842",
+          "#A48851",
+          "#B7A176",
+          "#C7B99E",
+          "#DBD5C7",
+          "#F4F3F0"
+        ]
+      },
+      "sage-mist": {
+        "role": "neutral",
+        "displayName": "Sage Mist",
+        "canonical": "#BFCBC6",
+        "tonalRamp": [
+          "#242927",
+          "#3D4743",
+          "#566760",
+          "#6E877C",
+          "#8DA098",
+          "#ACB9B4",
+          "#CED4D2",
+          "#F2F3F2"
+        ]
+      },
+      "legend-gold": {
+        "role": "primary",
+        "displayName": "Legend Gold",
+        "canonical": "#E3BC63",
+        "tonalRamp": [
+          "#372D16",
+          "#645020",
+          "#977426",
+          "#CE9B27",
+          "#D8B055",
+          "#DCC389",
+          "#E6D9BC",
+          "#F7F4EE"
+        ]
+      },
+      "coin-silver": {
+        "role": "neutral",
+        "displayName": "Coin Silver",
+        "canonical": "#EEF1EE",
+        "tonalRamp": [
+          "#242924",
+          "#3E473E",
+          "#576657",
+          "#6F866F",
+          "#8DA08D",
+          "#ADB8AD",
+          "#CED4CE",
+          "#F2F3F2"
+        ]
+      },
+      "coin-silver-deep": {
+        "role": "neutral",
+        "displayName": "Coin Silver Deep",
+        "canonical": "#E4E9E5",
+        "tonalRamp": [
+          "#242925",
+          "#3D473F",
+          "#566759",
+          "#6E8773",
+          "#8DA091",
+          "#ACB9AF",
+          "#CED4CF",
+          "#F2F3F2"
+        ]
+      },
+      "struck-white": {
+        "role": "neutral",
+        "displayName": "Struck White",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#262626",
+          "#424242",
+          "#5E5E5E",
+          "#7A7A7A",
+          "#969696",
+          "#B2B2B2",
+          "#D1D1D1",
+          "#F2F2F2"
+        ]
+      },
+      "verdigris-muted": {
+        "role": "neutral",
+        "displayName": "Verdigris Muted",
+        "canonical": "#3E5551",
+        "tonalRamp": [
+          "#232A29",
+          "#3B4A47",
+          "#526B67",
+          "#688D87",
+          "#88A5A0",
+          "#A9BCB9",
+          "#CCD6D4",
+          "#F1F3F3"
+        ]
+      },
+      "coin-line": {
+        "role": "neutral",
+        "displayName": "Coin Line",
+        "canonical": "#D3DBD6",
+        "tonalRamp": [
+          "#242926",
+          "#3D4741",
+          "#56665C",
+          "#6E8677",
+          "#8DA094",
+          "#ADB8B1",
+          "#CED4D0",
+          "#F2F3F2"
+        ]
+      },
+      "coin-line-strong": {
+        "role": "neutral",
+        "displayName": "Coin Line Strong",
+        "canonical": "#A9B7B1",
+        "tonalRamp": [
+          "#242827",
+          "#3E4743",
+          "#57665F",
+          "#70857C",
+          "#8E9F98",
+          "#ADB8B3",
+          "#CED4D1",
+          "#F2F3F2"
+        ]
+      },
+      "struck-bronze-text": {
+        "role": "primary",
+        "displayName": "Struck Bronze Text",
+        "canonical": "#8A5A1F",
+        "tonalRamp": [
+          "#352817",
+          "#614523",
+          "#92642B",
+          "#C6822F",
+          "#D29D5B",
+          "#D8B68D",
+          "#E4D3BE",
+          "#F6F3EE"
+        ]
+      },
+      "action-gold": {
+        "role": "primary",
+        "displayName": "Action Gold",
+        "canonical": "#D9A93F",
+        "tonalRamp": [
+          "#362C16",
+          "#634F22",
+          "#947328",
+          "#CB992A",
+          "#D6AE57",
+          "#DAC28B",
+          "#E5D9BD",
+          "#F7F4EE"
+        ]
+      },
+      "action-gold-hover": {
+        "role": "primary",
+        "displayName": "Lit Gold",
+        "canonical": "#E6BC5A",
+        "tonalRamp": [
+          "#382D15",
+          "#66511E",
+          "#9A7623",
+          "#D39E22",
+          "#DCB251",
+          "#DEC487",
+          "#E7DABB",
+          "#F7F4EE"
+        ]
+      },
+      "on-gold": {
+        "role": "primary",
+        "displayName": "On-Gold Black",
+        "canonical": "#14110A",
+        "tonalRamp": [
+          "#2E291E",
+          "#534932",
+          "#796943",
+          "#A28A52",
+          "#B6A377",
+          "#C6BA9F",
+          "#DBD5C7",
+          "#F4F3F0"
+        ]
+      },
+      "metal-bronze": {
+        "role": "secondary",
+        "displayName": "Medal Bronze",
+        "canonical": "#B0703C",
+        "tonalRamp": [
+          "#32251B",
+          "#5A402A",
+          "#865A37",
+          "#B57440",
+          "#C59268",
+          "#D0AF95",
+          "#E0D0C2",
+          "#F5F2EF"
+        ],
+        "metalStops": {
+          "ink": "#2A1305",
+          "shadow": "#5E3517",
+          "edge": "#6B3C18",
+          "mid": "#B0703C",
+          "highlight": "#EDBB8C"
+        }
+      },
+      "metal-silver": {
+        "role": "secondary",
+        "displayName": "Medal Silver",
+        "canonical": "#C9CED3",
+        "tonalRamp": [
+          "#242629",
+          "#3D4247",
+          "#565E67",
+          "#6E7A87",
+          "#8D96A0",
+          "#ACB3B9",
+          "#CED1D4",
+          "#F2F2F3"
+        ],
+        "metalStops": {
+          "ink": "#1B2024",
+          "shadow": "#59616A",
+          "edge": "#6F777E",
+          "mid": "#C9CED3",
+          "highlight": "#FFFFFF"
+        }
+      },
+      "metal-gold": {
+        "role": "secondary",
+        "displayName": "Medal Gold",
+        "canonical": "#D9A93F",
+        "tonalRamp": [
+          "#362C16",
+          "#634F22",
+          "#947328",
+          "#CB992A",
+          "#D6AE57",
+          "#DAC28B",
+          "#E5D9BD",
+          "#F7F4EE"
+        ],
+        "metalStops": {
+          "ink": "#3A2A08",
+          "shadow": "#6F5216",
+          "edge": "#8E6A1E",
+          "mid": "#D9A93F",
+          "highlight": "#F7DC8E"
+        }
+      }
+    },
+    "themes": {
+      "default": "dark",
+      "source": "src/app/globals.css palette block ':root, :root[data-palette=\"mint\"]' (--p-* light, --d-* dark)",
+      "dark": {
+        "paper": "case-velvet",
+        "sheet": "velvet-sheet",
+        "raised": "velvet-raised",
+        "band": "velvet-band",
+        "ink": "ivory-ink",
+        "muted": "sage-mist",
+        "line": "velvet-line",
+        "lineStrong": "velvet-line-strong",
+        "accentText": "legend-gold",
+        "action": "action-gold",
+        "onAction": "on-gold"
+      },
+      "light": {
+        "paper": "coin-silver",
+        "paperAlt": "coin-silver-deep",
+        "sheet": "struck-white",
+        "raised": "struck-white",
+        "ink": "case-velvet",
+        "muted": "verdigris-muted",
+        "line": "coin-line",
+        "lineStrong": "coin-line-strong",
+        "accentText": "struck-bronze-text",
+        "action": "action-gold",
+        "onAction": "on-gold"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The hero name only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section and page titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card and role titles."
+      },
+      "figure": {
+        "displayName": "Struck Figure",
+        "purpose": "Every proof number: registers, About figures, case-study results, medal faces."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text and UI."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "Hero pitch and role line."
+      },
+      "label": {
+        "displayName": "Band Label",
+        "purpose": "Uppercase; the hero status band only."
+      },
+      "rim-legend": {
+        "displayName": "Rim Legend",
+        "purpose": "Tier word on the medal arc; Marcellus 400 at 0.24em on the career medal."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Certification codes and bar labels."
+      }
+    },
+    "shadows": [
+      {
+        "name": "medal-relief",
+        "value": "0 1px 0 color-mix(in srgb, #FFFFFF 40%, transparent) inset, 0 -2px 6px color-mix(in srgb, #000000 28%, transparent) inset, 0 18px 32px -14px rgba(0,0,0,0.55), 0 4px 10px -4px rgba(0,0,0,0.4)",
+        "purpose": "The struck metal disc, top-lit, resting in the tray."
+      },
+      {
+        "name": "case-recess-dark",
+        "value": "inset 0 3px 10px rgba(0,0,0,0.45), inset 0 -1px 0 color-mix(in srgb, #FFFFFF 6%, transparent), 0 1px 0 color-mix(in srgb, #FFFFFF 5%, transparent)",
+        "purpose": "Velvet tray pressed into the dark ground."
+      },
+      {
+        "name": "case-recess-light",
+        "value": "inset 0 3px 10px rgba(14,44,42,0.18), inset 0 -1px 0 #FFFFFF",
+        "purpose": "The tray on coin silver."
+      }
+    ],
+    "motion": [
+      {
+        "name": "e-out",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "The one easing curve for the site."
+      },
+      {
+        "name": "m-ui",
+        "value": "220ms",
+        "purpose": "Small UI state changes (buttons, chips)."
+      },
+      {
+        "name": "m-card",
+        "value": "320ms",
+        "purpose": "Cards and larger state changes."
+      },
+      {
+        "name": "mint-strike",
+        "value": "760ms main / 620ms tiers; tiers delayed 420ms + 140ms each; scale 1.06 > 0.985 > 1 with a brightness flash",
+        "purpose": "Struck once on arrival; desktop (>=1024px) with no reduced-motion preference; phones paint the final state."
+      },
+      {
+        "name": "medal-tilt",
+        "value": "transform 300ms e-out; rotateY up to 8deg, rotateX up to 6deg, perspective 700px",
+        "purpose": "Pointer-driven relief tilt on fine pointers; none on touch or reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone-max",
+        "value": "767.98px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "desktop",
+        "value": "1024px"
+      },
+      {
+        "name": "wide",
+        "value": "1280px"
+      },
+      {
+        "name": "xl",
+        "value": "1920px"
+      },
+      {
+        "name": "xxl",
+        "value": "2400px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one gold action per view: Contact me, the nav CTA.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#contact\">Contact me <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 20px; border-radius: 999px; border: 1px solid var(--btn, #D9A93F); background: var(--btn, #D9A93F); color: var(--on-btn, #14110A); font-family: Inter, system-ui, sans-serif; font-size: 0.9375rem; font-weight: 600; line-height: 1; text-decoration: none; transition: background-color 220ms cubic-bezier(0.22,1,0.36,1), border-color 220ms cubic-bezier(0.22,1,0.36,1); } .ds-btn-primary:hover { background: var(--btn-hover, #E6BC5A); border-color: var(--btn-hover, #E6BC5A); } .ds-btn-primary:focus-visible { outline: 2px solid var(--ink, #F1ECE2); outline-offset: 3px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Every secondary action: Download CV, LinkedIn, GitHub, copy.",
+      "html": "<a class=\"ds-btn-ghost\" href=\"#\">Download CV</a>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 20px; border-radius: 999px; background: transparent; border: 1px solid color-mix(in srgb, var(--ink, #F1ECE2) 75%, transparent); color: var(--ink, #F1ECE2); font-family: Inter, system-ui, sans-serif; font-size: 0.9375rem; font-weight: 600; line-height: 1; text-decoration: none; transition: background-color 220ms cubic-bezier(0.22,1,0.36,1), border-color 220ms cubic-bezier(0.22,1,0.36,1); } .ds-btn-ghost:hover { background: color-mix(in srgb, var(--ink, #F1ECE2) 8%, transparent); border-color: var(--ink, #F1ECE2); } .ds-btn-ghost:focus-visible { outline: 2px solid var(--ink, #F1ECE2); outline-offset: 3px; }"
+    },
+    {
+      "name": "Certification Chip",
+      "kind": "chip",
+      "refersTo": "chip-cert",
+      "description": "A certification code in the hero: gold-ruled pill in mono.",
+      "html": "<ul class=\"ds-chips\"><li class=\"ds-chip-cert\">DP-600</li><li class=\"ds-chip-cert\">DP-700</li><li class=\"ds-chip-cert\">PL-300</li></ul>",
+      "css": ".ds-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; } .ds-chip-cert { display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 999px; background: transparent; border: 1px solid color-mix(in srgb, var(--btn, #D9A93F) 55%, transparent); color: var(--ink, #F1ECE2); font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.8125rem; font-weight: 600; }"
+    },
+    {
+      "name": "Slicer Chip",
+      "kind": "chip",
+      "refersTo": "chip-slicer-selected",
+      "description": "Toggle chips that switch the featured case study; selected takes gold.",
+      "html": "<div class=\"ds-slicer\"><button class=\"ds-chip\" aria-pressed=\"true\">Fabric</button><button class=\"ds-chip\" aria-pressed=\"false\">Amazon</button></div>",
+      "css": ".ds-slicer { display: flex; gap: 6px; } .ds-chip { height: 32px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line-strong, #4F7570); background: transparent; color: var(--muted-ink, #BFCBC6); font-family: Inter, system-ui, sans-serif; font-size: 0.8125rem; font-weight: 600; cursor: pointer; transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease; } .ds-chip:hover { color: var(--ink, #F1ECE2); border-color: var(--ink, #F1ECE2); } .ds-chip[aria-pressed=\"true\"] { background: var(--btn, #D9A93F); border-color: var(--btn, #D9A93F); color: var(--on-btn, #14110A); } .ds-chip:focus-visible { outline: 2px solid var(--ink, #F1ECE2); outline-offset: 2px; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Contact form field: a raised velvet pill well with a gold caret.",
+      "html": "<label class=\"ds-field\"><span>Email</span><input type=\"email\" placeholder=\"you@company.com\"></label>",
+      "css": ".ds-field { display: grid; gap: 6px; font-family: Inter, system-ui, sans-serif; font-size: 0.9375rem; color: var(--ink, #F1ECE2); } .ds-field input { height: 48px; padding: 0 20px; border-radius: 999px; background: var(--sheet-raised, #1A4642); border: 1px solid transparent; color: var(--ink, #F1ECE2); font: inherit; caret-color: var(--btn, #D9A93F); } .ds-field input:focus-visible { outline: 2px solid var(--ink, #F1ECE2); outline-offset: 3px; }"
+    },
+    {
+      "name": "Medal",
+      "kind": "custom",
+      "refersTo": "medal-silver",
+      "description": "A struck medal: lit metal disc, raised rim, sunk field, tier word on the rim arc, one Marcellus figure.",
+      "html": "<div class=\"ds-medal ds-medal-silver\"><svg class=\"ds-medal-legend\" viewBox=\"0 0 200 200\" aria-hidden=\"true\"><defs><path id=\"ds-t\" d=\"M 22,100 A 78,78 0 0,1 178,100\"/></defs><circle cx=\"100\" cy=\"100\" r=\"93\" class=\"ds-medal-rim\"/><circle cx=\"100\" cy=\"100\" r=\"68\" class=\"ds-medal-field\"/><text class=\"ds-medal-text\"><textPath href=\"#ds-t\" startOffset=\"50%\" text-anchor=\"middle\">SILVER</textPath></text></svg><div class=\"ds-medal-face\"><span class=\"ds-medal-figure\">15 min</span><span class=\"ds-medal-caption\">refresh, from 4 h</span></div></div>",
+      "css": ".ds-medal { --m-hi: #F7DC8E; --m-mid: #D9A93F; --m-lo: #8E6A1E; --m-ink: #3A2A08; --m-edge: #6F5216; position: relative; display: grid; place-items: center; width: 160px; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 32% 26%, color-mix(in srgb, var(--m-hi) 90%, #FFFFFF) 0%, var(--m-hi) 14%, var(--m-mid) 46%, var(--m-lo) 100%); color: var(--m-ink); box-shadow: 0 1px 0 color-mix(in srgb, #FFFFFF 40%, transparent) inset, 0 -2px 6px color-mix(in srgb, #000000 28%, transparent) inset, 0 18px 32px -14px rgba(0,0,0,0.55), 0 4px 10px -4px rgba(0,0,0,0.4); transform: perspective(700px) rotateX(0deg) rotateY(0deg); transition: transform 300ms cubic-bezier(0.22,1,0.36,1); } .ds-medal:hover { transform: perspective(700px) rotateX(4deg) rotateY(-6deg); } .ds-medal-bronze { --m-hi: #EDBB8C; --m-mid: #B0703C; --m-lo: #5E3517; --m-ink: #1C0C03; --m-edge: #6B3C18; } .ds-medal-silver { --m-hi: #FFFFFF; --m-mid: #C9CED3; --m-lo: #6F777E; --m-ink: #1B2024; --m-edge: #59616A; } .ds-medal-legend { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; } .ds-medal-rim { fill: none; stroke: var(--m-edge); stroke-opacity: 0.55; stroke-width: 1.2; } .ds-medal-field { fill: color-mix(in srgb, var(--m-lo) 16%, transparent); stroke: var(--m-edge); stroke-opacity: 0.45; } .ds-medal-text { fill: var(--m-ink); font-family: Inter, sans-serif; font-size: 15px; font-weight: 700; letter-spacing: 0.2em; } .ds-medal-face { position: relative; display: grid; justify-items: center; gap: 2px; padding: 0 22%; text-align: center; } .ds-medal-figure { font-family: Marcellus, Georgia, serif; font-size: 26px; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums lining-nums; text-shadow: 0 1px 0 color-mix(in srgb, #FFFFFF 45%, transparent); } .ds-medal-caption { font-family: Inter, sans-serif; font-size: 11px; font-weight: 600; line-height: 1.25; } @media (prefers-reduced-motion: reduce) { .ds-medal, .ds-medal:hover { transform: none; } }"
+    },
+    {
+      "name": "Presentation Case",
+      "kind": "card",
+      "refersTo": "presentation-case",
+      "description": "The recessed velvet tray that holds the medals; the only inset depth on the page.",
+      "html": "<div class=\"ds-case\"><div class=\"ds-case-coin ds-coin-gold\"></div><div class=\"ds-case-coin ds-coin-silver\"></div><div class=\"ds-case-coin ds-coin-bronze\"></div></div>",
+      "css": ".ds-case { display: grid; grid-template-columns: repeat(3, 72px); gap: 18px; padding: 26px; border-radius: 32px; background: color-mix(in srgb, #000000 22%, var(--paper, #0E2C2A)); box-shadow: inset 0 3px 10px rgba(0,0,0,0.45), inset 0 -1px 0 color-mix(in srgb, #FFFFFF 6%, transparent), 0 1px 0 color-mix(in srgb, #FFFFFF 5%, transparent); } .ds-case-coin { width: 72px; aspect-ratio: 1; border-radius: 50%; box-shadow: 0 -2px 6px rgba(0,0,0,0.28) inset, 0 10px 18px -10px rgba(0,0,0,0.55); } .ds-coin-gold { background: radial-gradient(circle at 32% 26%, #F7DC8E, #D9A93F 46%, #8E6A1E); } .ds-coin-silver { background: radial-gradient(circle at 32% 26%, #FFFFFF, #C9CED3 46%, #6F777E); } .ds-coin-bronze { background: radial-gradient(circle at 32% 26%, #EDBB8C, #B0703C 46%, #5E3517); }"
+    },
+    {
+      "name": "Ruled Register",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Figures on hairlines: strong rule above, fine rules between, no tiles or icons.",
+      "html": "<dl class=\"ds-register\"><div><dt>Pipeline failures</dt><dd>&lt;1%</dd></div><div><dt>Refresh time</dt><dd>15 min</dd></div><div><dt>Manual reporting</dt><dd>−70%</dd></div></dl>",
+      "css": ".ds-register { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; border-top: 1px solid var(--line-strong, #4F7570); border-bottom: 1px solid var(--line, #24504C); } .ds-register > div { padding: 18px 20px; } .ds-register > div:first-child { padding-left: 0; } .ds-register > div + div { border-left: 1px solid var(--line, #24504C); } .ds-register dt { font-family: Inter, sans-serif; font-size: 0.8125rem; font-weight: 500; color: var(--muted-ink, #BFCBC6); } .ds-register dd { margin: 4px 0 0; font-family: Marcellus, Georgia, serif; font-size: clamp(2rem, 1.4rem + 1.6vw, 2.8rem); font-weight: 400; line-height: 1.1; color: var(--ink, #F1ECE2); font-variant-numeric: tabular-nums lining-nums; }"
+    },
+    {
+      "name": "Status Band",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Ruled availability band at the foot of the hero.",
+      "html": "<div class=\"ds-band\"><span><i class=\"ds-dot\"></i> Open to opportunities</span><span>Bengaluru · Remote</span><span>Replies within 24 hours</span></div>",
+      "css": ".ds-band { display: flex; flex-wrap: wrap; gap: 8px 40px; align-items: center; padding-top: 16px; border-top: 1px solid var(--line, #24504C); font-family: Inter, sans-serif; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted-ink, #BFCBC6); } .ds-band > span { display: inline-flex; align-items: center; gap: 8px; } .ds-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--sage, #E3BC63); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Mint",
+    "overview": "Results are struck, not listed. The site is a mint's presentation case: a deep case-velvet green ground (dark, the default theme) or a pale coin-silver ground (light), on which the headline results sit as metal medals refined bronze to silver to gold, the same ladder as the medallion data pipelines the work describes. Everything else on the page stays quiet so the metal reads as the only material with depth.\n\nThe voice is engraved rather than printed. A single display face, Marcellus, a flared roman cut like a medal legend, carries the name, every heading and every figure at one weight; Inter does the reading and the controls; IBM Plex Mono appears only for certification codes and data labels. Hierarchy comes from scale and spacing, never from bold display weight. Figures are set as ruled registers (a figure, a hairline, the next figure) rather than cards with icons.\n\nGold has one job outside the medals: it is the primary action. Tiers always name themselves in words, so the metals never carry meaning by colour alone, and both themes hold WCAG AA text contrast.",
+    "keyCharacteristics": [
+      "Velvet-green (dark) or coin-silver (light) ground; flat, borderless surfaces separated by tone.",
+      "Three real metals (bronze, silver, gold) rendered with radial relief, a raised rim and a sunk field.",
+      "One display voice (Marcellus 400) for name, headings and figures; Inter for text and UI.",
+      "Gold pill for the single primary action; ivory ghost pills for everything else.",
+      "Ruled registers for figures: hairlines, not tiles.",
+      "Motion is a single strike on arrival and a pointer-driven tilt; nothing loops on the medals."
+    ],
+    "rules": [
+      {
+        "name": "The Gold Is the Action Rule",
+        "body": "Outside the medals, a gold fill means \"do this\". One gold pill per view; every other button is an ivory (or ink) ghost outline.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tiers Name Themselves Rule",
+        "body": "Bronze, silver and gold are always paired with their word (the rim legend reads BRONZE, SILVER, GOLD, and a screen-reader line repeats the tier). Metal colour never carries meaning alone.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Grounds Rule",
+        "body": "Every colour is defined twice, once per theme (`--p-*` light, `--d-*` dark), and components read the semantic aliases (paper, sheet, ink, muted-ink, line, btn), never a raw hex. Text pairs hold 4.5:1 in both themes.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Voice Rule",
+        "body": "Marcellus is the only display face and is used at 400 only. No bold headings, no second display family.",
+        "section": "typography"
+      },
+      {
+        "name": "The Struck Figure Rule",
+        "body": "Numbers that prove something are set in Marcellus with tabular lining numerals, never in the body face.",
+        "section": "typography"
+      },
+      {
+        "name": "The Ruled Register Rule",
+        "body": "Groups of figures are laid out as a register: a strong hairline above, a figure per cell, a fine hairline between cells and beneath, no backgrounds, no radius, no icons. Impact KPIs run five across (two on phones); About figures run as a ruled vertical list.",
+        "section": "layout"
+      },
+      {
+        "name": "The Only Metal Has Depth Rule",
+        "body": "Shadows belong to objects (medals, the tray). UI surfaces stay flat; a card that needs separation takes a tone step, not a shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do reserve the gold fill (action-gold) for the single primary action in a view, with on-gold text.",
+      "Do name every tier in words alongside its metal: rim legend plus a screen-reader line.",
+      "Do set every proof figure in Marcellus 400 with tabular lining numerals.",
+      "Do lay groups of figures out as ruled registers: a strong hairline above, fine hairlines between, no tile backgrounds.",
+      "Do separate surfaces by tone step (ground, sheet, raised) and keep shadows for the medals and the case.",
+      "Do define every new colour in both themes and check text pairs at 4.5:1 in each.",
+      "Do strike motion once and gate it behind prefers-reduced-motion and the 1024px breakpoint."
+    ],
+    "donts": [
+      "Don't put a small uppercase label above a section heading; sections open with the Marcellus heading itself.",
+      "Don't use bold or a second family for display type.",
+      "Don't let colour alone distinguish bronze, silver and gold, or before and after.",
+      "Don't fill secondary buttons with gold or any colour; they are ghost outlines.",
+      "Don't loop, pulse or idle-animate the medals.",
+      "Don't add icon cards or nested tiles for figures.",
+      "Don't use gold as text on the light ground; the light accent is Struck Bronze Text."
+    ]
+  }
+}

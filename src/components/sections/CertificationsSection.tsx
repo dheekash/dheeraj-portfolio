@@ -37,7 +37,6 @@ export function CertificationsSection() {
     <section id="certifications" className="section sx" aria-labelledby="certs-title">
       <div className="container">
         <header className="sx-head reveal">
-          <p className="sx-eyebrow">Credentials</p>
           <h2 id="certs-title" className="sx-title">
             Certifications &amp; education<span className="sx-dot">.</span>
           </h2>

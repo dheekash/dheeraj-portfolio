@@ -17,9 +17,9 @@ export type ReportStudy = {
 };
 
 /**
- * The hero's "report page": KPI cards across the top, a slicer of featured
- * case studies, and the selected study's headline result as a before/after
- * bar visual with two supporting cards. It behaves like a small report:
+ * The impact register: the headline numbers ruled across the top like an
+ * assay ledger, a slicer of featured case studies, and the selected study's
+ * headline result as before/after bars with two supporting figures. It behaves like a small report:
  * the slicer is a group of toggle buttons and the visual area announces
  * its change politely.
  */
@@ -30,12 +30,6 @@ export function ReportCanvas({ kpis, studies }: { kpis: { value: string; label: 
 
   return (
     <figure className="rc" aria-label="Impact report">
-      <div className="rc-bar" aria-hidden>
-        <span className="rc-dots"><span /><span /><span /></span>
-        <span className="rc-file">impact-report</span>
-        <span className="rc-live"><span className="rc-live-dot" /> Live</span>
-      </div>
-
       <dl className="rc-kpis">
         {kpis.map((k) => (
           <div key={k.label} className="rc-kpi">
