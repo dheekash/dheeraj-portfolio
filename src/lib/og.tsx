@@ -10,7 +10,7 @@ export const OG = {
   muted: "#B0B6C0",
   soft: "#FFFFFF",
   ice: "#D0D6E0",
-  accent: "#E4F222",
+  accent: "#D0D6E0",
   panel: "#0F1011",
   line: "rgba(255,255,255,0.12)",
 };
@@ -25,7 +25,7 @@ const db = (cx: number, top: number, bottom: number, body: string, cap: string) 
 export const LOGO_SRC =
   "data:image/svg+xml," +
   encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 118 40"><g fill="none" stroke="#D0D6E0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5C7 5 6.5 7 6.5 10.5V15.5C6.5 18 5.5 20 2.5 20C5.5 20 6.5 22 6.5 24.5V29.5C6.5 33 7 35 11 35"/><path d="M107 5C111 5 111.5 7 111.5 10.5V15.5C111.5 18 112.5 20 115.5 20C112.5 20 111.5 22 111.5 24.5V29.5C111.5 33 111 35 107 35"/></g><path d="M16 4H31A16 16 0 0 1 31 36H16ZM24.5 11V29H30.5A7 9 0 0 0 30.5 11Z" fill="#E4F222" fill-rule="evenodd"/>${db(31, 12, 28, "#FFFFFF", "#FFFFFF")}<path d="M52 4H61V17L73 4H85L70 19.5L86.5 36H74.5L64 25.3L61 28.4V36H52Z" fill="#FFFFFF"/>${db(94, 16, 31, "#E4F222", "#D0D6E0")}</svg>`,
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 118 40"><g fill="none" stroke="#D0D6E0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5C7 5 6.5 7 6.5 10.5V15.5C6.5 18 5.5 20 2.5 20C5.5 20 6.5 22 6.5 24.5V29.5C6.5 33 7 35 11 35"/><path d="M107 5C111 5 111.5 7 111.5 10.5V15.5C111.5 18 112.5 20 115.5 20C112.5 20 111.5 22 111.5 24.5V29.5C111.5 33 111 35 107 35"/></g><path d="M16 4H31A16 16 0 0 1 31 36H16ZM24.5 11V29H30.5A7 9 0 0 0 30.5 11Z" fill="#D0D6E0" fill-rule="evenodd"/>${db(31, 12, 28, "#FFFFFF", "#FFFFFF")}<path d="M52 4H61V17L73 4H85L70 19.5L86.5 36H74.5L64 25.3L61 28.4V36H52Z" fill="#FFFFFF"/>${db(94, 16, 31, "#D0D6E0", "#D0D6E0")}</svg>`,
   );
 
 /** Void backdrop with two soft grey glows; children are laid out top to bottom. */
