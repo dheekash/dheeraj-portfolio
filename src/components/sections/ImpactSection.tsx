@@ -45,7 +45,6 @@ export function ImpactSection() {
     <section id="impact" className="section sx" aria-labelledby="impact-title">
       <div className="container">
         <header className="sx-head reveal">
-          <p className="sx-eyebrow">Impact</p>
           <h2 id="impact-title" className="sx-title">
             Impact &amp; highlights<span className="sx-dot">.</span>
           </h2>

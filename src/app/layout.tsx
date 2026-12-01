@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, IBM_Plex_Mono, Inter, Manrope } from "next/font/google";
+import { IBM_Plex_Mono, Inter, Manrope, Marcellus } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
@@ -34,12 +34,12 @@ const inter = Inter({
   display: "swap",
 });
 
-/* Mercury (the default palette) headings: Archivo with its width axis, set
-   wide at weight 480. */
-const archivo = Archivo({
+/* The Mint's display voice: Marcellus, a flared roman cut like a medal's
+   engraved legend. One weight; hierarchy comes from scale and spacing. */
+const marcellus = Marcellus({
   subsets: ["latin"],
-  axes: ["wdth"],
-  variable: "--font-archivo",
+  weight: "400",
+  variable: "--font-marcellus",
   display: "swap",
 });
 
@@ -56,7 +56,7 @@ const siteUrl = SITE_URL;
    Dark is the default theme; ThemeProvider keeps this in sync when the
    visitor switches. */
 export const viewport: Viewport = {
-  themeColor: "#171721",
+  themeColor: "#0E2C2A",
 };
 
 export const metadata: Metadata = {
@@ -169,12 +169,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-palette="mercury"
+      data-palette="mint"
       suppressHydrationWarning
-      className={`dark ${manrope.variable} ${inter.variable} ${plexMono.variable} ${archivo.variable}`}
+      className={`dark ${manrope.variable} ${inter.variable} ${plexMono.variable} ${marcellus.variable}`}
     >
       <head>
-        {/* Dark is the default (set on <html>, with the Mercury palette).
+        {/* Dark is the default (set on <html>, with the Mint palette).
             Light is applied before paint only when the visitor chose it on
             an earlier visit. */}
         <script

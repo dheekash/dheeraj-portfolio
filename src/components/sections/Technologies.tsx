@@ -24,7 +24,6 @@ export function Technologies() {
     <section id="skills" className="section sx" aria-labelledby="skills-title">
       <div className="container">
         <header className="sx-head reveal">
-          <p className="sx-eyebrow">Skills</p>
           <h2 id="skills-title" className="sx-title">
             Technical expertise<span className="sx-dot">.</span>
           </h2>

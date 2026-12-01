@@ -26,7 +26,6 @@ export function Experience() {
     <section id="experience" className="section sx" aria-labelledby="experience-title">
       <div className="container">
         <header className="sx-head reveal">
-          <p className="sx-eyebrow">Career</p>
           <h2 id="experience-title" className="sx-title">
             Work Experience<span className="sx-dot">.</span>
           </h2>

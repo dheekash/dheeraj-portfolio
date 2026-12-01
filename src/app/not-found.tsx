@@ -12,7 +12,6 @@ export default function NotFound() {
   return (
     <section className="nf" aria-labelledby="nf-title">
       <div className="container nf-inner">
-        <p className="sx-eyebrow">Error 404</p>
         <h1 id="nf-title" className="sx-title nf-title">
           This page doesn&rsquo;t exist<span className="sx-dot">.</span>
         </h1>

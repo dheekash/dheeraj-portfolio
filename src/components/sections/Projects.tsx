@@ -85,7 +85,6 @@ export function Projects() {
       <div className="container">
         <header className="pt-heading sx-head-row reveal">
           <div>
-            <p className="sx-eyebrow">Featured work</p>
             <h2 id="work-title" className="sx-title">
               Selected projects
               <span className="sx-dot">.</span>

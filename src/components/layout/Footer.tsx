@@ -26,7 +26,6 @@ export function Footer() {
       <div className="container cf-inner">
         <div className="cf-top">
           <div className="cf-pitch reveal">
-            <p className="sx-eyebrow">Get in touch</p>
             <h2 id="contact-title" className="sx-title cf-title">
               Let&rsquo;s work together
               <span className="sx-dot">.</span>
