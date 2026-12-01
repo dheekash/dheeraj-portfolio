@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, IBM_Plex_Mono, Inter, Manrope } from "next/font/google";
+import { IBM_Plex_Mono, Inter, Manrope, Space_Grotesk } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
@@ -34,12 +34,12 @@ const inter = Inter({
   display: "swap",
 });
 
-/* Mercury (the default palette) headings: Archivo with its width axis, set
-   wide at weight 480. */
-const archivo = Archivo({
+/* Headings and figures: Space Grotesk, the free stand-in for the style
+   reference's display face. */
+const grotesk = Space_Grotesk({
   subsets: ["latin"],
-  axes: ["wdth"],
-  variable: "--font-archivo",
+  weight: ["400", "500", "600"],
+  variable: "--font-grotesk",
   display: "swap",
 });
 
@@ -56,7 +56,7 @@ const siteUrl = SITE_URL;
    Dark is the default theme; ThemeProvider keeps this in sync when the
    visitor switches. */
 export const viewport: Viewport = {
-  themeColor: "#171721",
+  themeColor: "#05060F",
 };
 
 export const metadata: Metadata = {
@@ -169,12 +169,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-palette="mercury"
+      data-palette="midnight"
       suppressHydrationWarning
-      className={`dark ${manrope.variable} ${inter.variable} ${plexMono.variable} ${archivo.variable}`}
+      className={`dark ${manrope.variable} ${inter.variable} ${plexMono.variable} ${grotesk.variable}`}
     >
       <head>
-        {/* Dark is the default (set on <html>, with the Mercury palette).
+        {/* Dark is the default (set on <html>, with the Midnight palette).
             Light is applied before paint only when the visitor chose it on
             an earlier visit. */}
         <script
