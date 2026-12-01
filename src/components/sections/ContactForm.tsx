@@ -153,10 +153,13 @@ export function ContactForm() {
         {status === "error" ? (serverError ? `${serverError}` : "The message didn’t send. Try again, or email me directly.") : ""}
       </p>
 
-      <button type="submit" className="btn btn-primary" disabled={status === "submitting"} style={{ justifySelf: "start" }}>
-        {status === "submitting" ? <Loader2 size={16} className="animate-spin" aria-hidden /> : <Send size={16} aria-hidden />}
-        Send message
-      </button>
+      <div className="form-actions">
+        <button type="submit" className="btn btn-primary" disabled={status === "submitting"}>
+          {status === "submitting" ? <Loader2 size={16} className="animate-spin" aria-hidden /> : <Send size={16} aria-hidden />}
+          {status === "submitting" ? "Sending" : "Send message"}
+        </button>
+        <p className="form-note">Replies within 24 hours.</p>
+      </div>
     </form>
   );
 }

@@ -17,7 +17,7 @@ const stats = [
   { value: "15", label: "Country markets" },
 ];
 
-/* The three cards beside the portrait: the lead result of three case
+/* The three cards under the portrait: the lead result of three case
    studies, read from the case-study data. */
 const highlights = ["fabric-lakehouse-migration", "manufacturing-analytics-suite", "seller-analytics-platform"].map(
   (slug) => getStudy(slug)!,
@@ -25,7 +25,7 @@ const highlights = ["fabric-lakehouse-migration", "manufacturing-analytics-suite
 
 /**
  * A portfolio opening: who I am and how to reach me, with my portrait
- * and three results beside it, and four facts along the bottom.
+ * and three results under it, and four facts along the bottom.
  */
 export function Hero() {
   return (

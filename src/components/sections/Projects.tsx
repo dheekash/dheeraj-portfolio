@@ -7,8 +7,9 @@ import { Figure } from "@/components/common/Figure";
 
 /**
  * Every project as a card in one grid, so the work can be scanned at a
- * glance: a cover with the headline result, then the problem, the solution,
- * the other results and the stack. The whole card opens the case study.
+ * glance: a cover with the headline result, then the title, a short
+ * summary and the stack. The full problem, solution and results are on the
+ * case-study page; the whole card opens it.
  */
 export function Projects() {
   return (
@@ -27,7 +28,7 @@ export function Projects() {
 
         <ul className="pj">
           {caseStudies.map((s) => {
-            const [lead, ...rest] = s.impact;
+            const [lead] = s.impact;
             return (
               <li key={s.slug} className="pj-card reveal">
                 <div className="pj-cover">
@@ -42,15 +43,7 @@ export function Projects() {
                   <h3 className="pj-title">
                     <Link href={`/work/${s.slug}`} className="pj-link">{s.title}</Link>
                   </h3>
-                  <dl className="pj-story">
-                    <div><dt>Problem</dt><dd>{s.problem}</dd></div>
-                    <div><dt>Solution</dt><dd>{s.action}</dd></div>
-                  </dl>
-                  <ul className="pj-results" aria-label="More results">
-                    {rest.map((r) => (
-                      <li key={r.label}><strong><Figure value={r.value} /></strong> {r.label}</li>
-                    ))}
-                  </ul>
+                  <p className="pj-summary">{s.summary}</p>
                   <ul className="pj-stack" aria-label="Stack">
                     {s.stack.slice(0, 4).map((t) => (
                       <li key={t} translate="no">

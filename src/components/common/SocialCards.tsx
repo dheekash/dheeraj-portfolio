@@ -5,9 +5,8 @@ import { profile } from "@/data/profile";
 import { CV_PDF, CV_PDF_NAME } from "@/lib/site";
 
 /**
- * Four ways to reach me as one rounded 2×2 block (after a Uiverse.io card
- * set by Praashoo7): each tile's outer corner is rounded, and on hover a
- * tile grows its corner and fills with the brand colour.
+ * Four ways to reach me in one row of rounded tiles: on hover a tile lifts
+ * and fills with the brand colour (after a Uiverse.io card set by Praashoo7).
  */
 export function SocialCards() {
   return (

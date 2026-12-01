@@ -28,7 +28,7 @@ export function Footer() {
           <div className="cf-pitch reveal">
             <p className="sx-eyebrow">Get in touch</p>
             <h2 id="contact-title" className="sx-title cf-title">
-              Let&rsquo;s work together
+              Let&rsquo;s Work Together
               <span className="sx-dot">.</span>
             </h2>
             <p className="cf-intro">
