@@ -21,8 +21,7 @@ export function Projects() {
             Projects<span className="sx-dot">.</span>
           </h2>
           <p className="sx-intro">
-            Enterprise builds across Power BI, Microsoft Fabric, Snowflake and Databricks. Each one
-            starts with a business problem and ends with a measured result.
+            Enterprise builds across Power BI, Microsoft Fabric, Snowflake and Databricks.
           </p>
         </header>
 

@@ -1,14 +1,7 @@
 /**
- * A result figure such as "12% → <1%". Manrope draws "<" and ">" as small
- * chevrons that read as "‹1%", so those two characters are set in Inter.
+ * A result figure such as "12% → <1%". Kept as one component so every
+ * figure on the site is set the same way.
  */
 export function Figure({ value }: { value: string }) {
-  if (!/[<>]/.test(value)) return <>{value}</>;
-  return (
-    <>
-      {value.split(/([<>])/).map((part, i) =>
-        part === "<" || part === ">" ? <span key={i} className="fig-sym">{part}</span> : part,
-      )}
-    </>
-  );
+  return <>{value}</>;
 }

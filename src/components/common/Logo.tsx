@@ -1,12 +1,10 @@
 /**
- * {DK} wordmark in the site palette: a cobalt D holding a white database,
- * a K in the text colour, and one red database — the same red as the
- * site's markers — between code braces. Drawn as shapes, not type, so it
- * has no font dependency and no background box. Braces and the K take
- * their colour from CSS (.logo-brace, .logo-k) so they read on both
- * light and dark grounds.
- * In the nav, the two databases drop in on load and the red one pulses
- * once (CSS, .logo-db).
+ * {DK} wordmark in the site palette: a grey D holding a white database,
+ * a K in the text colour, and a second grey database, between code
+ * braces. Drawn as shapes, not type, so it has no font dependency and no
+ * background box. Braces and the K take their colour from CSS
+ * (.logo-brace, .logo-k) so they read on both light and dark grounds.
+ * In the nav, the two databases drop in on load (CSS, .logo-db).
  * Keep the letterforms in sync with src/app/icon.svg and the copy in
  * src/app/opengraph-image.tsx.
  */

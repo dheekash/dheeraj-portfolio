@@ -28,19 +28,6 @@ export function ArchitectureDiagram({ study, caption = true }: { study: CaseStud
   );
 }
 
-/** Compact one-line version for smaller project cards. */
-export function NodeChain({ study }: { study: CaseStudy }) {
-  return (
-    <ol className="chain" aria-label={`Architecture: ${study.flow.map((f) => f.node).join(", then ")}`}>
-      {study.flow.map((step) => (
-        <li key={step.stage} className={step.output ? "is-output" : undefined} aria-hidden>
-          {step.node}
-        </li>
-      ))}
-    </ol>
-  );
-}
-
 /** Vertical list version, used on the case-study page beside the prose. */
 export function ArchitectureFlow({ study }: { study: CaseStudy }) {
   return (
