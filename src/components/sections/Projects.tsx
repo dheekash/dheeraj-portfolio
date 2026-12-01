@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { caseStudies, metaOf } from "@/data/work";
+import { caseStudies, metaOf, tracks } from "@/data/work";
+import { ProjectFilter } from "@/components/sections/ProjectFilter";
 import { Mark, hasMark } from "@/components/common/Mark";
 import { leadOf } from "@/lib/results";
 import { Figure } from "@/components/common/Figure";
@@ -25,11 +26,16 @@ export function Projects() {
           </p>
         </header>
 
+        <ProjectFilter
+          total={caseStudies.length}
+          options={tracks.map((t) => ({ name: t, count: caseStudies.filter((s) => s.track === t).length }))}
+        />
+
         <ul className="pj">
           {caseStudies.map((s) => {
             const [lead] = s.impact;
             return (
-              <li key={s.slug} className="pj-card reveal">
+              <li key={s.slug} className="pj-card reveal" data-track={s.track}>
                 <div className="pj-cover">
                   <span className="pj-logo" aria-hidden><Mark name={leadOf[s.slug]} size={24} /></span>
                   <p className="pj-lead">
