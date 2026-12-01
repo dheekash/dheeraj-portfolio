@@ -401,14 +401,3 @@ export const getStudy = (slug: string) => caseStudies.find((s) => s.slug === slu
 
 /** "Client · domain · type", the line shown above or under a study's title. */
 export const metaOf = (s: CaseStudy) => [s.client, s.domain, s.type].filter(Boolean).join(" · ");
-
-/**
- * Colour role of an impact figure. Improvements read as "positive"; money
- * and plain counts (scale, not change) read as "money" / "count" so the
- * page does not paint every number green.
- */
-export function impactTone(value: string): "positive" | "money" | "count" {
-  if (/^≈?\$/.test(value)) return "money";
-  if (/^\d[\d.,]*[MK]?\+?$/.test(value)) return "count";
-  return "positive";
-}

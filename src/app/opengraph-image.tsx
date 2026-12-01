@@ -6,8 +6,8 @@ export const alt = "Dheeraj Kashyap, BI & Analytics Engineer: Power BI and Micro
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-/* Link-preview card in the site's palette: navy ground, cobalt glow and
-   figures, one red point. Figures match the home-page results. */
+/* Link-preview card in the site's palette: near-black ground, soft grey
+   glow, grey figures. Figures match the home-page results. */
 const results = [
   { value: "<1%", label: "Pipeline failures", from: "from 12%" },
   { value: "<5 min", label: "Fraud detection", from: "from 24 hrs" },

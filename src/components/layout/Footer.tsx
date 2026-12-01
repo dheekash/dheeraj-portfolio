@@ -32,7 +32,7 @@ export function Footer() {
               <span className="sx-dot">.</span>
             </h2>
             <p className="cf-intro">
-              Let&rsquo;s talk about the architecture, the dashboard, or everything in between.
+              Hiring for a BI or Fabric role, or need a reporting platform built? Send a message.
             </p>
 
             {/* The facts a recruiter checks first, all from the site's own copy. */}

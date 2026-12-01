@@ -42,3 +42,7 @@ Inter (variable) at weight 510 with tight tracking for headings and figures, Int
 - WCAG AA contrast in both themes, visible focus, reduced-motion support.
 - No backdrop blur on phones; only the floating hero cards blur, from 1024px up.
 - The floating cards enter once. No looping float.
+- Copy says what was built and for whom, with figures from the owner's own data. No filler openers, buzzwords, placeholder text, invented testimonials or unsourced statistics.
+- No emoji icons, no purple-to-blue gradients, no generated imagery. Cards are tiered: projects, experience, certifications and skills are full panels; facts, figures and education are outlined only.
+- Every link and button must work: internal anchors resolve, external links return 200, the form shows an error rather than a fake success.
+- No dead code: unused components, types, data fields and CSS rules are removed, and comments name the current design.
