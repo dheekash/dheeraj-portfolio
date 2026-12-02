@@ -5,9 +5,8 @@ import { createContext, useContext, useEffect, useState } from "react";
 type Theme = "light" | "dark";
 
 /* Keeps <meta name="theme-color"> on the page background so browser chrome
-   matches the page: reads --paper (palette- and theme-aware), with the Void
-   palette's values as a fallback. */
-const THEME_COLOR: Record<Theme, string> = { light: "#F7F8F8", dark: "#08090A" };
+   matches the page. */
+const THEME_COLOR: Record<Theme, string> = { light: "#FFFFFF", dark: "#17191C" };
 
 function syncThemeColor(theme: Theme) {
   let tag = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
@@ -16,8 +15,7 @@ function syncThemeColor(theme: Theme) {
     tag.name = "theme-color";
     document.head.appendChild(tag);
   }
-  const paper = getComputedStyle(document.documentElement).getPropertyValue("--paper").trim();
-  tag.content = /^#[0-9a-f]{3,8}$/i.test(paper) ? paper : THEME_COLOR[theme];
+  tag.content = THEME_COLOR[theme];
 }
 
 const ThemeContext = createContext<{ theme: Theme; toggle: () => void }>({
@@ -31,7 +29,7 @@ const ThemeContext = createContext<{ theme: Theme; toggle: () => void }>({
  * on an earlier visit. This provider mirrors that into React state.
  */
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>("dark");
+  const [theme, setTheme] = useState<Theme>("light");
 
   useEffect(() => {
     const current: Theme = document.documentElement.classList.contains("dark") ? "dark" : "light";

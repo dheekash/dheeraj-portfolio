@@ -25,7 +25,7 @@ function Field({
       <label htmlFor={id}>{label}</label>
       {children}
       {error && (
-        <p id={`${id}-error`} className="field-error m-0">
+        <p id={`${id}-error`} className="field-error">
           {error}
         </p>
       )}
@@ -83,12 +83,10 @@ export function ContactForm() {
 
   if (status === "success") {
     return (
-      <div className="card" role="status">
-        <p className="title-3 m-0">Message sent</p>
-        <p className="small" style={{ marginTop: 8 }}>
-          Thanks for getting in touch. I usually reply within 24 hours.
-        </p>
-        <button type="button" className="link-arrow" onClick={() => setStatus("idle")}>
+      <div className="form-done" role="status">
+        <p className="form-title">Message sent</p>
+        <p>Thanks for getting in touch. I usually reply within 24 hours.</p>
+        <button type="button" className="text-btn" onClick={() => setStatus("idle")}>
           Send another message
         </button>
       </div>
@@ -97,7 +95,7 @@ export function ContactForm() {
 
   return (
     <form
-      className="card form"
+      className="form"
       noValidate
       onSubmit={(e) => {
         e.preventDefault();
@@ -105,9 +103,7 @@ export function ContactForm() {
       }}
       aria-labelledby="form-title"
     >
-      <h3 id="form-title" className="title-3" style={{ fontSize: "1.125rem" }}>
-        Send a message
-      </h3>
+      <h3 id="form-title" className="form-title">Send a message</h3>
       <Field id={IDS.name} label="Name" error={errors.name}>
         <input id={IDS.name} name="name" autoComplete="name" maxLength={100} value={values.name} onChange={set("name")} {...invalid("name")} />
       </Field>
@@ -149,7 +145,7 @@ export function ContactForm() {
         <input id="contact-company" name="company" tabIndex={-1} autoComplete="off" value={company} onChange={(e) => setCompany(e.target.value)} />
       </div>
 
-      <p aria-live="polite" className="form-status m-0" style={{ color: "#F0A190" }}>
+      <p aria-live="polite" className="form-status">
         {status === "error" ? (serverError ? `${serverError}` : "The message didn’t send. Try again, or email me directly.") : ""}
       </p>
 

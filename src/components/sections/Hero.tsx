@@ -1,96 +1,58 @@
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { DownloadButton } from "@/components/common/DownloadButton";
-import { Mark } from "@/components/common/Mark";
-import { LinkedinIcon } from "@/components/common/SocialIcons";
-import { Figure } from "@/components/common/Figure";
 import { profile } from "@/data/profile";
+import { resume } from "@/data/resume";
 import { allCredentials } from "@/data/credentials";
-import { caseStudies, getStudy } from "@/data/work";
-
-const stats = [
-  { value: "7+", label: "Years experience" },
-  { value: String(caseStudies.length), label: "Projects" },
-  { value: String(allCredentials.length), label: "Certifications" },
-  { value: "15", label: "Country markets" },
-];
-
-/* The three cards under the portrait: the lead result of three case
-   studies, read from the case-study data. */
-const highlights = ["fabric-lakehouse-migration", "manufacturing-analytics-suite", "seller-analytics-platform"].map(
-  (slug) => getStudy(slug)!,
-);
+import { CV_PDF, CV_PDF_NAME } from "@/lib/site";
 
 /**
- * A portfolio opening: who I am and how to reach me, with my portrait
- * and three results under it, and four facts along the bottom.
+ * Who this is and how to reach him: name and résumé headline, what he
+ * builds, the record in one sentence, and the portrait. On phones the
+ * portrait shrinks to sit beside the name, so the first screen still shows
+ * face, role and both actions.
  */
 export function Hero() {
   return (
-    <section id="top" className="ph" aria-labelledby="hero-title">
-      <div className="container">
-        <div className="ph-grid">
-          <div className="ph-copy">
-            <h1 id="hero-title" className="ph-name">Dheeraj Kashyap</h1>
-            <p className="ph-role">BI &amp; Analytics Engineer</p>
-            <p className="ph-lede">
-              I build reporting that cuts hours to minutes, with Power BI, Microsoft Fabric, Snowflake
-              and Databricks.
-            </p>
-            <div className="ph-actions">
-              <a href="#contact" className="btn btn-primary">
-                Contact me <ArrowRight size={16} aria-hidden />
-              </a>
-              <DownloadButton />
-              <a href={profile.linkedinUrl} target="_blank" rel="noopener noreferrer" className="sx-icon-btn" aria-label="LinkedIn profile (opens in a new tab)" title="LinkedIn">
-                <LinkedinIcon size={20} />
-                <span className="hx-icon-label">LinkedIn</span>
-              </a>
-              <a href={profile.githubUrl} target="_blank" rel="noopener noreferrer" className="sx-icon-btn" aria-label="GitHub profile (opens in a new tab)" title="GitHub">
-                <Mark name="GitHub" size={20} />
-                <span className="hx-icon-label">GitHub</span>
-              </a>
-            </div>
-            <p className="ph-status">
-              <span className="fx-status-dot" aria-hidden />
-              Open to opportunities<span className="ph-status-loc"> · Bengaluru · Remote</span>
-            </p>
-          </div>
-
-          <div className="ph-visual">
-            <div className="ph-photo">
-              <Image
-                src="/images/portrait.webp"
-                alt="Dheeraj Kashyap"
-                width={1000}
-                height={1340}
-                priority
-                sizes="(min-width: 1024px) 400px, 80vw"
-              />
-            </div>
-            <ul className="ph-floats" aria-label="Selected results">
-              {highlights.map((s) => (
-                <li key={s.slug}>
-                  <Link href={`/work/${s.slug}`} className="ph-float">
-                    <strong><Figure value={s.impact[0].value} /></strong>
-                    <span className="ph-float-label">{s.impact[0].label}</span>
-                    <span className="sr-only">, from the {s.title} case study</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+    <section id="top" className="hero" aria-labelledby="hero-title">
+      <div className="wrap hero-grid">
+        <div className="hero-id">
+          <h1 id="hero-title" className="hero-name">Dheeraj Kashyap</h1>
+          <p className="hero-role">{resume.headline}</p>
         </div>
 
-        <dl className="ph-stats">
-          {stats.map((s) => (
-            <div key={s.label} className="ph-stat">
-              <dt>{s.label}</dt>
-              <dd>{s.value}</dd>
-            </div>
-          ))}
-        </dl>
+        <div className="hero-photo">
+          <Image
+            src="/images/portrait.webp"
+            alt="Portrait of Dheeraj Kashyap"
+            width={1000}
+            height={1340}
+            priority
+            sizes="(min-width: 900px) 420px, 104px"
+          />
+        </div>
+
+        <div className="hero-copy">
+          <p className="hero-lede">
+            I build reporting that cuts hours to minutes, with Power BI, Microsoft Fabric, Snowflake
+            and Databricks.
+          </p>
+          <p className="hero-facts">
+            7+ years delivering enterprise analytics, {allCredentials.length} certifications, and
+            work across 15 country markets. Open to full-time BI roles and consulting, from Bengaluru or
+            remote.
+          </p>
+          <div className="actions">
+            <a href="#contact" className="btn btn-primary">Contact me</a>
+            <a href={CV_PDF} download={CV_PDF_NAME} className="btn btn-line">Download CV (PDF)</a>
+          </div>
+          <p className="hero-links">
+            <a className="link" href={profile.linkedinUrl} target="_blank" rel="noopener noreferrer">
+              LinkedIn<span className="sr-only"> (opens in a new tab)</span>
+            </a>
+            <a className="link" href={profile.githubUrl} target="_blank" rel="noopener noreferrer">
+              GitHub<span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </p>
+        </div>
       </div>
     </section>
   );

@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
-import { DownloadButton } from "@/components/common/DownloadButton";
 import { profile } from "@/data/profile";
 import { resume } from "@/data/resume";
-import { SITE_URL, pageMeta } from "@/lib/site";
+import { CV_PDF, CV_PDF_NAME, SITE_URL, pageMeta } from "@/lib/site";
 import { PrintButton } from "@/components/common/PrintButton";
 
 export const metadata: Metadata = pageMeta({
@@ -17,17 +15,17 @@ const host = SITE_URL.replace(/^https?:\/\//, "");
 const strip = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "");
 
 /**
- * The résumé as a web page (src/data/resume.ts). On screen it is a document
- * card with a download for the résumé PDF and a print button; printed, it
- * is a plain A4 document with no site chrome.
+ * The résumé as a web page (src/data/resume.ts), with a download for the
+ * résumé PDF and a print button. Printed, it is a plain A4 document with no
+ * site navigation.
  */
 export default function CvPage() {
   return (
-    <div className="cv-wrap">
-      <div className="container cv-tools">
-        <Link href="/" className="link-arrow cs-back"><ArrowLeft size={16} aria-hidden /> Back to the site</Link>
-        <span className="cv-actions">
-          <DownloadButton label="Download PDF" className="is-primary" />
+    <div className="wrap cv-wrap">
+      <div className="cv-tools">
+        <Link href="/" className="link back">Back to the site</Link>
+        <span className="actions">
+          <a href={CV_PDF} download={CV_PDF_NAME} className="btn btn-primary">Download PDF</a>
           <PrintButton />
         </span>
       </div>
@@ -36,10 +34,10 @@ export default function CvPage() {
         <header className="cv-head">
           <div>
             <h1 className="cv-name">{profile.name}</h1>
-            {/* Each name stays whole; lines break only at the separators. */}
+            {/* Each name stays whole; lines break only between names. */}
             <p className="cv-role">
               {[resume.headline, ...resume.tools].map((t, i) => (
-                <span key={t}>{i > 0 && " · "}<span className="cv-nb">{t}</span></span>
+                <span key={t}>{i > 0 && ", "}<span className="cv-nb">{t}</span></span>
               ))}
             </p>
           </div>
@@ -74,7 +72,7 @@ export default function CvPage() {
                 <h3>{r.title}</h3>
                 <p className="cv-when">{r.start} – {r.end}</p>
               </div>
-              <p className="cv-org">{r.company} · {r.where}</p>
+              <p className="cv-org">{r.company}, {r.where}</p>
               <ul className="cv-bullets">
                 {r.bullets.map((b) => <li key={b}>{b}</li>)}
               </ul>
@@ -87,7 +85,7 @@ export default function CvPage() {
           {resume.projects.map((p) => (
             <div key={p.name} className="cv-role-block">
               <div className="cv-row">
-                <h3>{p.name} · <span>{p.client}</span></h3>
+                <h3>{p.name} <span>{p.client}</span></h3>
                 <p className="cv-when">{p.year}</p>
               </div>
               <dl className="cv-kv">
@@ -103,7 +101,7 @@ export default function CvPage() {
             <h2>Certifications</h2>
             <ul className="cv-certs">
               {resume.certifications.map((c) => (
-                <li key={c.name}>{c.name} <span className="cv-muted">· {c.issuer}, {c.year}</span></li>
+                <li key={c.name}>{c.name} <span className="cv-muted">{c.issuer}, {c.year}</span></li>
               ))}
             </ul>
           </section>
@@ -112,7 +110,7 @@ export default function CvPage() {
             <h2>Education</h2>
             <ul className="cv-certs">
               {resume.education.map((e) => (
-                <li key={e.degree}><strong>{e.degree}</strong><br /><span className="cv-muted">{e.school} · {e.years}</span></li>
+                <li key={e.degree}><strong>{e.degree}</strong><br /><span className="cv-muted">{e.school}, {e.years}</span></li>
               ))}
             </ul>
           </section>

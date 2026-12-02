@@ -4,11 +4,12 @@ import { Technologies } from "@/components/sections/Technologies";
 import { Projects } from "@/components/sections/Projects";
 import { Experience } from "@/components/sections/Experience";
 import { CertificationsSection } from "@/components/sections/CertificationsSection";
+import { ContactSection } from "@/components/sections/ContactSection";
 
 /**
  * The classic portfolio order:
  *   Hero → About → Skills → Projects → Experience →
- *   Certifications & education → Contact (footer band).
+ *   Certifications & education → Contact.
  */
 export default function HomePage() {
   return (
@@ -19,6 +20,7 @@ export default function HomePage() {
       <Projects />
       <Experience />
       <CertificationsSection />
+      <ContactSection />
     </>
   );
 }

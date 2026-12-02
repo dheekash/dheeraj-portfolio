@@ -3,9 +3,9 @@
 import { useEffect, useState } from "react";
 
 /**
- * The case study's "On this page" list. Marks the section being read with
+ * The case study's list of sections. Marks the one being read with
  * aria-current="location": the last section whose top has passed a line
- * just under the floating nav, so short final sections still light up once
+ * just under the navigation, so short final sections still light up once
  * the page bottoms out.
  */
 export function CaseToc({ items }: { items: { id: string; title: string }[] }) {
@@ -40,8 +40,7 @@ export function CaseToc({ items }: { items: { id: string; title: string }[] }) {
   }, [items]);
 
   return (
-    <nav className="cs2-toc" aria-label="On this page">
-      <span className="label">On this page</span>
+    <nav className="toc" aria-label="On this page">
       <ol>
         {items.map((b) => (
           <li key={b.id}>

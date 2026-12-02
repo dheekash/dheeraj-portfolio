@@ -1,12 +1,12 @@
 /**
- * Case studies. Single source for the home-page cards and the
+ * Case studies. Single source for the home-page rows and the
  * /work/[slug] pages.
  *
  * Every figure and sentence below comes from the portfolio's existing case
- * studies and experience entries. Nothing is estimated. Where a template
- * section has no source material (`role`, `learnings`, `image`), the field is
- * left out and the section is not rendered, rather than filled with
- * invented copy.
+ * studies and experience entries, matched to the résumé where it covers the
+ * same work. Nothing is estimated. Where a study has no source material for
+ * a field (`role`, `code`), it is left out and nothing is rendered, rather
+ * than filled with invented copy.
  */
 
 export type FlowStep = {
@@ -32,10 +32,6 @@ export type CaseStudy = {
   client?: string;
   /** One-line summary of the build. */
   summary: string;
-  /** Card: the problem, in one sentence. */
-  problem: string;
-  /** Card: what was built, in one sentence. */
-  action: string;
   challenge: string;
   built: string;
   outcome: string;
@@ -50,9 +46,6 @@ export type CaseStudy = {
   contribution: string[];
   /** Size of the build, from the case study's own figures. */
   scope: string[];
-  learnings?: string[];
-  /** Anonymised screenshot, when one is available. Lives in /public/work. */
-  image?: { src: string; alt: string; width: number; height: number };
   code?: { lang: string; label: string; code: string };
   featured: boolean;
 };
@@ -66,18 +59,15 @@ export const caseStudies: CaseStudy[] = [
     title: "Enterprise Fabric Lakehouse Migration",
     summary:
       "Phased Medallion migration across 6 source systems. 200+ SQLMesh models with automated quality gates. Zero downtime.",
-    problem: "A legacy data warehouse was failing 12% of pipeline runs monthly.",
-    action:
-      "Phased migration to Microsoft Fabric with Medallion architecture, 200+ SQLMesh models and quality checks at each layer.",
     challenge:
       "A legacy data warehouse was failing 12% of pipeline runs monthly. Six source systems had no unified schema, no lineage, and no quality gates.",
     built:
       "Phased migration to Microsoft Fabric with Medallion architecture (Bronze/Silver/Gold), 200+ SQLMesh transformation models, automated quality checks at each layer, and Power BI semantic models on top.",
     outcome:
-      "Pipeline failures dropped from 12% to under 1%. Maintenance effort reduced by 90%. Legacy and new platform ran in parallel throughout validation. Zero downtime.",
+      "Pipeline failures dropped from 12% to under 1%. Incident resolution came down from 4 hours to under 45 minutes, and 3 hours of daily reconciliation were saved. Legacy and new platform ran in parallel throughout validation. Zero downtime.",
     impact: [
       { value: "12% → <1%", label: "Pipeline failure rate" },
-      { value: "−90%", label: "Maintenance effort" },
+      { value: "4 hrs → <45 min", label: "Incident resolution" },
       { value: "−15%", label: "Compute cost" },
     ],
     contribution: ["Lakehouse architecture", "Data modelling", "Migration delivery"],
@@ -98,7 +88,7 @@ export const caseStudies: CaseStudy[] = [
       "Pipeline failure rate: 12% to under 1%.",
       "Compute costs reduced 15% through Fabric capacity tuning.",
     ],
-    role: "Built at Amplify Analytix as BI & Analytics Engineer.",
+    role: "Built at Amplify Analytix as Business Analyst, BI & Analytics Delivery.",
     code: {
       lang: "sql",
       label: "SQLMesh: Silver-layer quality gate",
@@ -134,20 +124,16 @@ WHERE event_ts >= @start_ds
     client: "Amazon",
     summary:
       "Snowflake Gold layer aggregating 100M+ daily records across 10 marketplaces, backed by 100+ DAX measures for fully self-serve analysis.",
-    problem:
-      "Seller leadership across 10+ global marketplaces depended on analysts for every data request, and reports took days to produce.",
-    action:
-      "A unified Snowflake Gold layer and a Power BI semantic dataset with 100+ DAX measures, fed by automated SQL pipelines.",
     challenge:
       "Seller leadership across 10+ global marketplaces depended on analysts for every data request. Reports were stale and took days to produce. Decisions waited on people, not data.",
     built:
       "A unified Snowflake Gold layer aggregating 100M+ daily transaction records from 10 marketplaces. A Power BI semantic dataset with 100+ DAX measures. Automated SQL pipelines replacing manual extracts. Python predictive models surfacing revenue signals directly in the dashboard.",
     outcome:
-      "Manual reporting effort cut 70%. Sales leadership moved to self-serve weekly reviews. $500K+ in revenue opportunities identified in the first year.",
+      "Manual reporting effort cut 70%. Sales leadership moved to self-serve weekly reviews.",
     impact: [
       { value: "−70%", label: "Manual reporting effort" },
-      { value: "$500K+", label: "Revenue opportunities, first year" },
       { value: "100M+", label: "Records a day" },
+      { value: "10", label: "Marketplaces" },
     ],
     contribution: ["Semantic modelling", "Pipeline automation", "Predictive models"],
     scope: ["10 marketplaces", "100M+ records a day", "100+ DAX measures"],
@@ -164,10 +150,10 @@ WHERE event_ts >= @start_ds
       "100M+ daily records aggregated across 10 global marketplaces into one Snowflake Gold layer.",
       "100+ DAX measures. Sales leadership slices data without waiting on an analyst.",
       "Automated SQL pipelines replaced 70% of manual reporting effort.",
-      "$500K+ in revenue opportunities surfaced through Python predictive models.",
+      "Python predictive models surface revenue signals in the dashboard.",
       "Adopted by seller leadership for weekly business reviews across all regional markets.",
     ],
-    role: "Built at Amazon as Risk Data Analyst.",
+    role: "Built at Amazon as Investigation Specialist, Analytics.",
     code: {
       lang: "dax",
       label: "DAX: revenue vs. prior period",
@@ -212,10 +198,6 @@ RETURN
     client: "Rockwool",
     summary:
       "ADF pipelines chained with dbt SCD Type 2 transforms and Power BI incremental refresh. Full ISO audit trail from source to report.",
-    problem:
-      "200+ factory-floor users across 15 markets worked from stale morning exports, and report refresh took 4 hours.",
-    action:
-      "Chained ADF pipelines, dbt transformations with SCD Type 2 history, and Power BI incremental refresh for yield, downtime and OEE.",
     challenge:
       "200+ factory-floor users across 15 markets worked from stale morning exports. Report refresh took 4 hours. KPI definitions conflicted between plant controllers and corporate finance. No audit trail existed for ISO compliance.",
     built:
@@ -255,10 +237,6 @@ RETURN
     title: "Real-Time Fraud Monitoring Platform",
     summary:
       "Kafka event stream into Databricks Random Forest scoring, surfaced on a live Power BI dashboard with sub-5-min end-to-end latency.",
-    problem:
-      "Fraud detection ran on daily batch reports, so patterns surfaced only after losses had occurred.",
-    action:
-      "A Kafka streaming pipeline scored in Databricks and surfaced on a live Power BI dashboard for the risk team.",
     challenge:
       "Fraud detection ran on daily batch reports. By the time patterns surfaced, losses had occurred and intervention windows had closed.",
     built:
@@ -330,9 +308,6 @@ scored = model.transform(
     title: "Real-Time Sales Intelligence Platform",
     summary:
       "Delta Live Tables pipeline with XGBoost forecasting under Unity Catalog governance, served via Power BI composite models on the Gold layer.",
-    problem: "Eight regional markets were running on 6-hour-old sales data.",
-    action:
-      "A Databricks Delta Live Tables workflow with XGBoost forecasting, served through Power BI composite models.",
     challenge:
       "Eight regional markets were running on 6-hour-old sales data. Demand signals were stale by the time managers acted, leading to missed opportunities and reactive decisions.",
     built:
@@ -372,9 +347,6 @@ scored = model.transform(
     title: "Customer Segmentation & Churn Platform",
     summary:
       "Daily ML inference via Databricks ranking 2M+ customers by churn risk. Prioritised intervention list pushed directly to the CS team's Power BI workspace.",
-    problem: "The customer success team only learned about churn after cancellations.",
-    action:
-      "An ML pipeline ranking 2M+ customers daily by churn risk, delivered into the CS team's Power BI workspace.",
     challenge:
       "The customer success team only learned about churn after cancellations. No early-warning system, no way to prioritise outreach, no data on who to save.",
     built:
@@ -409,5 +381,5 @@ scored = model.transform(
 
 export const getStudy = (slug: string) => caseStudies.find((s) => s.slug === slug);
 
-/** "Client · domain · type", the line shown above or under a study's title. */
-export const metaOf = (s: CaseStudy) => [s.client, s.domain, s.type].filter(Boolean).join(" · ");
+/** Client, domain and type: the line shown under a study's title. */
+export const metaOf = (s: CaseStudy) => [s.client, s.domain, s.type].filter(Boolean).join(", ");
