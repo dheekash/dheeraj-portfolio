@@ -46,3 +46,5 @@ Inter (variable) at weight 510 with tight tracking for headings and figures, Int
 - No emoji icons, no purple-to-blue gradients, no generated imagery. Cards are tiered: projects, experience, certifications and skills are full panels; facts, figures and education are outlined only.
 - Every link and button must work: internal anchors resolve, external links return 200, the form shows an error rather than a fake success.
 - No dead code: unused components, types, data fields and CSS rules are removed, and comments name the current design.
+- When removing dead CSS, delete only the dead selector from a list (including inside `:is()`), never the whole rule; then compare button shapes, heading weights and icons on screen before publishing.
+- Icons on white tiles use dark ink in both themes.
