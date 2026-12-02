@@ -192,6 +192,33 @@
   .hero-photo { justify-self: end; width: min(100%, 34rem, 58svh); min-width: 300px; }
 }
 
+/* ═══ Forest: scenery between the introduction and the page ═════════════ */
+.scape {
+  --h: clamp(300px, 64svh, 660px);
+  --sky: #BCCBC1; --mist: #CBD8CF; --haze: #DCE6DF; --peak: #6F8275;
+  --far: #4B6152; --mid: #24392D; --near: #0F1711; --ground: #272819;
+  position: relative; isolation: isolate; overflow: hidden; height: var(--h); background: var(--sky);
+}
+.dark .scape {
+  --sky: #2B3A32; --mist: #34453B; --haze: #44584B; --peak: #536C5C;
+  --far: #36503F; --mid: #1E3326; --near: #0A120D; --ground: #191B10;
+}
+.scape-art { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.scape-mist { fill: var(--mist); }
+.scape-haze { fill: var(--haze); }
+.scape-peak { fill: var(--peak); }
+/* --p runs 0 to 1 as the band crosses the window; at 0.5 every layer sits where it was drawn */
+.scape-layer { position: absolute; inset: 0; transform: translate3d(0, calc((var(--p, 0.5) - 0.5) * var(--h) * var(--drift)), 0); }
+.scape-trees { color: var(--far); }
+.scape-trees.is-mid { color: var(--mid); }
+.scape-trees.is-near { color: var(--near); }
+/* ground under each stand, deep enough that drifting up never shows a gap */
+.scape-bank { position: absolute; left: 0; width: 100%; top: calc(100% - var(--base) - 14px); height: calc(var(--base) + var(--h) * 0.3 + 14px); fill: currentColor; }
+.scape-tree { position: absolute; bottom: calc(var(--base) - 3px); width: auto; transform: translateX(-50%); fill: currentColor; }
+.scape-ground { position: absolute; left: 0; bottom: -1px; width: 100%; height: 22%; fill: var(--ground); }
+@media (max-width: 639.98px) { .scape { --h: clamp(240px, 46svh, 420px); } }
+@media (prefers-reduced-motion: reduce) { .scape-layer { transform: none; } }
+
 /* ═══ About ════════════════════════════════════════════════════════════ */
 .about-grid { display: grid; gap: 32px; }
 .prose { display: grid; gap: 16px; max-width: 66ch; font-size: 1.0625rem; color: var(--ink-2); }
@@ -497,7 +524,7 @@
 @media (max-width: 599.98px) { .cv-skills > div { grid-template-columns: minmax(0, 1fr); gap: 0; } }
 
 @media print {
-  .nav, .foot, .skip-link, .cv-tools { display: none !important; }
+  .nav, .foot, .skip-link, .cv-tools, .scape { display: none !important; }
   :root, :root.dark { color-scheme: light; --paper: #FFFFFF; --ink: #111111; --ink-2: #222222; --ink-3: #444444; --rule: #DDDDDD; }
   .wrap { width: auto; }
   .cv-wrap { padding: 0; }

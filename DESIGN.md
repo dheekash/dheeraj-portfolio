@@ -43,6 +43,10 @@ The page fills the window: content runs to `--wrap: 100rem` with side gutters of
 
 Icons identify something: a tool (its vendor's logo, in its own colour, from `public/logos` or simple-icons; a grey line icon when there is none), a pipeline or architecture step, the area of a project, the kind of a result (green only when it got better), or a way to get in touch. `Mark` and `Tool` in `components/common/Mark.tsx` hold the tool marks. They sit beside the name, never in a coloured square or circle, never on a section heading, and never as filler. Do not use a logo for a product it is not (simple-icons' "Delta" is the airline).
 
+## The forest band
+
+One exception to the rules below, asked for by the owner: a layered forest between the hero and About that drifts with the scroll (`components/sections/Forest.tsx`). It is drawn in code in flat sage and olive, with its own darker set for the dark theme. It moves only while the page is scrolled, stays still for reduced motion, carries no text, and is hidden from screen readers and print. Do not add other parallax or use third-party artwork for it.
+
 ## Before and after pairs
 
 `compare()` in `src/lib/results.ts` reads the pair from the figure's own text. "4 hrs → 15 min" is drawn to scale; "under 1%" gives "over 91% lower"; a bare percentage is indexed to 100 and says so. Never draw a pair the figure does not support.
