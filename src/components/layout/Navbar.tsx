@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { Download, Menu, X } from "lucide-react";
 import { ThemeSwitch } from "@/components/common/ThemeSwitch";
 import { Logo } from "@/components/common/Logo";
 import { CV_PDF, CV_PDF_NAME } from "@/lib/site";
@@ -87,7 +87,7 @@ export function Navbar() {
               {l.label}
             </a>
           ))}
-          <a href={CV_PDF} download={CV_PDF_NAME} className="nav-cv">Download CV</a>
+          <a href={CV_PDF} download={CV_PDF_NAME} className="nav-cv"><Download aria-hidden className="inline-icon" />Download CV</a>
         </nav>
 
         <ThemeSwitch />

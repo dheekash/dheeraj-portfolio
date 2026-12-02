@@ -1,3 +1,5 @@
+import { Clock, Download, Laptop, Mail, MapPin } from "lucide-react";
+import { GithubIcon, LinkedinIcon } from "@/components/common/BrandIcons";
 import { profile } from "@/data/profile";
 import { CV_PDF, CV_PDF_NAME } from "@/lib/site";
 import { ContactForm } from "@/components/sections/ContactForm";
@@ -16,22 +18,22 @@ export function ContactSection() {
         <div>
           <h2 id="contact-title" className="head">I&rsquo;m open to full-time BI roles and consulting</h2>
           <dl className="ledger">
-            <div><dt>Based in</dt><dd>Bengaluru, India (IST, UTC+5:30)</dd></div>
-            <div><dt>Works</dt><dd>Remote</dd></div>
-            <div><dt>Replies</dt><dd>Usually within 24 hours</dd></div>
+            <div><dt><MapPin aria-hidden className="inline-icon" />Based in</dt><dd>Bengaluru, India (IST, UTC+5:30)</dd></div>
+            <div><dt><Laptop aria-hidden className="inline-icon" />Works</dt><dd>Remote</dd></div>
+            <div><dt><Clock aria-hidden className="inline-icon" />Replies</dt><dd>Usually within 24 hours</dd></div>
           </dl>
           <p className="contact-email">
-            <a className="link" href={mailto}>{profile.email}</a>
+            <a className="link" href={mailto}><Mail aria-hidden className="inline-icon" />{profile.email}</a>
             <CopyEmail email={profile.email} />
           </p>
           <p className="contact-links">
             <a className="link" href={profile.linkedinUrl} target="_blank" rel="noopener noreferrer">
-              LinkedIn<span className="sr-only"> (opens in a new tab)</span>
+              <LinkedinIcon />LinkedIn<span className="sr-only"> (opens in a new tab)</span>
             </a>
             <a className="link" href={profile.githubUrl} target="_blank" rel="noopener noreferrer">
-              GitHub<span className="sr-only"> (opens in a new tab)</span>
+              <GithubIcon />GitHub<span className="sr-only"> (opens in a new tab)</span>
             </a>
-            <a className="link" href={CV_PDF} download={CV_PDF_NAME}>Download CV (PDF)</a>
+            <a className="link" href={CV_PDF} download={CV_PDF_NAME}><Download aria-hidden className="inline-icon" />Download CV (PDF)</a>
           </p>
         </div>
         <ContactForm />

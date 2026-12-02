@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { GraduationCap } from "lucide-react";
+import { ResultIcon } from "@/components/common/ResultIcon";
 import { roles, since } from "@/data/roles";
 
 /**
@@ -16,7 +18,10 @@ export function Experience() {
             <li key={r.company + r.start} className={r.isBreak ? "brief-role is-break" : "brief-role"}>
               <p className="brief-when">{r.start} to {r.end}</p>
               <div>
-                <h3 className="brief-title">{r.title}</h3>
+                <h3 className="brief-title">
+                  {r.isBreak && <GraduationCap aria-hidden className="inline-icon" />}
+                  {r.title}
+                </h3>
                 {!r.isBreak && (
                   <p className="brief-company">
                     <span translate="no">{r.company}</span>
@@ -26,6 +31,7 @@ export function Experience() {
               </div>
               {r.figures[0] && (
                 <p className="brief-fig">
+                  <ResultIcon kind={r.figures[0].kind} />
                   <strong>{r.figures[0].value}</strong> <span>{r.figures[0].label}</span>
                 </p>
               )}

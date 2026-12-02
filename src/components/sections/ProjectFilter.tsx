@@ -1,8 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { LayoutGrid } from "lucide-react";
+import { TrackIcon } from "@/components/work/TrackIcon";
+import type { Track } from "@/data/work";
 
-type Option = { name: string; count: number };
+type Option = { name: Track; count: number };
 
 /**
  * Text toggles above the project list. Choosing one hides the rows from
@@ -24,8 +27,9 @@ export function ProjectFilter({ options, total }: { options: Option[]; total: nu
   return (
     <>
       <div className="filter" role="group" aria-label="Filter projects by area">
-        {[{ name: "All", count: total }, ...options].map((o) => (
+        {[{ name: "All" as const, count: total }, ...options].map((o) => (
           <button key={o.name} type="button" aria-pressed={active === o.name} onClick={() => setActive(o.name)}>
+            {o.name === "All" ? <LayoutGrid aria-hidden className="inline-icon" /> : <TrackIcon track={o.name} />}
             {o.name} <span aria-hidden>({o.count})</span>
           </button>
         ))}

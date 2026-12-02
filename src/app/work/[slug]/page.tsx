@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Layers, Ruler, Target, UserRound } from "lucide-react";
+import { Tool } from "@/components/common/Mark";
 import { notFound } from "next/navigation";
 import { caseStudies, getStudy, metaOf, type CaseStudy } from "@/data/work";
 import { ArchitectureDiagram } from "@/components/work/ArchitectureFlow";
@@ -93,10 +95,10 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             <p className="case-lede">{s.summary}</p>
           </div>
           <dl className="ledger" aria-label="Project facts">
-            {s.role && <div><dt>Role</dt><dd>{s.role}</dd></div>}
-            <div><dt>Focus</dt><dd>{s.contribution.join(", ")}</dd></div>
-            <div><dt>Scope</dt><dd>{s.scope.join(", ")}</dd></div>
-            <div><dt>Stack</dt><dd translate="no">{s.stack.join(", ")}</dd></div>
+            {s.role && <div><dt><UserRound aria-hidden className="inline-icon" />Role</dt><dd>{s.role}</dd></div>}
+            <div><dt><Target aria-hidden className="inline-icon" />Focus</dt><dd>{s.contribution.join(", ")}</dd></div>
+            <div><dt><Ruler aria-hidden className="inline-icon" />Scope</dt><dd>{s.scope.join(", ")}</dd></div>
+            <div><dt><Layers aria-hidden className="inline-icon" />Stack</dt><dd className="tool-list">{s.stack.map((t) => <Tool key={t} name={t} />)}</dd></div>
           </dl>
         </div>
 

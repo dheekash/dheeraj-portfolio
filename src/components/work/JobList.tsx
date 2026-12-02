@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { GraduationCap } from "lucide-react";
 import { roles } from "@/data/roles";
+import { ResultIcon } from "@/components/common/ResultIcon";
 
 /**
  * Every role in full, newest first: dates in the margin, headline figures,
@@ -15,7 +17,10 @@ export function JobList() {
             <p>{r.location}</p>
           </div>
           <div className="job-body">
-            <h2 className="job-title">{r.title}</h2>
+            <h2 className="job-title">
+              {r.isBreak && <GraduationCap aria-hidden className="inline-icon" />}
+              {r.title}
+            </h2>
             {!r.isBreak && (
               <p className="job-company">
                 <span translate="no">{r.company}</span>
@@ -27,7 +32,7 @@ export function JobList() {
                 {r.figures.map((f) => (
                   <div key={f.label}>
                     <dt>{f.label}</dt>
-                    <dd>{f.value}</dd>
+                    <dd><ResultIcon kind={f.kind} />{f.value}</dd>
                   </div>
                 ))}
               </dl>
