@@ -62,3 +62,6 @@ export const roles: Role[] = resume.experience.map((r) => ({
   figures: extra[r.company]?.figures ?? [],
   caseStudy: extra[r.company]?.caseStudy,
 }));
+
+/** The year the history starts: roles are newest first, so it is on the last. */
+export const since = roles[roles.length - 1].start.slice(-4);

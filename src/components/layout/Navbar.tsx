@@ -24,6 +24,12 @@ export function Navbar() {
   const pathname = usePathname();
   const onHome = pathname === "/";
   const href = (id: string) => (onHome ? `#${id}` : `/#${id}`);
+  /* Away from home, mark the section the current page belongs to */
+  const area = /^\/(projects|work)(\/|$)/.test(pathname)
+    ? "work"
+    : /^\/(experience|certifications)$/.test(pathname)
+      ? pathname.slice(1)
+      : "";
 
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -77,7 +83,7 @@ export function Navbar() {
 
         <nav className="nav-links" aria-label="Primary">
           {links.map((l) => (
-            <a key={l.id} href={href(l.id)} aria-current={onHome && active === l.id ? "true" : undefined}>
+            <a key={l.id} href={href(l.id)} aria-current={(onHome ? active : area) === l.id ? "true" : undefined}>
               {l.label}
             </a>
           ))}

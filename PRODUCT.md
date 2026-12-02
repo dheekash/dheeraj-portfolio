@@ -24,7 +24,7 @@ A personal portfolio for Dheeraj Kashyap, Senior BI & Analytics Engineer (Bengal
 
 - Visitors arrive cold, often on a phone, from LinkedIn or an application link; desktop for deeper reads.
 - Next.js 16 App Router site, deployed on Vercel from `main`; light and dark themes.
-- Routes: home (single scroll), `/work/[slug]` case studies (6), `/certifications` (full register), `/cv` (printable web CV), `/Dheeraj_Kashyap_Resume.pdf` (one-click download; includes phone by the owner's choice).
+- Routes: home (summaries, one screen per section on desktop), `/projects` (all projects), `/experience` (every role in full), `/work/[slug]` case studies (6), `/certifications` (full register), `/cv` (printable web CV), `/Dheeraj_Kashyap_Resume.pdf` (one-click download; includes phone by the owner's choice).
 - Contact form posts to `/api/contact` (Resend); email, LinkedIn and GitHub links.
 
 ## Capabilities and Constraints

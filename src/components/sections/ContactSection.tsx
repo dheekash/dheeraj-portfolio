@@ -11,7 +11,7 @@ const mailto = `mailto:${profile.email}?subject=${encodeURIComponent("Hello from
  */
 export function ContactSection() {
   return (
-    <section id="contact" className="sec contact" aria-labelledby="contact-title">
+    <section id="contact" className="sec screen contact" aria-labelledby="contact-title">
       <div className="wrap contact-grid">
         <div>
           <h2 id="contact-title" className="head">I&rsquo;m open to full-time BI roles and consulting</h2>

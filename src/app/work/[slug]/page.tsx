@@ -74,7 +74,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-        { "@type": "ListItem", position: 2, name: "Projects", item: `${SITE_URL}/#work` },
+        { "@type": "ListItem", position: 2, name: "Projects", item: `${SITE_URL}/projects` },
         { "@type": "ListItem", position: 3, name: s.title, item: `${SITE_URL}/work/${s.slug}` },
       ],
     },
@@ -85,7 +85,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       <header className="wrap case-head">
-        <p><Link className="link back" href="/#work">All projects</Link></p>
+        <p><Link className="link back" href="/projects">All projects</Link></p>
         <div className="case-intro">
           <div>
             <h1 className="page-title">{s.title}</h1>

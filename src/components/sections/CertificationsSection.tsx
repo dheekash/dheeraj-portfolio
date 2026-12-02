@@ -33,7 +33,7 @@ const key = flagshipCredentials
  */
 export function CertificationsSection() {
   return (
-    <section id="certifications" className="sec" aria-labelledby="certs-title">
+    <section id="certifications" className="sec screen" aria-labelledby="certs-title">
       <div className="wrap">
         <h2 id="certs-title" className="head">
           {allCredentials.length} certifications and {resume.education.length} degrees
