@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { DownloadButton } from "@/components/common/DownloadButton";
-import { RotatingWords } from "@/components/common/RotatingWords";
 import { Mark } from "@/components/common/Mark";
 import { LinkedinIcon } from "@/components/common/SocialIcons";
 import { Figure } from "@/components/common/Figure";
@@ -33,16 +32,11 @@ export function Hero() {
       <div className="container">
         <div className="ph-grid">
           <div className="ph-copy">
-            <p className="ph-status">
-              <span className="fx-status-dot" aria-hidden />
-              Open to opportunities<span className="ph-status-loc"> · Bengaluru · Remote</span>
-            </p>
-            <p className="ph-hello">Hi, I&rsquo;m</p>
             <h1 id="hero-title" className="ph-name">Dheeraj Kashyap</h1>
             <p className="ph-role">BI &amp; Analytics Engineer</p>
             <p className="ph-lede">
-              I build reporting that cuts hours to minutes, with{" "}
-              <RotatingWords words={["Power BI", "Microsoft Fabric", "Snowflake", "Databricks"]} suffix="." className="hl" />
+              I build reporting that cuts hours to minutes, with Power BI, Microsoft Fabric, Snowflake
+              and Databricks.
             </p>
             <div className="ph-actions">
               <a href="#contact" className="btn btn-primary">
@@ -58,6 +52,10 @@ export function Hero() {
                 <span className="hx-icon-label">GitHub</span>
               </a>
             </div>
+            <p className="ph-status">
+              <span className="fx-status-dot" aria-hidden />
+              Open to opportunities<span className="ph-status-loc"> · Bengaluru · Remote</span>
+            </p>
           </div>
 
           <div className="ph-visual">

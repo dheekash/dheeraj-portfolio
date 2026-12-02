@@ -53,13 +53,6 @@ export function Navbar() {
     };
   }, [pathname]);
 
-  /* Touch-point illumination: a soft light follows the pointer across the glass. */
-  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    e.currentTarget.style.setProperty("--gx", `${e.clientX - r.left}px`);
-    e.currentTarget.style.setProperty("--gy", `${e.clientY - r.top}px`);
-  };
-
   /* Active section: whichever tracked section crosses the middle band. */
   useEffect(() => {
     if (!onHome) return;
@@ -97,7 +90,7 @@ export function Navbar() {
   return (
     <header className={`nav${scrolled || open ? " is-scrolled" : ""}${onDark ? " is-on-dark" : ""}`}>
       <div className="container">
-      <div ref={barRef} className="nav-inner glass" onPointerMove={onPointerMove}>
+      <div ref={barRef} className="nav-inner glass">
         <a href={onHome ? "#top" : "/"} className="nav-brand" aria-label="Dheeraj Kashyap, home">
           <Logo size={36} />
         </a>

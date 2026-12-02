@@ -16,13 +16,14 @@ const iconOf: Record<string, LucideIcon> = {
  * all left-aligned. On narrow screens the dates sit above each card.
  */
 export function Experience() {
+  /* roles are newest first, so the last one holds the starting year */
+  const since = roles[roles.length - 1].start.slice(-4);
   return (
     <section id="experience" className="section sx" aria-labelledby="experience-title">
       <div className="container">
-        <header className="sx-head reveal">
-          <p className="sx-eyebrow">Career</p>
+        <header className="sx-head">
           <h2 id="experience-title" className="sx-title">
-            Work Experience<span className="sx-dot">.</span>
+            Where I&rsquo;ve worked since {since}
           </h2>
         </header>
 
@@ -30,15 +31,14 @@ export function Experience() {
           {roles.map((r, i) => {
             const Icon = iconOf[r.company] ?? Briefcase;
             return (
-              <li key={r.company} className={`xp-item${r.current ? " is-current" : ""} reveal`}>
+              <li key={r.company} className={`xp-item${r.current ? " is-current" : ""}`}>
                 <p className="xp-when">{r.start} – {r.end}</p>
                 <span className="xp-dot" aria-hidden><Icon size={16} strokeWidth={1.9} /></span>
                 <article className="xp-card" aria-labelledby={`role-${i}`}>
                   <header className="xp-head">
                     <div>
-                      <p className="xp-company" translate="no">{r.company}</p>
                       <h3 id={`role-${i}`} className="xp-role">{r.title}</h3>
-                      <p className="xp-meta">{r.location}</p>
+                      <p className="xp-meta"><span translate="no">{r.company}</span> · {r.location}</p>
                     </div>
                     {r.current && <span className="xt-current">Current</span>}
                   </header>

@@ -41,10 +41,9 @@ export function CertificationsSection() {
   return (
     <section id="certifications" className="section sx" aria-labelledby="certs-title">
       <div className="container">
-        <header className="sx-head reveal">
-          <p className="sx-eyebrow">Credentials</p>
+        <header className="sx-head">
           <h2 id="certs-title" className="sx-title">
-            Certifications &amp; Education<span className="sx-dot">.</span>
+            {allCredentials.length} certifications and {resume.education.length} degrees
           </h2>
           <p className="sx-intro">
             {allCredentials.length} certifications from {issuers} vendors. These {key.length} matter most
@@ -56,16 +55,15 @@ export function CertificationsSection() {
           {key.map((c) => {
             const product = productOf[c.code];
             return (
-              <li key={c.code} className="cc-card reveal">
+              <li key={c.code} className="cc-card">
                 {product && (
                   <span className="cc-mark" title={product}>
                     <Mark name={product} size={26} />
                   </span>
                 )}
                 <div className="cc-body">
-                  <p className="cc-code" translate="no">{c.code}</p>
                   <h3 className="cc-name">{c.name}</h3>
-                  <p className="cc-meta"><span translate="no">{c.issuer}</span> · {c.earned}</p>
+                  <p className="cc-meta"><span translate="no">{c.code} · {c.issuer}</span> · {c.earned}</p>
                   {c.url && (
                     <a href={c.url} target="_blank" rel="noopener noreferrer" className="cc-link">
                       Exam details <ArrowUpRight size={14} aria-hidden />
@@ -78,13 +76,13 @@ export function CertificationsSection() {
           })}
         </ul>
 
-        <div className="after-grid cc-all reveal">
+        <div className="after-grid cc-all">
           <Link href="/certifications" className="btn btn-secondary">
             View all {allCredentials.length} certifications
           </Link>
         </div>
 
-        <div className="edu reveal">
+        <div className="edu">
           <h3 className="edu-title">Education</h3>
           <ul className="edu-list">
             {resume.education.map((e) => (

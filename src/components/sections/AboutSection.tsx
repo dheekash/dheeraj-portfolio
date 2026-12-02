@@ -12,14 +12,13 @@ export function AboutSection() {
   return (
     <section id="about" className="section sx" aria-labelledby="about-title">
       <div className="container">
-        <header className="sx-head reveal">
-          <p className="sx-eyebrow">Introduction</p>
+        <header className="sx-head">
           <h2 id="about-title" className="sx-title">
-            About Me<span className="sx-dot">.</span>
+            From support-floor reports to Fabric lakehouses
           </h2>
         </header>
 
-        <div className="sx-about reveal">
+        <div className="sx-about">
           <div className="sx-about-copy">
             <p>
               I&rsquo;m a BI &amp; Analytics Engineer focused on enterprise reporting, semantic

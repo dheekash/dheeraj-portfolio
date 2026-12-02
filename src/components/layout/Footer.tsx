@@ -25,14 +25,12 @@ export function Footer() {
     <footer id="contact" className="band sx-contact cf" aria-labelledby="contact-title">
       <div className="container cf-inner">
         <div className="cf-top">
-          <div className="cf-pitch reveal">
-            <p className="sx-eyebrow">Get in touch</p>
+          <div className="cf-pitch">
             <h2 id="contact-title" className="sx-title cf-title">
-              Let&rsquo;s Work Together
-              <span className="sx-dot">.</span>
+              Hiring for BI or Fabric work?
             </h2>
             <p className="cf-intro">
-              Hiring for a BI or Fabric role, or need a reporting platform built? Send a message.
+              Or need a reporting platform built? Send a message and I&rsquo;ll reply.
             </p>
 
             {/* The facts a recruiter checks first, all from the site's own copy. */}
@@ -54,7 +52,7 @@ export function Footer() {
             <SocialCards />
           </div>
 
-          <div className="cf-form reveal">
+          <div className="cf-form">
             <ContactForm />
           </div>
         </div>

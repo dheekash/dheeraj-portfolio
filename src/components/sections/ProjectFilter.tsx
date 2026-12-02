@@ -24,7 +24,7 @@ export function ProjectFilter({ options, total }: { options: Option[]; total: nu
   const all: Option[] = [{ name: "All", count: total }, ...options];
 
   return (
-    <div className="pj-filter-wrap reveal">
+    <div className="pj-filter-wrap">
       <div className="pj-filter" role="group" aria-label="Filter projects by area">
         {all.map((o) => (
           <button

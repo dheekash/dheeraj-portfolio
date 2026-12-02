@@ -6,8 +6,8 @@ export const alt = "Dheeraj Kashyap, BI & Analytics Engineer: Power BI and Micro
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-/* Link-preview card in the site's palette: near-black ground, soft grey
-   glow, grey figures. Figures match the home-page results. */
+/* Link-preview card in the site's palette: near-black ground,
+   grey figures. Figures match the home-page results. */
 const results = [
   { value: "<1%", label: "Pipeline failures", from: "from 12%" },
   { value: "<5 min", label: "Fraud detection", from: "from 24 hrs" },
@@ -32,30 +32,6 @@ export default function OpengraphImage() {
           position: "relative",
         }}
       >
-        <div
-          style={{
-            position: "absolute",
-            left: "-160px",
-            bottom: "-220px",
-            width: "720px",
-            height: "620px",
-            borderRadius: "50%",
-            background: "radial-gradient(circle, rgba(208, 214, 224,0.10) 0%, rgba(208, 214, 224,0) 70%)",
-            display: "flex",
-          }}
-        />
-        <div
-          style={{
-            position: "absolute",
-            right: "-120px",
-            top: "-160px",
-            width: "520px",
-            height: "520px",
-            borderRadius: "50%",
-            background: "radial-gradient(circle, rgba(208, 214, 224,0.06) 0%, rgba(208, 214, 224,0) 70%)",
-            display: "flex",
-          }}
-        />
 
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
@@ -81,7 +57,7 @@ export default function OpengraphImage() {
 
         <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
           <div style={{ display: "flex", fontSize: "84px", fontWeight: 800, letterSpacing: "-3px", lineHeight: 1 }}>
-            Dheeraj Kashyap<span style={{ color: "#D0D6E0" }}>.</span>
+            Dheeraj Kashyap
           </div>
           <div style={{ display: "flex", fontSize: "34px", color: "#B0B6C0", maxWidth: "980px", lineHeight: 1.3 }}>
             BI &amp; Analytics Engineer building Power BI and Microsoft Fabric systems that cut reporting from hours to minutes.

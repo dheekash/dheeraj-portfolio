@@ -17,7 +17,7 @@ export default function CertificationsPage() {
         <ArrowLeft size={16} aria-hidden /> Back to home
       </Link>
       <header className="section-head">
-        <h1 className="display-2">All Certifications</h1>
+        <h1 className="display-2">All certifications</h1>
         <p className="lead">
           {allCredentials.length} certifications from {issuerList}, grouped by
           area, with the month each was earned.
