@@ -12,7 +12,7 @@ import { CV_PDF, CV_PDF_NAME } from "@/lib/site";
  */
 export function Hero() {
   return (
-    <section id="top" className="hero" aria-labelledby="hero-title">
+    <section id="top" className="hero screen" aria-labelledby="hero-title">
       <div className="wrap hero-grid">
         <div className="hero-id">
           <h1 id="hero-title" className="hero-name">Dheeraj Kashyap</h1>

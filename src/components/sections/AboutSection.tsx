@@ -4,7 +4,7 @@
  */
 export function AboutSection() {
   return (
-    <section id="about" className="sec" aria-labelledby="about-title">
+    <section id="about" className="sec screen" aria-labelledby="about-title">
       <div className="wrap about-grid">
         <h2 id="about-title" className="head">From support-floor reports to Fabric lakehouses</h2>
 

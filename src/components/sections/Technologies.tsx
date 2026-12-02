@@ -23,7 +23,7 @@ const stages = layers.map((l) => ({ ...l, study: studyFor(l.items) }));
  */
 export function Technologies() {
   return (
-    <section id="skills" className="sec" aria-labelledby="skills-title">
+    <section id="skills" className="sec screen" aria-labelledby="skills-title">
       <div className="wrap">
         <h2 id="skills-title" className="head">How I take data from source to decision</h2>
 

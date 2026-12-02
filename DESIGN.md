@@ -6,6 +6,12 @@ The portfolio is drawn like a good report, after the IBCS notation listed on the
 
 Hero, About, Skills, Projects, Experience, Certifications and education, Contact. Nav follows the same order. The footer is one line.
 
+The home page summarises; detail has its own page. Projects shows three with a link to `/projects` (all of them, with the filter). Experience shows one line per role with a link to `/experience` (every result). Certifications links to `/certifications`.
+
+## One section, one screen
+
+From 1000px wide and 620px tall, each home section (`.screen`) fills the window below the bar, with its content centred, so the next heading never peeks. A section taller than the window grows; nothing is cut or hidden to make it fit. Narrower screens stack at natural height. Keep new home content within one screen at 1536 by 791.
+
 ## Colour
 
 Tokens are at the top of `src/app/globals.css`.
@@ -27,8 +33,8 @@ The page fills the window: content runs to `--wrap: 100rem` with side gutters of
 - **Hero:** name, résumé headline, one sentence on what he builds, one on the record, Contact and Download CV, LinkedIn and GitHub; portrait with square corners beside it. On phones the portrait sits small beside the name.
 - **About:** headline in the left margin, prose and the guiding question beside it, facts as a ruled ledger.
 - **Skills:** the path data takes (Ingest, Store, Transform, Model, Visualise) drawn along one line with arrowheads, tools as text under each, then the work alongside in a ledger.
-- **Projects:** text filter; one ruled row per project, story left, headline result right as a before and after pair with the change in green, other results beneath. On phones the result leads and the summary is left to the case study.
-- **Experience:** ledger, newest first, dates in the margin, three figures per role; older detail folds under "What I did".
+- **Projects:** one ruled row per project, story left, headline result right as a before and after pair with the change in green. The home rows stop there; `/projects` adds the text filter, tools, other results and a read link. On phones the summary is left to the case study.
+- **Experience:** ledger, newest first. Home: dates, title and company, one figure. `/experience`: dates in the margin, three figures and every result per role, nothing folded.
 - **Certifications:** a table with vendor logos, education beside it.
 - **Contact:** the only full contact block and form on the site, on a wash background.
 - **Case studies:** title and facts ledger, large before and after pair, section list, architecture as a line of steps, outcome, previous and next.
