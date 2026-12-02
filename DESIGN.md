@@ -39,6 +39,10 @@ The page fills the window: content runs to `--wrap: 100rem` with side gutters of
 - **Contact:** the only full contact block and form on the site, on a wash background.
 - **Case studies:** title and facts ledger, large before and after pair, section list, architecture as a line of steps, outcome, previous and next.
 
+## Icons
+
+Icons identify something: a tool (its vendor's logo, in its own colour, from `public/logos` or simple-icons; a grey line icon when there is none), a pipeline or architecture step, the area of a project, the kind of a result (green only when it got better), or a way to get in touch. `Mark` and `Tool` in `components/common/Mark.tsx` hold the tool marks. They sit beside the name, never in a coloured square or circle, never on a section heading, and never as filler. Do not use a logo for a product it is not (simple-icons' "Delta" is the airline).
+
 ## Before and after pairs
 
 `compare()` in `src/lib/results.ts` reads the pair from the figure's own text. "4 hrs → 15 min" is drawn to scale; "under 1%" gives "over 91% lower"; a bare percentage is indexed to 100 and says so. Never draw a pair the figure does not support.

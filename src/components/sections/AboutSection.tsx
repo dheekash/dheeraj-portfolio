@@ -1,3 +1,8 @@
+import { Factory, MapPin, Target, Wrench } from "lucide-react";
+import { Tool } from "@/components/common/Mark";
+
+const CORE = ["Power BI", "Microsoft Fabric", "SQL", "Python", "Databricks", "Snowflake"];
+
 /**
  * About, set as a headline in the margin with the text beside it, then the
  * practical facts as a ledger rather than a set of boxes.
@@ -29,10 +34,10 @@ export function AboutSection() {
           </div>
 
           <dl className="ledger">
-            <div><dt>Based in</dt><dd>Bengaluru, India (IST, UTC+5:30)</dd></div>
-            <div><dt>Focus</dt><dd>Semantic models, lakehouses, pipelines, executive reporting</dd></div>
-            <div><dt>Core tools</dt><dd translate="no">Power BI, Microsoft Fabric, SQL, Python, Databricks, Snowflake</dd></div>
-            <div><dt>Industries</dt><dd>Manufacturing, sales, risk and fraud, retail, customer analytics</dd></div>
+            <div><dt><MapPin aria-hidden className="inline-icon" />Based in</dt><dd>Bengaluru, India (IST, UTC+5:30)</dd></div>
+            <div><dt><Target aria-hidden className="inline-icon" />Focus</dt><dd>Semantic models, lakehouses, pipelines, executive reporting</dd></div>
+            <div><dt><Wrench aria-hidden className="inline-icon" />Core tools</dt><dd className="tool-list">{CORE.map((t) => <Tool key={t} name={t} />)}</dd></div>
+            <div><dt><Factory aria-hidden className="inline-icon" />Industries</dt><dd>Manufacturing, sales, risk and fraud, retail, customer analytics</dd></div>
           </dl>
         </div>
       </div>
