@@ -26,7 +26,7 @@ export function Hero() {
             width={1000}
             height={1340}
             priority
-            sizes="(min-width: 900px) 420px, 104px"
+            sizes="(min-width: 900px) 40vw, 104px"
           />
         </div>
 

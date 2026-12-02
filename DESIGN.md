@@ -18,6 +18,10 @@ Tokens are at the top of `src/app/globals.css`.
 
 IBM Plex Sans 400/500/600 for everything read, with tabular figures for results. IBM Plex Mono only inside code samples. Sentence case. No spaced capitals, no italics for emphasis, no reduced-opacity text.
 
+## Width
+
+The page fills the window: content runs to `--wrap: 100rem` with side gutters of 20px on phones and 32px to 96px above that. Root type grows with the window from 100% to 125%, so wide screens get larger content rather than wider margins or longer lines. Extra width becomes columns: About facts move beside the text from 1280px, role figures move to the right from 1200px, and case studies set "What I built" in two columns from 1280px. Keep text measures capped.
+
 ## Layout: each section has its own
 
 - **Hero:** name, résumé headline, one sentence on what he builds, one on the record, Contact and Download CV, LinkedIn and GitHub; portrait with square corners beside it. On phones the portrait sits small beside the name.
