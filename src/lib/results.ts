@@ -1,28 +1,40 @@
-/* Shared helpers for presenting case-study results. */
+import type { Metric } from "@/data/work";
 
-/* Lead technology for each case study, for its mark. No screenshots exist
-   yet, so covers show the project's real headline result instead. */
-export const leadOf: Record<string, string> = {
-  "fabric-lakehouse-migration": "Microsoft Fabric",
-  "seller-analytics-platform": "Power BI",
-  "manufacturing-analytics-suite": "Power BI",
-  "real-time-fraud-monitoring": "Databricks",
-  "sales-intelligence-platform": "Databricks",
-  "customer-churn-platform": "Snowflake",
+/** A headline result as a before/after pair, ready to draw. */
+export type Comparison = {
+  label: string;
+  before: string;
+  after: string;
+  /** after ÷ before, for the bar length. */
+  ratio: number;
+  change: string;
+  /** True when the source gives only a percentage, so before is set to 100. */
+  indexed: boolean;
 };
 
-/* Turns a headline result into an after/before ratio for the before/after
-   bars, straight from its own figures: "12% → <1%" is 1/12, "4 hrs → 15 min"
-   is 15/240, "−70%" is 30/100. Anything else gets no chart. */
-const toMinutes = (n: number, unit = "") => (/^hr/.test(unit) ? n * 60 : n);
-export function ratioOf(value: string): number | null {
+const minutes = (n: number, unit: string) => (unit.startsWith("hr") ? n * 60 : n);
+
+/**
+ * Reads a before/after pair straight from a figure's own text:
+ * "4 hrs → 15 min" is 240 minutes to 15, "12% → <1%" is 12 to (under) 1,
+ * and "−70%" is an index of 100 to 30. Anything else has no pair.
+ */
+export function compare({ value, label }: Metric): Comparison | null {
   const v = value.replace(/−/g, "-").trim();
-  const ft = v.match(/^([\d.]+)\s*(%|hrs?|min)?\s*→\s*<?\s*([\d.]+)\s*(%|hrs?|min)?$/);
-  if (ft) {
-    const from = toMinutes(parseFloat(ft[1]), ft[2]);
-    const to = toMinutes(parseFloat(ft[3]), ft[4] ?? ft[2]);
-    return from > 0 ? to / from : null;
+  const pair = v.match(/^([\d.]+)\s*(%|hrs?|min)?\s*→\s*(<)?\s*([\d.]+)\s*(%|hrs?|min)?$/);
+  if (pair) {
+    const [, a, au, under, b, bu] = pair;
+    const ratio = minutes(parseFloat(b), bu ?? au ?? "") / minutes(parseFloat(a), au ?? bu ?? "");
+    const cut = (1 - ratio) * 100;
+    const [before, after] = value.split("→").map((s) => s.trim());
+    /* "under N" means the cut is at least this large, so round it down. */
+    const change = under ? `over ${Math.floor(cut)}% lower` : `${Math.round(cut)}% lower`;
+    return { label, before, after, ratio, change, indexed: false };
   }
-  const cut = v.match(/^-([\d.]+)%$/);
-  return cut ? 1 - parseFloat(cut[1]) / 100 : null;
+  const drop = v.match(/^-([\d.]+)%$/);
+  if (drop) {
+    const p = parseFloat(drop[1]);
+    return { label, before: "100", after: String(100 - p), ratio: 1 - p / 100, change: `${p}% lower`, indexed: true };
+  }
+  return null;
 }

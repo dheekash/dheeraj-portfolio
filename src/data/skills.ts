@@ -1,11 +1,14 @@
-/* The toolset as the layers of a data platform, in the order data moves
-   through them, plus the ML tooling alongside. Every item is from the
-   skills list and case studies. */
+/* The toolset in the order data moves through a platform, then what runs
+   alongside it. Every item is from the résumé or a case study. */
 export const layers = [
-  { tag: "Ingest", line: "Moving and orchestrating data from source systems, in batches and streams.", items: ["Azure Data Factory", "Apache Airflow", "Apache Kafka"] },
-  { tag: "Store", line: "Landing data in lakehouses and warehouses built to scale.", items: ["Microsoft Fabric", "Snowflake", "Databricks", "Delta Lake", "Azure"] },
-  { tag: "Transform", line: "Cleaning and shaping raw data into tested models.", items: ["SQL", "dbt", "SQLMesh", "PySpark", "Python"] },
-  { tag: "Model", line: "Semantic models and DAX measures that define the numbers.", items: ["DAX", "Power Query"] },
-  { tag: "Visualise", line: "Reports and dashboards that answer the question asked.", items: ["Power BI", "Excel"] },
-  { tag: "ML & tooling", line: "Training, tracking and versioning the models behind predictions.", items: ["MLflow", "scikit-learn", "Git"] },
+  { tag: "Ingest", line: "Move data from source systems, in batches and streams.", items: ["Azure Data Factory", "Dataflows Gen2", "Apache Airflow", "Apache Kafka"] },
+  { tag: "Store", line: "Land it in lakehouses and warehouses.", items: ["Microsoft Fabric", "OneLake", "Delta Lake", "Snowflake", "Databricks", "Azure Synapse", "AWS"] },
+  { tag: "Transform", line: "Clean and shape it into tested models.", items: ["SQL", "dbt", "SQLMesh", "PySpark", "Python"] },
+  { tag: "Model", line: "Define each number once, with access rules.", items: ["DAX", "Star schema", "Direct Lake", "Row- and object-level security", "Power Query"] },
+  { tag: "Visualise", line: "Show what changed, in a consistent notation.", items: ["Power BI", "IBCS", "Excel"] },
+];
+
+export const alongside = [
+  { tag: "Machine learning", items: ["MLflow", "scikit-learn"] },
+  { tag: "Delivery", items: ["Medallion architecture", "Git", "Azure DevOps", "CI/CD", "Requirements gathering", "UAT", "Agile/Scrum", "Stakeholder management"] },
 ];

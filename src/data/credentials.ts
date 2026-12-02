@@ -33,7 +33,7 @@ export const credentialGroups: { category: string; items: Credential[] }[] = [
     category: "Data platforms",
     items: [
       { name: "Data Engineer Associate", code: "DE-A", issuer: "Databricks", earned: "May 2026", flagship: 5, url: "https://www.databricks.com/learn/certification/data-engineer-associate" },
-      { name: "SnowPro Associate: Core", code: "SnowPro", issuer: "Snowflake", earned: "Jan 2026", flagship: 6, url: "https://learn.snowflake.com/en/certifications/" },
+      { name: "SnowPro Associate: Platform", code: "SnowPro", issuer: "Snowflake", earned: "Jan 2026", flagship: 6, url: "https://learn.snowflake.com/en/certifications/" },
     ],
   },
   {

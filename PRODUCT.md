@@ -29,21 +29,22 @@ A personal portfolio for Dheeraj Kashyap, Senior BI & Analytics Engineer (Bengal
 
 ## Capabilities and Constraints
 
-- Keep all current content and facts: projects, experience, certifications, education, CV download, contact form. No new claims or figures without the owner's approval.
+- Keep the content: projects, experience, certifications, education, CV download, contact form. The résumé is the source of truth for facts (owner's decision, December 2026): where it covers a role, certificate or project, the site agrees with it. No new claims or figures without the owner's approval.
 - Page order chosen by the owner: Hero → About → Skills → Projects → Experience → Certifications & education → Contact. The site must read clearly as a personal portfolio.
 - Must stay fast on mobile (Lighthouse mobile ~90 target) and accessible (WCAG AA contrast; keyboard; reduced motion).
 - Content lives in `src/data/` (work.ts, roles.ts, skills.ts, credentials.ts, resume.ts, profile.ts).
 
 ## Brand Commitments
 
-- Name: Dheeraj Kashyap. Role line: BI & Analytics Engineer.
+- Name: Dheeraj Kashyap. Role line: Senior BI & Analytics Engineer (the résumé headline).
+- Identity: reporting notation (grey before, solid after, green for improvement). See DESIGN.md.
 - Professional portrait: `public/images/portrait.webp`.
 - {DK} database-themed logo mark (src/components/common/Logo.tsx).
 - Voice: plain, specific, results-first; British/Indian English spelling.
 
 ## Evidence on Hand
 
-- Six case studies with before/after figures (src/data/work.ts). The owner has approved keeping every figure currently shown, including ones not in the résumé.
+- Six case studies with before/after figures (src/data/work.ts). Two (Fabric migration, manufacturing suite) match résumé projects; the owner earlier approved the other four, which are not on the résumé.
 - Résumé content (src/data/resume.ts), 14 certifications with dates and exam links (src/data/credentials.ts), education (MSc Data Science, Deakin, 2022–24; BE, REVA, 2014–18).
 - No testimonials, client logos with permission, or project screenshots exist; do not fabricate them.
 

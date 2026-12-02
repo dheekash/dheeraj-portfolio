@@ -1,13 +1,10 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { Mark } from "@/components/common/Mark";
 import { caseStudies } from "@/data/work";
-import { layers } from "@/data/skills";
+import { alongside, layers } from "@/data/skills";
 
-const toolCount = new Set(layers.flatMap((l) => l.items)).size;
-
-/* Each card links to a case study that used its tools: the one sharing the
-   most of them, preferring featured studies and ones no earlier card took. */
+/* Each stage points to a case study that used its tools: the one sharing
+   the most of them, preferring featured studies and ones no earlier stage
+   took. */
 const ordered = [...caseStudies.filter((s) => s.featured), ...caseStudies.filter((s) => !s.featured)];
 const used = new Set<string>();
 const studyFor = (items: string[]) => {
@@ -18,44 +15,43 @@ const studyFor = (items: string[]) => {
   used.add(pick.slug);
   return pick;
 };
-const cards = layers.map((l) => ({ ...l, study: studyFor(l.items) }));
+const stages = layers.map((l) => ({ ...l, study: studyFor(l.items) }));
 
-/** Technologies as link cards, one per layer of the stack. */
+/**
+ * Skills drawn as the path data takes, left to right on wide screens and
+ * top to bottom on narrow ones, with the work that runs alongside beneath.
+ */
 export function Technologies() {
   return (
-    <section id="skills" className="section sx" aria-labelledby="skills-title">
-      <div className="container">
-        <header className="sx-head">
-          <h2 id="skills-title" className="sx-title">
-            The tools I build with
-          </h2>
-          <p className="sx-intro">{toolCount} technologies across {layers.length} layers of the data stack.</p>
-        </header>
+    <section id="skills" className="sec" aria-labelledby="skills-title">
+      <div className="wrap">
+        <h2 id="skills-title" className="head">How I take data from source to decision</h2>
 
-        <ul className="sk">
-          {cards.map((c, i) => (
-            <li key={c.tag} style={{ "--n": i } as React.CSSProperties}>
-              <Link href={`/work/${c.study.slug}`} className="sk-card">
-                <span className="sk-visual" aria-hidden>
-                  {c.items.map((t) => (
-                    <span key={t} className="sk-logo" title={t}><Mark name={t} size={22} /></span>
-                  ))}
-                </span>
-                <h3 className="sk-title">{c.tag}</h3>
-                <p className="sk-line">{c.line}</p>
-                <ul className="sk-tags" aria-label="Tools">
-                  {c.items.map((t) => <li key={t} translate="no">{t}</li>)}
-                </ul>
-                <span className="sk-foot">
-                  <span className="sk-see">
-                    See it in <span translate="no">{c.study.title}</span>
-                  </span>
-                  <span className="sk-arrow" aria-hidden><ArrowRight size={16} /></span>
-                </span>
-              </Link>
+        <ol className="pipe" aria-label="Pipeline stages and the tools used at each">
+          {stages.map((s) => (
+            <li key={s.tag} className="stage">
+              <div>
+                <h3 className="stage-name">{s.tag}</h3>
+                <p className="stage-line">{s.line}</p>
+              </div>
+              <ul className="stage-tools" aria-label={`${s.tag} tools`}>
+                {s.items.map((t) => <li key={t} translate="no">{t}</li>)}
+              </ul>
+              <p className="stage-see">
+                Used in <Link className="link" href={`/work/${s.study.slug}`} translate="no">{s.study.title}</Link>
+              </p>
             </li>
           ))}
-        </ul>
+        </ol>
+
+        <dl className="ledger alongside">
+          {alongside.map((a) => (
+            <div key={a.tag}>
+              <dt>{a.tag}</dt>
+              <dd>{a.items.join(", ")}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

@@ -1,156 +1,111 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { ThemeSwitch } from "@/components/common/ThemeSwitch";
 import { Logo } from "@/components/common/Logo";
 import { CV_PDF, CV_PDF_NAME } from "@/lib/site";
 
-/* Four destinations. Platform judgment and certifications sit inside
-   Expertise's reach on the page; Contact is the primary button. */
 const links = [
-  { id: "about", label: "About", sections: ["about"] },
-  { id: "skills", label: "Skills", sections: ["skills"] },
-  { id: "work", label: "Projects", sections: ["work"] },
-  { id: "experience", label: "Experience", sections: ["experience"] },
-  { id: "certifications", label: "Certifications", sections: ["certifications"] },
-  { id: "contact", label: "Contact", sections: ["contact"] },
+  { id: "about", label: "About" },
+  { id: "skills", label: "Skills" },
+  { id: "work", label: "Projects" },
+  { id: "experience", label: "Experience" },
+  { id: "certifications", label: "Certifications" },
+  { id: "contact", label: "Contact" },
 ];
 
-/* Minimal theme toggle: a round button, sized like the nav links, showing
-   the theme it switches to. */
+/**
+ * A plain top bar that stays with the page: name, section links, the CV and
+ * the theme toggle. Below 1000px the links move into a menu.
+ */
 export function Navbar() {
   const pathname = usePathname();
   const onHome = pathname === "/";
   const href = (id: string) => (onHome ? `#${id}` : `/#${id}`);
 
   const [scrolled, setScrolled] = useState(false);
-  const [onDark, setOnDark] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");
-  const barRef = useRef<HTMLDivElement>(null);
 
-  /* Scroll state, plus adaptivity: when the floating bar sits over the dark
-     contact band, the glass flips to its dark variant so text stays legible. */
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 8);
-      const band = document.getElementById("contact");
-      const bar = barRef.current;
-      if (band && bar) {
-        const mid = bar.getBoundingClientRect().top + bar.offsetHeight / 2;
-        const r = band.getBoundingClientRect();
-        setOnDark(mid >= r.top && mid <= r.bottom);
-      }
-    };
+    const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
+    return () => window.removeEventListener("scroll", onScroll);
   }, [pathname]);
 
-  /* Active section: whichever tracked section crosses the middle band. */
+  /* Active section: whichever one crosses the middle of the screen. */
   useEffect(() => {
     if (!onHome) return;
-    const map = new Map<string, string>([["top", ""]]);
-    links.forEach((l) => l.sections.forEach((s) => map.set(s, l.id)));
-    const els = [...map.keys()].map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+    const els = ["top", ...links.map((l) => l.id)]
+      .map((id) => document.getElementById(id))
+      .filter(Boolean) as HTMLElement[];
     const io = new IntersectionObserver(
       (entries) => {
         const hit = entries.find((e) => e.isIntersecting);
-        if (hit) setActive(map.get(hit.target.id) ?? "");
+        if (hit) setActive(hit.target.id === "top" ? "" : hit.target.id);
       },
-      { rootMargin: "-45% 0px -50% 0px" }
+      { rootMargin: "-45% 0px -50% 0px" },
     );
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, [onHome]);
 
-  /* Sheet: Escape closes, body does not scroll behind it, desktop width closes it. */
+  /* Menu: Escape closes it, and so does widening to the desktop bar. */
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    const mq = window.matchMedia("(min-width: 1024px)");
+    const mq = window.matchMedia("(min-width: 1000px)");
     const onMq = () => mq.matches && setOpen(false);
     document.addEventListener("keydown", onKey);
     mq.addEventListener("change", onMq);
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
     return () => {
       document.removeEventListener("keydown", onKey);
       mq.removeEventListener("change", onMq);
-      document.body.style.overflow = prev;
     };
   }, [open]);
 
   return (
-    <header className={`nav${scrolled || open ? " is-scrolled" : ""}${onDark ? " is-on-dark" : ""}`}>
-      <div className="container">
-      <div ref={barRef} className="nav-inner glass">
-        <a href={onHome ? "#top" : "/"} className="nav-brand" aria-label="Dheeraj Kashyap, home">
-          <Logo size={36} />
+    <header className={scrolled || open ? "nav is-scrolled" : "nav"}>
+      <div className="wrap nav-in">
+        <a href={onHome ? "#top" : "/"} className="brand">
+          <Logo size={26} />
+          <span className="brand-name">Dheeraj Kashyap</span>
         </a>
 
         <nav className="nav-links" aria-label="Primary">
           {links.map((l) => (
-            <a
-              key={l.id}
-              href={href(l.id)}
-              className={`nav-link${l.id === "contact" ? " nav-link-cta" : ""}`}
-              aria-current={active === l.id ? "true" : undefined}
-            >
+            <a key={l.id} href={href(l.id)} aria-current={onHome && active === l.id ? "true" : undefined}>
               {l.label}
-              {l.id === "contact" && <ArrowUpRight size={14} aria-hidden />}
             </a>
           ))}
+          <a href={CV_PDF} download={CV_PDF_NAME} className="nav-cv">Download CV</a>
         </nav>
 
-        <div className="nav-actions">
-          <ThemeSwitch />
-        </div>
-
-        <div className="nav-mobile">
-          <ThemeSwitch />
-          <button
-            type="button"
-            className="nav-icon-btn"
-            aria-expanded={open}
-            aria-controls="nav-sheet"
-            aria-label={open ? "Close menu" : "Open menu"}
-            onClick={() => setOpen((o) => !o)}
-          >
-            {open ? <X size={20} aria-hidden /> : <Menu size={20} aria-hidden />}
-          </button>
-        </div>
-      </div>
+        <ThemeSwitch />
+        <button
+          type="button"
+          className="icon-btn nav-menu-btn"
+          aria-expanded={open}
+          aria-controls="nav-menu"
+          aria-label={open ? "Close menu" : "Open menu"}
+          onClick={() => setOpen((o) => !o)}
+        >
+          {open ? <X size={20} aria-hidden /> : <Menu size={20} aria-hidden />}
+        </button>
       </div>
 
       {open && (
-        <div id="nav-sheet" className="nav-sheet">
-          <nav className="nav-sheet-panel glass" aria-label="Mobile">
-            <ul>
-              {links.map((l) => (
-                <li key={l.id}>
-                  <a href={href(l.id)} className="sheet-link" onClick={() => setOpen(false)}>
-                    {l.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <div className="sheet-actions">
-              <a href={href("contact")} className="btn btn-primary" onClick={() => setOpen(false)}>
-                Let&rsquo;s talk
-              </a>
-              <a href={CV_PDF} download={CV_PDF_NAME} className="btn btn-secondary" onClick={() => setOpen(false)}>
-                Download CV
-              </a>
-            </div>
-          </nav>
-        </div>
+        <nav id="nav-menu" className="nav-menu" aria-label="Menu">
+          <ul className="wrap">
+            {links.map((l) => (
+              <li key={l.id}><a href={href(l.id)} onClick={() => setOpen(false)}>{l.label}</a></li>
+            ))}
+            <li><a href={CV_PDF} download={CV_PDF_NAME} onClick={() => setOpen(false)}>Download CV (PDF)</a></li>
+          </ul>
+        </nav>
       )}
     </header>
   );

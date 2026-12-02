@@ -1,46 +1,46 @@
 # Design
 
-Classic personal portfolio in "Void": a near-black canvas with one-step grey surfaces, grey hairlines and white actions, from a Linear-style token set. An acid-lime accent was tried and dropped for looking odd. The layout is the classic portfolio; an earlier concept-led redesign ("The Mint") was rejected because the site no longer read as a portfolio.
+The portfolio is drawn like a good report, after the IBCS notation listed on the owner's résumé: black ink on white, grey for the earlier value, solid for the later one, and one colour, green, only to mark an improvement. It replaced a dark, near-monochrome look copied from a software company's tokens, which could have belonged to anyone.
 
 ## Page order
 
-Hero → About → Skills → Projects → Experience → Certifications & education → Contact. Nav and footer follow the same order.
+Hero, About, Skills, Projects, Experience, Certifications and education, Contact. Nav follows the same order. The footer is one line.
 
 ## Colour
 
-Tokens live in `src/app/globals.css` (`--p-*` light, `--d-*` dark, plus the surface tokens in the "Void surfaces" block).
+Tokens are at the top of `src/app/globals.css`.
 
-- Dark (default): canvas `#08090A`, cards `#0F1011`, raised `#161718`, hairlines `#23252A` / `#383B3F`, headings white, body `#B0B6C0`, accent text `#D0D6E0`.
-- Light: a quiet daylight version (`#F7F8F8` canvas, white cards, `#08090A` text).
-- No accent colour. The main buttons are white with dark text (dark with white text in light mode, and white again inside the dark footer). The active nav underline and scroll bar use `--accent-ink` (white in dark, near-black in light). The logo's D is the grey accent text colour.
+- Light (default): paper `#FFFFFF`, wash `#F5F6F7`, ink `#14161A`, secondary `#3F444C` / `#626872`, rules `#DADDE1`, control edges `#82888F`, before-bars `#8E949C`, improvement `#136C34`.
+- Dark (chosen with the toggle): graphite `#17191C`, not black, with the same roles.
+- No accent or brand colour. Green means "this got better" and nothing else. Buttons are ink.
 
 ## Type
 
-Inter (variable) at weight 510 with tight tracking for headings and figures, Inter for body, IBM Plex Mono (the free stand-in for the reference's monospace) for section labels, codes and small data.
+IBM Plex Sans 400/500/600 for everything read, with tabular figures for results. IBM Plex Mono only inside code samples. Sentence case. No spaced capitals, no italics for emphasis, no reduced-opacity text.
 
-## Key patterns
+## Layout: each section has its own
 
-- **Hero:** name, role, one still sentence naming the tools, Contact / Download CV / LinkedIn / GitHub, then the availability line; portrait with a row of three case-study results under it, and a four-figure strip below.
-- **Headings:** a sentence-case line that says something ("The tools I build with", "6 projects and what they changed"), counts read from data. No label above, no full stop. The nav keeps the short section names.
-- **No boxes around running text:** projects, skills, experience, certifications, facts and education sit on the page under a hairline (experience uses its timeline rail). Only the figure strip, the contact form and case-study result figures are panels.
-- **Order inside an item:** the title first, then its company, domain or code line.
-- **About:** two paragraphs and a left-bordered callout on the left; three figures and a 2x2 grid of facts on the right.
-- **Projects:** pill filter (All / BI & Analytics / Data Engineering / Data Science, from each study's `track`); 3 / 2 / 1 column grid. The whole entry is the link.
-- **Experience:** vertical timeline, current role first, dates on a rail, "Current" badge.
-- **Backdrop:** a flat near-black page with a faint grid. No glows.
-- **Motion:** nothing animates by itself. Motion only answers an action (hover, menu, download, filter) or the scroll bar tracking the page.
-- **Theme toggle:** a plain grey line icon (sun / moon) in a bordered circle.
+- **Hero:** name, résumé headline, one sentence on what he builds, one on the record, Contact and Download CV, LinkedIn and GitHub; portrait with square corners beside it. On phones the portrait sits small beside the name.
+- **About:** headline in the left margin, prose and the guiding question beside it, facts as a ruled ledger.
+- **Skills:** the path data takes (Ingest, Store, Transform, Model, Visualise) drawn along one line with arrowheads, tools as text under each, then the work alongside in a ledger.
+- **Projects:** text filter; one ruled row per project, story left, headline result right as a before and after pair with the change in green, other results beneath. On phones the result leads and the summary is left to the case study.
+- **Experience:** ledger, newest first, dates in the margin, three figures per role; older detail folds under "What I did".
+- **Certifications:** a table with vendor logos, education beside it.
+- **Contact:** the only full contact block and form on the site, on a wash background.
+- **Case studies:** title and facts ledger, large before and after pair, section list, architecture as a line of steps, outcome, previous and next.
+
+## Before and after pairs
+
+`compare()` in `src/lib/results.ts` reads the pair from the figure's own text. "4 hrs → 15 min" is drawn to scale; "under 1%" gives "over 91% lower"; a bare percentage is indexed to 100 and says so. Never draw a pair the figure does not support.
+
+## Facts
+
+The résumé (`src/data/resume.ts`, matching the PDF) is the source of truth. Experience is read from it. Where the résumé covers a case study or certificate, the page agrees with it. Four case studies are not on the résumé; the owner has approved them.
 
 ## Rules
 
-- The first screen must show who this is: name, role, photo and a way to make contact.
-- Keep every fact; add no figure the owner has not supplied.
-- WCAG AA contrast in both themes, visible focus, reduced-motion support.
-- No backdrop blur on phones.
-- Never add: labels above headings, a single accented or italic word, gradients or glows, entrance or looping animation, rounded cards around paragraphs, numbered markers on things that are not steps, or mock dashboards.
-- Copy says what was built and for whom, with figures from the owner's own data. No filler openers, buzzwords, placeholder text, invented testimonials or unsourced statistics.
-- No emoji icons, no purple-to-blue gradients, no generated imagery. 
-- Every link and button must work: internal anchors resolve, external links return 200, the form shows an error rather than a fake success.
-- No dead code: unused components, types, data fields and CSS rules are removed, and comments name the current design.
-- When removing dead CSS, delete only the dead selector from a list (including inside `:is()`), never the whole rule; then compare button shapes, heading weights and icons on screen before publishing.
-- Icons on white tiles use dark ink in both themes.
+- The first screen shows who this is: name, role, photo and a way to make contact.
+- Add no figure, client, school or credential the owner has not supplied, including in metadata and structured data.
+- WCAG 2.2 AA in both themes, visible focus, keyboard operation, tap targets at least 24px (44px for primary controls).
+- Never add: gradients, glows, decorative grids or dots, backdrop blur, box shadows, pill shapes, radii above 3px, cards around text, icons in coloured squares, status dots, labels above headings, centred section headings, entrance or looping animation, emoji, stock or generated imagery, filler copy, or the same layout twice in a row.
+- No dead code. When removing CSS, delete only the dead selector, then compare the page on screen before publishing.

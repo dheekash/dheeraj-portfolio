@@ -1,15 +1,13 @@
 import Link from "next/link";
-import { ArrowUpRight, GraduationCap } from "lucide-react";
 import { resume } from "@/data/resume";
 import { allCredentials, flagshipCredentials } from "@/data/credentials";
 import { Mark } from "@/components/common/Mark";
 
-/* The product each credential certifies, for its mark. */
+/* The product each credential certifies, for its logo. */
 const productOf: Record<string, string> = {
   "PL-300": "Power BI",
   "DP-600": "Microsoft Fabric",
   "DP-700": "Microsoft Fabric",
-  "AZ-104": "Azure",
   "DE-A": "Databricks",
   SnowPro: "Snowflake",
   "Airflow 3": "Apache Airflow",
@@ -22,79 +20,71 @@ const monthIndex = (earned: string) => {
   return Number(y) * 12 + MONTHS.indexOf(m);
 };
 
-/* Six key credentials by relevance to BI and data platforms (the Azure
-   administrator certificate stays in the full list), newest first. */
-const SHOWN = 6;
-const key = [...flagshipCredentials]
-  .filter((c) => c.code !== "AZ-104")
-  .slice(0, SHOWN)
+/* The key credentials for BI and data platforms (those with a product logo
+   above; the Azure administrator certificate stays in the full list),
+   newest first. */
+const key = flagshipCredentials
+  .filter((c) => c.code in productOf)
   .sort((a, b) => monthIndex(b.earned) - monthIndex(a.earned));
 
 /**
- * The key credentials as cards, newest first, then a link to the full list
- * on /certifications. Status is not shown because it has not been
- * re-checked: each card states when it was earned, which is verifiable.
+ * Certifications as a table with education beside it. Status is not shown
+ * because it has not been re-checked: each row states when it was earned.
  */
 export function CertificationsSection() {
-  const issuers = new Set(allCredentials.map((c) => c.issuer)).size;
-
   return (
-    <section id="certifications" className="section sx" aria-labelledby="certs-title">
-      <div className="container">
-        <header className="sx-head">
-          <h2 id="certs-title" className="sx-title">
-            {allCredentials.length} certifications and {resume.education.length} degrees
-          </h2>
-          <p className="sx-intro">
-            {allCredentials.length} certifications from {issuers} vendors. These {key.length} matter most
-            for BI and data-platform work.
-          </p>
-        </header>
+    <section id="certifications" className="sec" aria-labelledby="certs-title">
+      <div className="wrap">
+        <h2 id="certs-title" className="head">
+          {allCredentials.length} certifications and {resume.education.length} degrees
+        </h2>
 
-        <ul className="cc" aria-label="Key certifications, newest first">
-          {key.map((c) => {
-            const product = productOf[c.code];
-            return (
-              <li key={c.code} className="cc-card">
-                {product && (
-                  <span className="cc-mark" title={product}>
-                    <Mark name={product} size={26} />
-                  </span>
-                )}
-                <div className="cc-body">
-                  <h3 className="cc-name">{c.name}</h3>
-                  <p className="cc-meta"><span translate="no">{c.code} · {c.issuer}</span> · {c.earned}</p>
-                  {c.url && (
-                    <a href={c.url} target="_blank" rel="noopener noreferrer" className="cc-link">
-                      Exam details <ArrowUpRight size={14} aria-hidden />
-                      <span className="sr-only">for {c.code} {c.name} (opens in a new tab)</span>
-                    </a>
-                  )}
-                </div>
-              </li>
-            );
-          })}
-        </ul>
+        <div className="certs-grid">
+          <div>
+            <table className="table certs-table">
+              <caption className="sr-only">Key certifications, newest first</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Certification</th>
+                  <th scope="col">Issuer</th>
+                  <th scope="col">Earned</th>
+                </tr>
+              </thead>
+              <tbody>
+                {key.map((c) => (
+                  <tr key={c.code}>
+                    <th scope="row">
+                      <span className="cert">
+                        <Mark name={productOf[c.code]} size={22} />
+                        {c.url ? (
+                          <a className="link" href={c.url} target="_blank" rel="noopener noreferrer">
+                            {c.name}<span className="sr-only"> ({c.code}, exam page, opens in a new tab)</span>
+                          </a>
+                        ) : c.name}
+                      </span>
+                    </th>
+                    <td translate="no">{c.issuer}</td>
+                    <td className="num">{c.earned}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="after">
+              <Link className="link" href="/certifications">All {allCredentials.length} certifications</Link>
+            </p>
+          </div>
 
-        <div className="after-grid cc-all">
-          <Link href="/certifications" className="btn btn-secondary">
-            View all {allCredentials.length} certifications
-          </Link>
-        </div>
-
-        <div className="edu">
-          <h3 className="edu-title">Education</h3>
-          <ul className="edu-list">
-            {resume.education.map((e) => (
-              <li key={e.degree} className="edu-card">
-                <span className="edu-icon" aria-hidden><GraduationCap size={20} strokeWidth={1.8} /></span>
-                <span className="edu-body">
-                  <span className="edu-degree">{e.degree}</span>
-                  <span className="edu-school">{e.school} · {e.years}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
+          <div className="edu">
+            <h3>Education</h3>
+            <ul>
+              {resume.education.map((e) => (
+                <li key={e.degree}>
+                  <strong>{e.degree}</strong>
+                  <span>{e.school}, {e.years}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>

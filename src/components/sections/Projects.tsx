@@ -1,67 +1,64 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { caseStudies, metaOf, tracks } from "@/data/work";
+import { compare } from "@/lib/results";
+import { Compare } from "@/components/work/Compare";
 import { ProjectFilter } from "@/components/sections/ProjectFilter";
-import { Mark, hasMark } from "@/components/common/Mark";
-import { leadOf } from "@/lib/results";
-import { Figure } from "@/components/common/Figure";
+
+const WORDS = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
 
 /**
- * Every project as a card in one grid, so the work can be scanned at a
- * glance: a cover with the headline result, then the title, a short
- * summary and the stack. The full problem, solution and results are on the
- * case-study page; the whole card opens it.
+ * Projects as a report: one row each, the story on the left and the
+ * headline result drawn before and after on the right.
  */
 export function Projects() {
   return (
-    <section id="work" className="section sx" aria-labelledby="work-title">
-      <div className="container">
-        <header className="sx-head">
-          <h2 id="work-title" className="sx-title">
-            {caseStudies.length} projects and what they changed
-          </h2>
-          <p className="sx-intro">
-            Enterprise builds across Power BI, Microsoft Fabric, Snowflake and Databricks.
-          </p>
-        </header>
+    <section id="work" className="sec" aria-labelledby="work-title">
+      <div className="wrap">
+        <h2 id="work-title" className="head">
+          {WORDS[caseStudies.length] ?? caseStudies.length} projects, measured before and after
+        </h2>
+        <p className="legend">
+          <span><i className="swatch" aria-hidden /> Before</span>
+          <span><i className="swatch is-after" aria-hidden /> After</span>
+          <span>Each pair has its own scale.</span>
+        </p>
 
         <ProjectFilter
           total={caseStudies.length}
           options={tracks.map((t) => ({ name: t, count: caseStudies.filter((s) => s.track === t).length }))}
         />
 
-        <ul className="pj">
+        <ol className="projects">
           {caseStudies.map((s) => {
-            const [lead] = s.impact;
+            const [lead, ...rest] = s.impact;
+            const pair = compare(lead);
             return (
-              <li key={s.slug} className="pj-card" data-track={s.track}>
-                <div className="pj-cover">
-                  <span className="pj-logo" aria-hidden><Mark name={leadOf[s.slug]} size={24} /></span>
-                  <p className="pj-lead">
-                    <span className="pj-value"><Figure value={lead.value} /></span>
-                    <span className="pj-label">{lead.label}</span>
+              <li key={s.slug} className="proj" data-track={s.track}>
+                <div className="proj-text">
+                  <h3 className="proj-title">
+                    <Link href={`/work/${s.slug}`}>{s.title}</Link>
+                  </h3>
+                  <p className="proj-meta">{metaOf(s)}</p>
+                  <p className="proj-summary">{s.summary}</p>
+                  <p className="proj-tools" translate="no">{s.stack.slice(0, 5).join(", ")}</p>
+                  <p>
+                    <Link className="link proj-read" href={`/work/${s.slug}`}>
+                      Read the case study<span className="sr-only">: {s.title}</span>
+                    </Link>
                   </p>
                 </div>
-                <div className="pj-body">
-                  <h3 className="pj-title">
-                    <Link href={`/work/${s.slug}`} className="pj-link">{s.title}</Link>
-                  </h3>
-                  <p className="pj-meta">{metaOf(s)}</p>
-                  <p className="pj-summary">{s.summary}</p>
-                  <ul className="pj-stack" aria-label="Stack">
-                    {s.stack.slice(0, 4).map((t) => (
-                      <li key={t} translate="no">
-                        {hasMark(t) && <span className="pj-stack-ico" aria-hidden><Mark name={t} size={14} /></span>}
-                        {t}
-                      </li>
+                <div className="proj-data">
+                  {pair && <Compare c={pair} />}
+                  <ul className="also" aria-label="Other results">
+                    {rest.map((m) => (
+                      <li key={m.label}><strong>{m.value}</strong> {m.label.toLowerCase()}</li>
                     ))}
                   </ul>
-                  <span className="pj-more" aria-hidden>Read case study <ArrowRight size={15} /></span>
                 </div>
               </li>
             );
           })}
-        </ul>
+        </ol>
       </div>
     </section>
   );

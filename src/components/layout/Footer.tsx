@@ -1,102 +1,25 @@
 import Link from "next/link";
-import { Mail } from "lucide-react";
-import { SocialCards } from "@/components/common/SocialCards";
-import { Logo } from "@/components/common/Logo";
 import { profile } from "@/data/profile";
-import { caseStudies } from "@/data/work";
-import { ContactForm } from "@/components/sections/ContactForm";
-import { CopyEmail } from "@/components/layout/CopyEmail";
 
-const mail = (subject: string) => `mailto:${profile.email}?subject=${encodeURIComponent(subject)}`;
-
-/**
- * One closing block: get in touch and the footer together. The pitch and
- * direct routes sit beside the form; the brand and site links share the
- * same panel below a hairline; a copyright bar ends the page. Each route
- * (email, LinkedIn, GitHub, CV) appears once.
- */
+/** One quiet line at the end of every page: the routes out, and when the
+    site was last published (it is static, so that is the build date). */
 export function Footer() {
-  const now = new Date();
-  const year = now.getFullYear();
-  /* Build date: the site is static, so this is when it was last published. */
-  const updated = now.toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+  const updated = new Date().toLocaleDateString("en-GB", { month: "long", year: "numeric" });
 
   return (
-    <footer id="contact" className="band sx-contact cf" aria-labelledby="contact-title">
-      <div className="container cf-inner">
-        <div className="cf-top">
-          <div className="cf-pitch">
-            <h2 id="contact-title" className="sx-title cf-title">
-              Hiring for BI or Fabric work?
-            </h2>
-            <p className="cf-intro">
-              Or need a reporting platform built? Send a message and I&rsquo;ll reply.
-            </p>
-
-            {/* The facts a recruiter checks first, all from the site's own copy. */}
-            <dl className="cf-hire">
-              <div><dt>Open to</dt><dd>Full-time BI roles and consulting</dd></div>
-              <div><dt>Based in</dt><dd>Bengaluru, India · IST (UTC+5:30)</dd></div>
-              <div><dt>Works</dt><dd>Remote</dd></div>
-              <div><dt>Replies</dt><dd>Usually within 24 hours</dd></div>
-            </dl>
-
-            {/* Email first, with its copy action beside it; profiles below. */}
-            <div className="contact-email cf-email">
-              <a href={mail("Hello from your portfolio")}>
-                <Mail size={18} aria-hidden /> {profile.email}
-              </a>
-              <CopyEmail email={profile.email} />
-            </div>
-
-            <SocialCards />
-          </div>
-
-          <div className="cf-form">
-            <ContactForm />
-          </div>
-        </div>
-
-        <div className="cf-links">
-          <div className="fcol-brand">
-            <p className="fcol-logo">
-              <Logo size={28} />
-              Dheeraj Kashyap
-            </p>
-            <p className="fcol-blurb">
-              BI &amp; Analytics Engineer in Bengaluru, building Power BI and Microsoft Fabric
-              systems that cut reporting from hours to minutes.
-            </p>
-          </div>
-
-          <nav aria-labelledby="fcol-site">
-            <h2 id="fcol-site">Site</h2>
-            <ul>
-              <li><Link href="/#about">About</Link></li>
-              <li><Link href="/#skills">Skills</Link></li>
-              <li><Link href="/#work">Projects</Link></li>
-              <li><Link href="/#experience">Experience</Link></li>
-              <li><Link href="/#certifications">Certifications</Link></li>
-              <li><Link href="/cv">CV</Link></li>
-            </ul>
-          </nav>
-
-          <nav aria-labelledby="fcol-work">
-            <h2 id="fcol-work">Case studies</h2>
-            <ul>
-              {caseStudies.map((s) => (
-                <li key={s.slug}>
-                  <Link href={`/work/${s.slug}`}>{s.title}</Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </div>
-
-        <div className="fcol-base cf-base">
-          <p>© {year} Dheeraj Kashyap · Bengaluru, India · Updated {updated}</p>
-          <a href="#main-content" className="cf-top-link">Back to top ↑</a>
-        </div>
+    <footer className="foot">
+      <div className="wrap foot-in">
+        <p>Dheeraj Kashyap, Bengaluru. Updated {updated}.</p>
+        <nav aria-label="Footer">
+          <ul>
+            <li><Link href="/#contact">Contact</Link></li>
+            <li><Link href="/cv">CV</Link></li>
+            <li><Link href="/certifications">Certifications</Link></li>
+            <li><a href={profile.linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn<span className="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href={profile.githubUrl} target="_blank" rel="noopener noreferrer">GitHub<span className="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="#main-content">Back to top</a></li>
+          </ul>
+        </nav>
       </div>
     </footer>
   );

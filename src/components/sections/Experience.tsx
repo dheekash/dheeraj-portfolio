@@ -1,70 +1,76 @@
 import Link from "next/link";
-import { roles } from "@/data/roles";
-import { ArrowRight, Briefcase, ChartColumnBig, Database, Headset, ShieldCheck, type LucideIcon } from "lucide-react";
-import { Figure } from "@/components/common/Figure";
+import { roles, type Role } from "@/data/roles";
 
-const iconOf: Record<string, LucideIcon> = {
-  "Frontizo Business Services": Headset,
-  Amazon: ShieldCheck,
-  "Amplify Analytix": Database,
-  "DataStream IT Solutions": ChartColumnBig,
-};
+const SHOWN = 3;
+
+/* The current role opens with its first results; everything else folds away
+   behind a plain disclosure, so the history scans quickly on a phone. */
+function Bullets({ r }: { r: Role }) {
+  if (r.isBreak) return <p className="job-note">{r.bullets[0]}</p>;
+  const open = r.current ? r.bullets.slice(0, SHOWN) : [];
+  const folded = r.current ? r.bullets.slice(SHOWN) : r.bullets;
+  return (
+    <>
+      {open.length > 0 && <ul className="bullets">{open.map((b) => <li key={b}>{b}</li>)}</ul>}
+      {folded.length > 0 && (
+        <details className="more">
+          <summary>
+            {r.current ? `${folded.length} more from this role` : "What I did"}
+            <span className="sr-only"> at {r.company}</span>
+          </summary>
+          <ul className="bullets">{folded.map((b) => <li key={b}>{b}</li>)}</ul>
+        </details>
+      )}
+    </>
+  );
+}
 
 /**
- * Work experience as one vertical timeline, current role first: dates on a
- * rail at the left, one card per role with its three figures and bullets,
- * all left-aligned. On narrow screens the dates sit above each card.
+ * Work history as a ledger, newest first, with dates in the margin. Titles,
+ * dates and results come from the résumé.
  */
 export function Experience() {
   /* roles are newest first, so the last one holds the starting year */
   const since = roles[roles.length - 1].start.slice(-4);
   return (
-    <section id="experience" className="section sx" aria-labelledby="experience-title">
-      <div className="container">
-        <header className="sx-head">
-          <h2 id="experience-title" className="sx-title">
-            Where I&rsquo;ve worked since {since}
-          </h2>
-        </header>
+    <section id="experience" className="sec" aria-labelledby="experience-title">
+      <div className="wrap">
+        <h2 id="experience-title" className="head">Where I&rsquo;ve worked since {since}</h2>
 
-        <ol className="xp" aria-label="Roles, newest first">
-          {roles.map((r, i) => {
-            const Icon = iconOf[r.company] ?? Briefcase;
-            return (
-              <li key={r.company} className={`xp-item${r.current ? " is-current" : ""}`}>
-                <p className="xp-when">{r.start} – {r.end}</p>
-                <span className="xp-dot" aria-hidden><Icon size={16} strokeWidth={1.9} /></span>
-                <article className="xp-card" aria-labelledby={`role-${i}`}>
-                  <header className="xp-head">
-                    <div>
-                      <h3 id={`role-${i}`} className="xp-role">{r.title}</h3>
-                      <p className="xp-meta"><span translate="no">{r.company}</span> · {r.location}</p>
-                    </div>
-                    {r.current && <span className="xt-current">Current</span>}
-                  </header>
-                  <dl className="xp-impact">
-                    {r.impact.map((m) => (
-                      <div key={m.label}>
-                        <dt className="sr-only">{m.label}</dt>
-                        <dd>
-                          <span className="xp-value"><Figure value={m.value} /></span>{" "}
-                          <span aria-hidden>{m.label}</span>
-                        </dd>
+        <ol className="jobs" aria-label="Roles, newest first">
+          {roles.map((r) => (
+            <li key={r.company + r.start} className={r.isBreak ? "job is-break" : "job"}>
+              <div className="job-when">
+                <p>{r.start} to {r.end}</p>
+                <p>{r.location}</p>
+              </div>
+              <div className="job-body">
+                <h3 className="job-title">{r.title}</h3>
+                {!r.isBreak && (
+                  <p className="job-company">
+                    <span translate="no">{r.company}</span>
+                    {r.current && ", current role"}
+                  </p>
+                )}
+                {r.figures.length > 0 && (
+                  <dl className="figs">
+                    {r.figures.map((f) => (
+                      <div key={f.label}>
+                        <dt>{f.label}</dt>
+                        <dd>{f.value}</dd>
                       </div>
                     ))}
                   </dl>
-                  <ul className="rail-bullets xp-bullets">
-                    {r.bullets.map((b) => <li key={b}>{b}</li>)}
-                  </ul>
-                  {r.caseStudy && (
-                    <Link href={r.caseStudy.href} className="link-arrow tl-link">
-                      Case study: {r.caseStudy.label} <ArrowRight size={16} className="arrow" aria-hidden />
-                    </Link>
-                  )}
-                </article>
-              </li>
-            );
-          })}
+                )}
+                <Bullets r={r} />
+                {r.caseStudy && (
+                  <p className="job-case">
+                    <Link className="link" href={r.caseStudy.href}>Case study: {r.caseStudy.label}</Link>
+                  </p>
+                )}
+              </div>
+            </li>
+          ))}
         </ol>
       </div>
     </section>
