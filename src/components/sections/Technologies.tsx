@@ -25,15 +25,14 @@ export function Technologies() {
   return (
     <section id="skills" className="section sx" aria-labelledby="skills-title">
       <div className="container">
-        <header className="sx-head reveal">
-          <p className="sx-eyebrow">What I work with</p>
+        <header className="sx-head">
           <h2 id="skills-title" className="sx-title">
-            Skills<span className="sx-dot">.</span>
+            The tools I build with
           </h2>
           <p className="sx-intro">{toolCount} technologies across {layers.length} layers of the data stack.</p>
         </header>
 
-        <ul className="sk reveal">
+        <ul className="sk">
           {cards.map((c, i) => (
             <li key={c.tag} style={{ "--n": i } as React.CSSProperties}>
               <Link href={`/work/${c.study.slug}`} className="sk-card">
@@ -42,8 +41,8 @@ export function Technologies() {
                     <span key={t} className="sk-logo" title={t}><Mark name={t} size={22} /></span>
                   ))}
                 </span>
-                <span className="sk-tag">{c.tag}</span>
-                <h3 className="sk-title">{c.line}</h3>
+                <h3 className="sk-title">{c.tag}</h3>
+                <p className="sk-line">{c.line}</p>
                 <ul className="sk-tags" aria-label="Tools">
                   {c.items.map((t) => <li key={t} translate="no">{t}</li>)}
                 </ul>

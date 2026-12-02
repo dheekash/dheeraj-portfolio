@@ -123,8 +123,8 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             <Link href="/#work" className="link-arrow cs-back">
               <ArrowLeft size={16} aria-hidden /> All projects
             </Link>
-            <p className="label">{metaOf(s)}</p>
             <h1 className="display-1">{s.title}</h1>
+            <p className="cs2-meta">{metaOf(s)}</p>
             <p className="cs2-lead">{s.summary}</p>
           </div>
 
@@ -175,12 +175,12 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         <CaseToc items={story.map(({ id, title }) => ({ id, title }))} />
 
         <div className="cs2-story">
-          <section id="challenge" className="cs2-section reveal" aria-labelledby="h-challenge">
+          <section id="challenge" className="cs2-section" aria-labelledby="h-challenge">
             <h2 id="h-challenge">The challenge</h2>
             <p className="cs2-big">{s.challenge}</p>
           </section>
 
-          <section id="architecture" className="cs2-section reveal" aria-labelledby="h-architecture">
+          <section id="architecture" className="cs2-section" aria-labelledby="h-architecture">
             <h2 id="h-architecture">Architecture</h2>
             <div className="cs2-arch">
               <ArchitectureDiagram study={s} />
@@ -188,7 +188,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             </div>
           </section>
 
-          <section id="built" className="cs2-section reveal" aria-labelledby="h-built">
+          <section id="built" className="cs2-section" aria-labelledby="h-built">
             <h2 id="h-built">What I built</h2>
             <p>{s.built}</p>
             <ul className="cs2-points">
@@ -198,7 +198,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             </ul>
           </section>
 
-          <section id="technology" className="cs2-section reveal" aria-labelledby="h-technology">
+          <section id="technology" className="cs2-section" aria-labelledby="h-technology">
             <h2 id="h-technology">Technology</h2>
             <ul className="cs2-stack">
               {s.stack.map((t) => (
@@ -216,13 +216,13 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             )}
           </section>
 
-          <section id="outcome" className="cs2-section reveal" aria-labelledby="h-outcome">
+          <section id="outcome" className="cs2-section" aria-labelledby="h-outcome">
             <h2 id="h-outcome">Outcome</h2>
             <blockquote className="cs2-outcome"><p>{s.outcome}</p></blockquote>
           </section>
 
           {s.learnings?.length ? (
-            <section id="learnings" className="cs2-section reveal" aria-labelledby="h-learnings">
+            <section id="learnings" className="cs2-section" aria-labelledby="h-learnings">
               <h2 id="h-learnings">Key learnings</h2>
               <ul className="cs2-points">
                 {s.learnings.map((l) => (

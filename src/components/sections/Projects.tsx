@@ -16,10 +16,9 @@ export function Projects() {
   return (
     <section id="work" className="section sx" aria-labelledby="work-title">
       <div className="container">
-        <header className="sx-head reveal">
-          <p className="sx-eyebrow">Portfolio</p>
+        <header className="sx-head">
           <h2 id="work-title" className="sx-title">
-            Projects<span className="sx-dot">.</span>
+            {caseStudies.length} projects and what they changed
           </h2>
           <p className="sx-intro">
             Enterprise builds across Power BI, Microsoft Fabric, Snowflake and Databricks.
@@ -35,7 +34,7 @@ export function Projects() {
           {caseStudies.map((s) => {
             const [lead] = s.impact;
             return (
-              <li key={s.slug} className="pj-card reveal" data-track={s.track}>
+              <li key={s.slug} className="pj-card" data-track={s.track}>
                 <div className="pj-cover">
                   <span className="pj-logo" aria-hidden><Mark name={leadOf[s.slug]} size={24} /></span>
                   <p className="pj-lead">
@@ -44,10 +43,10 @@ export function Projects() {
                   </p>
                 </div>
                 <div className="pj-body">
-                  <p className="pj-meta">{metaOf(s)}</p>
                   <h3 className="pj-title">
                     <Link href={`/work/${s.slug}`} className="pj-link">{s.title}</Link>
                   </h3>
+                  <p className="pj-meta">{metaOf(s)}</p>
                   <p className="pj-summary">{s.summary}</p>
                   <ul className="pj-stack" aria-label="Stack">
                     {s.stack.slice(0, 4).map((t) => (
