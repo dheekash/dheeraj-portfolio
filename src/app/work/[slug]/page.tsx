@@ -124,7 +124,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             <ArchitectureDiagram study={s} />
           </section>
 
-          <section id="built" className="case-section" aria-labelledby="h-built">
+          <section id="built" className="case-section case-built" aria-labelledby="h-built">
             <h2 id="h-built">What I built</h2>
             <p>{s.built}</p>
             <ul className="bullets">
