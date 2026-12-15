@@ -40,6 +40,7 @@ export function CertificationsSection() {
           {allCredentials.length} certifications and {resume.education.length} degrees
         </h2>
 
+        <p className="issuer-note">Credential links open the issuer’s site in a new tab.</p>
         <div className="certs-grid">
           <div>
             <table className="table certs-table">
@@ -56,10 +57,10 @@ export function CertificationsSection() {
                   <tr key={c.code}>
                     <th scope="row">
                       <span className="cert">
-                        <Mark name={productOf[c.code]} size={22} />
+                        <Mark name={productOf[c.code]} size={20} />
                         {c.url ? (
                           <a className="link" href={c.url} target="_blank" rel="noopener noreferrer">
-                            {c.name}<span className="sr-only"> ({c.code}, exam page, opens in a new tab)</span>
+                            {c.name}<span className="sr-only"> ({c.code}, issuer site, opens in a new tab)</span>
                           </a>
                         ) : c.name}
                       </span>

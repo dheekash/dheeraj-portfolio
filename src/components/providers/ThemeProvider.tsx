@@ -23,11 +23,7 @@ const ThemeContext = createContext<{ theme: Theme; toggle: () => void }>({
   toggle: () => {},
 });
 
-/**
- * Light is the default and needs no class. Dark is opt-in: an inline script
- * in layout.tsx adds `.dark` to <html> before paint when the visitor chose it
- * on an earlier visit. This provider mirrors that into React state.
- */
+/* Read the saved or system theme applied before paint. */
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<Theme>("light");
 

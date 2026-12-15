@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { profile } from "@/data/profile";
 import { Loader2, Send } from "lucide-react";
 
 type Status = "idle" | "submitting" | "success" | "error";
@@ -22,10 +23,10 @@ function Field({
 }) {
   return (
     <div className="field">
-      <label htmlFor={id}>{label}</label>
+      <label htmlFor={id}>{label} (required)</label>
       {children}
       {error && (
-        <p id={`${id}-error`} className="field-error">
+        <p id={`${id}-error`} className="field-error" role="alert">
           {error}
         </p>
       )}
@@ -44,18 +45,28 @@ export function ContactForm() {
   const set = (k: keyof typeof values) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
     setValues((v) => ({ ...v, [k]: e.target.value }));
 
-  const submit = async () => {
+  const validate = () => {
     const t = { name: values.name.trim(), email: values.email.trim(), message: values.message.trim() };
     const next: Errors = {};
     if (!t.name) next.name = "Enter your name.";
     if (!t.email) next.email = "Enter your email address.";
     else if (!EMAIL_RE.test(t.email)) next.email = "Enter an email address like name@company.com.";
     if (!t.message) next.message = "Enter a message.";
+    return { t, next };
+  };
+  const blur = (field: keyof Errors) => () => {
+    const { next } = validate();
+    setErrors(old => ({ ...old, [field]: next[field] }));
+  };
+
+  const submit = async () => {
+    if (status === "submitting") return;
+    const { t, next } = validate();
     setErrors(next);
 
     const firstBad = (["name", "email", "message"] as const).find((k) => next[k]);
     if (firstBad) {
-      document.getElementById(IDS[firstBad])?.focus();
+      requestAnimationFrame(() => document.getElementById(IDS[firstBad])?.focus());
       return;
     }
 
@@ -78,14 +89,19 @@ export function ContactForm() {
     }
   };
 
-  const invalid = (k: keyof Errors) =>
-    errors[k] ? { "aria-invalid": true as const, "aria-describedby": `${IDS[k]}-error` } : {};
+  const invalid = (k: keyof Errors) => ({
+    required: true,
+    onBlur: blur(k),
+    readOnly: status === "submitting",
+    "aria-invalid": Boolean(errors[k]),
+    "aria-describedby": [k === "message" && "message-hint", errors[k] && IDS[k] + "-error"].filter(Boolean).join(" ") || undefined,
+  });
 
   if (status === "success") {
     return (
       <div className="form-done" role="status">
         <p className="form-title">Message sent</p>
-        <p>Thanks for getting in touch. I usually reply within 24 hours.</p>
+        <p>Thanks for getting in touch.</p>
         <button type="button" className="text-btn" onClick={() => setStatus("idle")}>
           Send another message
         </button>
@@ -122,6 +138,7 @@ export function ContactForm() {
         />
       </Field>
       <Field id={IDS.message} label="Message" error={errors.message}>
+        <p id="message-hint">Tell me about the role, team and timeline.</p>
         <textarea
           id={IDS.message}
           name="message"
@@ -146,16 +163,16 @@ export function ContactForm() {
       </div>
 
       <p aria-live="polite" className="form-status">
-        {status === "error" ? (serverError ? `${serverError}` : "The message didn’t send. Try again, or email me directly.") : ""}
+        {status === "error" && <>{serverError || "The message didn’t send."} Try again or email <a className="link" href={"mailto:" + profile.email}>{profile.email}</a>.</>}
       </p>
 
       <div className="form-actions">
-        <button type="submit" className="btn btn-primary" disabled={status === "submitting"}>
+        <button type="submit" className="btn btn-primary" disabled={status === "submitting"} aria-busy={status === "submitting"}>
           {status === "submitting" ? <Loader2 size={16} className="animate-spin" aria-hidden /> : <Send size={16} aria-hidden />}
-          {status === "submitting" ? "Sending" : "Send message"}
+          {status === "submitting" ? "Sending..." : "Send message"}
         </button>
-        <p className="form-note">Replies within 24 hours.</p>
       </div>
     </form>
   );
 }
+

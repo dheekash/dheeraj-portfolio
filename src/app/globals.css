@@ -52,7 +52,7 @@
 .wrap { width: min(100% - 2 * var(--gutter), var(--wrap)); margin-inline: auto; }
 .sec { padding-block: clamp(56px, 8vw, 104px); border-top: 1px solid var(--rule); }
 .head { max-width: 22ch; font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.5rem); font-weight: 600; line-height: 1.15; letter-spacing: -0.015em; }
-@media (min-width: 1000px) { .head { max-width: 40ch; } }
+@media (min-width: 1024px) { .head { max-width: 40ch; } }
 
 .link { text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--edge); text-underline-offset: 0.22em; }
 .link:hover { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
@@ -145,7 +145,7 @@
 .nav-menu { border-top: 1px solid var(--rule); background: var(--paper); max-height: calc(100svh - 68px); overflow-y: auto; }
 .nav-menu a { display: flex; align-items: center; min-height: 52px; border-bottom: 1px solid var(--rule); text-decoration: none; }
 .nav-menu li:last-child a { border-bottom: 0; font-weight: 600; }
-@media (min-width: 1000px) {
+@media (min-width: 1024px) {
   .nav-links { display: flex; }
   .nav-menu-btn, .nav-menu { display: none; }
 }
@@ -244,7 +244,7 @@
   .stage { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 32px; }
   .stage-see { grid-column: 1 / -1; }
 }
-@media (min-width: 1000px) {
+@media (min-width: 1024px) {
   .pipe { grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 0; }
   .stage { position: relative; grid-template-rows: auto 1fr auto; align-content: start; gap: 16px; padding: 20px 24px 0 0; border-top: 1px solid var(--before); border-bottom: 0; }
   .stage:not(:last-child)::after { content: ""; position: absolute; top: -7px; right: 10px; border-block: 6px solid transparent; border-left: 9px solid var(--ink); }
@@ -356,7 +356,7 @@
 .edu li strong, .edu li span { grid-column: 2; }
 .edu strong { font-weight: 600; line-height: 1.4; }
 .edu span { font-size: 0.9375rem; color: var(--ink-3); }
-@media (min-width: 1000px) { .certs-grid { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); column-gap: 72px; align-items: start; } }
+@media (min-width: 1024px) { .certs-grid { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); column-gap: 72px; align-items: start; } }
 @media (max-width: 639.98px) {
   .certs-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .certs-table, .certs-table tbody { display: block; }
@@ -396,7 +396,7 @@
 /* On a desktop each home section fills the window below the bar, so the next
    heading never peeks. A section taller than the window simply grows. Below
    these sizes sections stack at their natural height. */
-@media (min-width: 1000px) and (min-height: 620px) {
+@media (min-width: 1024px) and (min-height: 620px) {
   .screen { display: flex; flex-direction: column; justify-content: center; min-height: calc(100svh - 69px); padding-block: clamp(32px, 5svh, 96px); }
   /* the last one leaves room for the footer under it */
   .screen.contact { min-height: calc(100svh - 69px - 85px); }
@@ -545,11 +545,61 @@
   body {font-size:15px;line-height:1.5}
   .nav {border-color:var(--rule)}
   .nav .nav-links {gap:clamp(10px,1.4vw,22px);font-size:14px}
-  .nav-links a.nav-cv,.nav-menu a.nav-cv {background:var(--ink);color:var(--wash);padding:0 16px;border-radius:8px;text-decoration:none}
+  .nav .nav-cv {padding:0 16px}
   .btn,.field input,.field textarea,.icon-btn {border-radius:7px;font-size:14px}
   .btn-primary {color:var(--wash)}
   .field input,.field textarea {background:var(--wash)}
   .head {font-weight:600;letter-spacing:normal;line-height:1.16}
   .nav-links a:hover,.nav-links a[aria-current="true"] {text-decoration:underline;text-underline-offset:6px;border-color:transparent}
   .portfolio img[src*="/logos/"] {filter:grayscale(1)}
+}
+@media screen {
+  :root {--section-space:56px;--header-height:60px;--gutter:20px;--wrap:1240px;--rule:#d4d4d8;--ink-3:#52525b;--edge:#71717a}
+  .dark {--ink-3:#a1a1aa;--rule:#3f3f46;--edge:#71717a}
+  html {scroll-padding-top:0}
+  :is(main,section,[id]):target {scroll-margin-top:calc(var(--header-height) + 8px)}
+  :is(a,button,summary,select,input,textarea) {scroll-margin-top:calc(var(--header-height) + 8px)}
+  .nav-in {min-height:calc(var(--header-height) - 1px);gap:12px}
+  .nav .brand-name {display:inline;font-size:16px}
+  .nav-menu {position:absolute;inset:100% 0 auto;max-height:calc(100svh - var(--header-height));border-bottom:1px solid var(--rule)}
+  .nav-menu [aria-current=true] {text-decoration:underline;text-underline-offset:4px}
+  .nav .nav-links {gap:clamp(12px,1.25vw,20px)}
+  .nav .nav-cv {display:inline-flex;align-items:center;gap:8px;min-height:44px;border:1px solid var(--edge);background:transparent;color:var(--ink);border-radius:8px;text-decoration:none}
+  .nav .nav-cv:hover,.btn-line:hover,.icon-btn:hover {border-color:var(--ink);background:var(--wash)}
+  .foot {background:var(--wash);border-top:1px solid var(--rule)}
+  .icon-btn,.text-btn,.btn,summary {min-width:44px;min-height:44px}
+  .btn-primary {background:var(--ink);color:var(--wash)}
+  .btn-primary:hover {background:var(--ink-2);color:var(--wash)}
+  .btn:active,.icon-btn:active,.nav-cv:active {transform:translateY(1px)}
+  .btn:disabled {opacity:.68;cursor:not-allowed}
+  .btn[aria-busy=true] {cursor:progress}
+  :focus-visible {outline:2px solid var(--ink);outline-offset:2px}
+  svg.lucide {stroke-width:1.8}
+  .nav .inline-icon {width:16px;height:16px;margin:0}
+  .nav a,.btn,.icon-btn,.text-btn,.link {transition:color 160ms, background-color 160ms, border-color 160ms, opacity 160ms, transform 160ms}
+}
+@media(min-width:768px){:root{--gutter:32px;--section-space:72px}}
+@media(min-width:1024px){:root{--header-height:72px;--gutter:40px;--section-space:96px}}
+@media(max-width:349px){.nav .brand-name{font-size:14px}.nav .brand{gap:6px}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+@media screen {
+  .skip-link,.foot a,.nav-links a {min-height:44px;min-width:44px}
+  .foot a,.nav-links a {justify-content:center}
+  .nav .brand {min-width:0}
+  .project-index h3 a {display:inline-flex;min-height:44px;align-items:center}
+  .project-index h3 a:focus-visible {outline:none}
+  .project-index h3 a:focus-visible::after {outline:2px solid var(--ink);outline-offset:2px}
+  .nav-menu li:last-child a {border:1px solid var(--edge);margin:8px 0;justify-content:center;border-radius:8px}
+  .portfolio .btn-primary:disabled {opacity:.72}
+}
+@media(max-width:400px) {
+  .nav .brand .logo {display:none}
+  .nav .brand-name {display:inline}
+  .nav-in {gap:8px}
+}
+@media(max-width:298px) {
+  .nav .brand-name {white-space:normal}
 }

@@ -30,6 +30,7 @@ export type CaseStudy = {
   /** The company the work was for, when the portfolio names it. Shown
       beside domain and type, never folded into the title. */
   client?: string;
+  year?: number;
   /** One-line summary of the build. */
   summary: string;
   challenge: string;
@@ -57,6 +58,8 @@ export const caseStudies: CaseStudy[] = [
     domain: "Platform engineering",
     type: "Lakehouse migration",
     title: "Enterprise Fabric Lakehouse Migration",
+    client: "The Mole Clinic",
+    year: 2025,
     summary:
       "Phased Medallion migration across 6 source systems. 200+ SQLMesh models with automated quality gates. Zero downtime.",
     challenge:
@@ -196,6 +199,7 @@ RETURN
     type: "Enterprise BI",
     title: "Global Manufacturing Analytics Suite",
     client: "Rockwool",
+    year: 2025,
     summary:
       "ADF pipelines chained with dbt SCD Type 2 transforms and Power BI incremental refresh. Full ISO audit trail from source to report.",
     challenge:
@@ -203,7 +207,7 @@ RETURN
     built:
       "Chained ADF pipelines, dbt transformations with SCD Type 2 history, and Power BI incremental refresh. Modeled production yield, downtime, and OEE metrics with full audit trails. SharePoint integration for file-based sources.",
     outcome:
-      "Report refresh cut from 4 hours to 15 minutes, 94% faster. 200+ users moved from stale exports to live figures. KPI conflicts resolved. Full ISO audit trail in place.",
+      "Report refresh cut from 4 hours to 15 minutes, 94% less refresh time. 200+ users moved from stale exports to live figures. KPI conflicts resolved. Full ISO audit trail in place.",
     impact: [
       { value: "4 hrs → 15 min", label: "Report refresh" },
       { value: "200+", label: "Users on live data" },
@@ -221,7 +225,7 @@ RETURN
       { stage: "Decision", node: "200+ users", detail: "200+ factory-floor users in 15 markets", output: true },
     ],
     points: [
-      "Report refresh: 4 hours to 15 minutes. 94% faster.",
+      "Report refresh: 4 hours to 15 minutes. 94% less refresh time.",
       "200+ factory-floor users across 15 global markets on live data.",
       "dbt SCD Type 2 history. Full audit trail for ISO compliance.",
       "Resolved KPI conflicts between plant controllers and corporate finance.",
@@ -382,4 +386,4 @@ scored = model.transform(
 export const getStudy = (slug: string) => caseStudies.find((s) => s.slug === slug);
 
 /** Client, domain and type: the line shown under a study's title. */
-export const metaOf = (s: CaseStudy) => [s.client, s.domain, s.type].filter(Boolean).join(", ");
+export const metaOf = (s: CaseStudy) => [s.client, s.year, s.domain, s.type].filter(Boolean).join(", ");

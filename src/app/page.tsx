@@ -14,8 +14,8 @@ export default function HomePage() {
       <Hero />
       <Projects />
       <Experience />
-      <AboutSection />
       <Technologies />
+      <AboutSection />
       <CertificationsSection />
       <ContactSection />
     </div>

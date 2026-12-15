@@ -12,11 +12,9 @@ export function Footer() {
         <p>Dheeraj Kashyap, Bengaluru. Updated {updated}.</p>
         <nav aria-label="Footer">
           <ul>
-            <li><Link href="/#contact">Contact</Link></li>
-            <li><Link href="/projects">Projects</Link></li>
-            <li><Link href="/experience">Experience</Link></li>
-            <li><Link href="/cv">CV</Link></li>
-            <li><Link href="/certifications">Certifications</Link></li>
+            {["Projects", "Experience", "About", "Certifications", "Data Lab", "Contact", "CV"].map((name,i) => (
+              <li key={name}><Link href={["/#work","/#experience","/#about","/#certifications","/lab","/#contact","/cv"][i]}>{name}</Link></li>
+            ))}
             <li><a href={profile.linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn<span className="sr-only"> (opens in a new tab)</span></a></li>
             <li><a href={profile.githubUrl} target="_blank" rel="noopener noreferrer">GitHub<span className="sr-only"> (opens in a new tab)</span></a></li>
             <li><a href="#main-content">Back to top</a></li>

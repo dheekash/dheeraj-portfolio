@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Download, Menu, X } from "lucide-react";
 import { ThemeSwitch } from "@/components/common/ThemeSwitch";
@@ -11,15 +11,17 @@ const links = [
   { id: "work", label: "Projects" },
   { id: "experience", label: "Experience" },
   { id: "about", label: "About" },
+  { id: "certifications", label: "Certifications" },
   { id: "lab", label: "Data Lab" },
   { id: "contact", label: "Contact" },
 ];
 
 /**
  * A plain top bar that stays with the page: name, section links, the CV and
- * the theme toggle. Below 1000px the links move into a menu.
+ * the theme toggle. Below 1024px the links move into a menu.
  */
 export function Navbar() {
+  const menuButton = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
   const onHome = pathname === "/";
   const href = (id: string) => id === "lab" ? "/lab" : (onHome ? `#${id}` : `/#${id}`);
@@ -41,28 +43,28 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, [pathname]);
 
-  /* Active section: whichever one crosses the middle of the screen. */
   useEffect(() => {
     if (!onHome) return;
-    const els = ["top", ...links.filter((l) => l.id !== "lab").map((l) => l.id)]
-      .map((id) => document.getElementById(id))
-      .filter(Boolean) as HTMLElement[];
-    const io = new IntersectionObserver(
-      (entries) => {
-        const hit = entries.find((e) => e.isIntersecting);
-        if (hit) setActive(hit.target.id === "top" ? "" : hit.target.id);
-      },
-      { rootMargin: "-45% 0px -50% 0px" },
-    );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
+    const sections = links.filter(l => l.id !== "lab").map(l => document.getElementById(l.id));
+    const mark = () => {
+      const current = sections.filter(el => el && el.getBoundingClientRect().top <= 100).pop();
+      setActive(window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2
+        ? "contact" : current?.id ?? "");
+    };
+    mark();
+    window.addEventListener("scroll", mark, { passive: true });
+    window.addEventListener("resize", mark);
+    return () => {
+      window.removeEventListener("scroll", mark);
+      window.removeEventListener("resize", mark);
+    };
   }, [onHome]);
 
   /* Menu: Escape closes it, and so does widening to the desktop bar. */
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    const mq = window.matchMedia("(min-width: 1000px)");
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpen(false); menuButton.current?.focus(); } };
+    const mq = window.matchMedia("(min-width: 1024px)");
     const onMq = () => mq.matches && setOpen(false);
     document.addEventListener("keydown", onKey);
     mq.addEventListener("change", onMq);
@@ -92,7 +94,7 @@ export function Navbar() {
         <ThemeSwitch />
         <button
           type="button"
-          className="icon-btn nav-menu-btn"
+          ref={menuButton} className="icon-btn nav-menu-btn"
           aria-expanded={open}
           aria-controls="nav-menu"
           aria-label={open ? "Close menu" : "Open menu"}
@@ -106,7 +108,7 @@ export function Navbar() {
         <nav id="nav-menu" className="nav-menu" aria-label="Menu">
           <ul className="wrap">
             {links.map((l) => (
-              <li key={l.id}><a href={href(l.id)} onClick={() => setOpen(false)}>{l.label}</a></li>
+              <li key={l.id}><a href={href(l.id)} aria-current={(onHome ? active : area) === l.id ? "true" : undefined} onClick={() => setOpen(false)}>{l.label}</a></li>
             ))}
             <li><a href={CV_PDF} download={CV_PDF_NAME} onClick={() => setOpen(false)}>Download CV (PDF)</a></li>
           </ul>

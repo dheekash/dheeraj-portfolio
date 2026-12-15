@@ -32,7 +32,7 @@ const shortDescription =
   "7+ years building enterprise analytics: Power BI semantic models, Microsoft Fabric lakehouses, SQL and analytics engineering.";
 
 /* Matches the page background so browser chrome blends with the page.
-   Light is the default theme; ThemeProvider keeps this in sync when the
+   System preference is the default theme; ThemeProvider keeps this in sync when the
    visitor switches. */
 export const viewport: Viewport = {
   themeColor: "#f4f4f5",
@@ -144,7 +144,7 @@ export default function RootLayout({
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "(function(){try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark')}}catch(e){}})()",
+              "(function(){try{const t=localStorage.getItem('theme');document.documentElement.classList.toggle('dark',t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))}catch(e){}})()",
           }}
         />
         <script

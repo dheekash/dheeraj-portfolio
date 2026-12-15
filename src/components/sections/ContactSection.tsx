@@ -20,7 +20,7 @@ export function ContactSection() {
           <dl className="ledger">
             <div><dt><MapPin aria-hidden className="inline-icon" />Based in</dt><dd>Bengaluru, India (IST, UTC+5:30)</dd></div>
             <div><dt><Laptop aria-hidden className="inline-icon" />Works</dt><dd>Remote</dd></div>
-            <div><dt><Clock aria-hidden className="inline-icon" />Replies</dt><dd>Usually within 24 hours</dd></div>
+            <div><dt><Clock aria-hidden className="inline-icon" />Response time</dt><dd>Usually replies within 24 hours</dd></div>
           </dl>
           <p className="contact-email">
             <a className="link" href={mailto}><Mail aria-hidden className="inline-icon" />{profile.email}</a>

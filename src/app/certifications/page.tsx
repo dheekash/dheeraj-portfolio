@@ -37,7 +37,7 @@ export default function CertificationsPage() {
                 <th scope="row">
                   {c.url ? (
                     <a className="link" href={c.url} target="_blank" rel="noopener noreferrer">
-                      {c.name}<span className="sr-only"> (exam page, opens in a new tab)</span>
+                      {c.name}<span className="sr-only"> (issuer site, opens in a new tab)</span>
                     </a>
                   ) : c.name}
                 </th>
