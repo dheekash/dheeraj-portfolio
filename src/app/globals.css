@@ -554,7 +554,7 @@
   .portfolio img[src*="/logos/"] {filter:grayscale(1)}
 }
 @media screen {
-  :root {--section-space:56px;--header-height:60px;--gutter:20px;--wrap:1240px;--rule:#d4d4d8;--ink-3:#52525b;--edge:#71717a}
+  :root {--section-space:56px;--header-height:60px;--gutter:16px;--wrap:1680px;--rule:#d4d4d8;--ink-3:#52525b;--edge:#71717a}
   .dark {--ink-3:#a1a1aa;--rule:#3f3f46;--edge:#71717a}
   html {scroll-padding-top:0}
   :is(main,section,[id]):target {scroll-margin-top:calc(var(--header-height) + 8px)}
@@ -578,8 +578,8 @@
   .nav .inline-icon {width:16px;height:16px;margin:0}
   .nav a,.btn,.icon-btn,.text-btn,.link {transition:color 160ms, background-color 160ms, border-color 160ms, opacity 160ms, transform 160ms}
 }
-@media(min-width:768px){:root{--gutter:32px;--section-space:72px}}
-@media(min-width:1024px){:root{--header-height:72px;--gutter:40px;--section-space:96px}}
+@media(min-width:768px){:root{--gutter:24px;--section-space:72px}}
+@media(min-width:1024px){:root{--header-height:72px;--gutter:28px;--section-space:96px}}
 @media(max-width:349px){.nav .brand-name{font-size:14px}.nav .brand{gap:6px}}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
