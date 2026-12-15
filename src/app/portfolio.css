@@ -18,13 +18,12 @@
 .intro-description {max-width:54ch;font-size:clamp(1.0625rem,1.6vw,1.5rem);text-wrap:pretty}
 .intro-grid .actions {margin-top:24px;gap:16px}
 .work-heading {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.project-index,.portfolio .brief {margin-top:32px;border-top:1px solid var(--rule)}
-.project-index li,.portfolio .brief-role {display:grid;gap:8px 24px;padding:24px 0;align-items:start;border-bottom:1px solid var(--rule)}
-.project-index li {position:relative;grid-template-columns:minmax(0,1fr) 240px 40px;align-items:center;transition:background-color .16s}
+.project-index,.portfolio .brief {margin-top:32px;display:grid;gap:14px}
+.project-index li,.portfolio .brief-role {display:grid;gap:8px 24px;align-items:start}
+.project-index li {position:relative;grid-template-columns:minmax(0,1fr) auto 40px;align-items:center}
 .project-index li>svg {justify-self:center}
 .project-index h3,.portfolio .brief-title,.portfolio .brief-role.is-break .brief-title,.flow-list h3 {font-size:clamp(1.25rem,1.8vw,1.75rem);line-height:1.25;font-weight:600}
 .project-index h3 a::after {position:absolute;inset:0;content:""}
-.project-index li:is(:hover,:focus-within) {background:var(--paper)}
 .project-index li:is(:hover,:focus-within) h3 a {text-decoration:underline;text-underline-offset:4px}
 .project-index p {margin-top:8px}
 .project-result strong {display:block;font-size:clamp(1.45rem,2vw,1.85rem);line-height:1.2;font-weight:600}
@@ -34,9 +33,7 @@
 .portfolio .brief-company {margin-top:8px}
 .flow-list {margin-top:32px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px}
 .flow-list>li {position:relative;display:flex;flex-direction:column;gap:16px;align-items:start}
-.flow-list>li:not(:last-child)::before {content:"";position:absolute;background:var(--rule);top:12px;left:24px;width:100%;height:1px}
 .flow-list h3 {position:relative;display:flex;flex-direction:column;gap:16px}
-.flow-list h3 svg {background:var(--tint-teal)}
 .flow-list ul li {display:flex;align-items:center;gap:8px;font-size:.875rem;margin-bottom:8px}
 .flow-list .used-in {margin-top:auto;color:var(--ink-3);font-size:.875rem}
 .flow-list .link {display:flex;color:var(--ink)}
@@ -61,15 +58,16 @@
   .portfolio .brief-role {grid-template-columns:minmax(160px,1fr) minmax(0,2fr) minmax(188px,1fr)}
 }
 @media(max-width:1023px){
-  .flow-list {grid-template-columns:1fr;gap:32px}
-  .flow-list>li {padding-left:40px;gap:8px}
-  .flow-list h3 {position:static}
-  .flow-list h3 svg {position:absolute;top:0;left:0}
-  .flow-list>li:not(:last-child)::before {top:24px;bottom:-32px;width:1px;height:auto;left:12px}
+  .flow-list {grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:16px}
+  .flow-list>li {gap:12px}
+  .flow-list h3 {flex-direction:row;align-items:center;gap:14px}
   .flow-list ul {display:flex;flex-wrap:wrap;gap:8px 16px}
   .flow-list .link {display:inline-flex}
   .portfolio .profile-note,.portfolio .contact-grid,.portfolio .certs-grid {grid-template-columns:1fr}
-  .project-index li {grid-template-columns:minmax(0,1fr) 200px 40px;column-gap:16px}
+  .project-index li {grid-template-columns:minmax(0,1fr) 40px;column-gap:16px}
+  .project-index li>svg {grid-column:2;grid-row:1}
+  .project-result {grid-column:1/-1;grid-row:2}
+  .demo-link {grid-column:1/-1;grid-row:3}
 }
 /* Small tablets and the app's side pane (about 560 to 800px) keep the wide layouts: a phone layout is only for real phones. */
 @media(min-width:560px) and (max-width:799px){
@@ -78,9 +76,8 @@
   .portfolio .brief-fig {grid-column:2}
 }
 @media(max-width:639px){
-  .project-index li {grid-template-columns:minmax(0,1fr);gap:16px}
+  .project-index li>svg {position:absolute;right:20px;top:24px}
   .project-index h3 {padding-right:32px}
-  .project-index li>svg {position:absolute;right:0;top:28px}
 }
 @media(max-width:559px){
   .intro-grid {grid-template-columns:minmax(0,1fr)}
@@ -161,3 +158,40 @@ html:has(.portfolio.home){scroll-snap-type:y proximity}
 .intro-tools{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:36px;color:var(--ink-3);font-size:.875rem}
 .intro-tools .mark{display:block;width:28px;height:28px;object-fit:contain}
 .intro-tools>span:not(:first-child){display:inline-flex}
+
+/* Soft surfaces on the home page: the skills stages, project and role rows become raised cards,
+   icons and contact links sit in round badges, and the tools under the hero are round chips. */
+.flow-list>li,.project-index li,.portfolio .brief-role:not(.is-break) {background:var(--card);border:1px solid var(--soft-edge);border-radius:24px;box-shadow:var(--raise)}
+.flow-list>li {padding:20px 18px 18px;gap:14px}
+.flow-list h3 svg {box-sizing:border-box;flex:none;width:56px;height:56px;padding:16px;border-radius:50%;background:var(--card);border:1px solid var(--soft-edge);box-shadow:var(--raise-sm)}
+.flow-list>li:not(:last-child)::before {content:"";position:absolute;top:49px;left:100%;width:24px;height:2px;background:color-mix(in srgb,var(--accent) 45%,transparent)}
+@media(max-width:1023px){.flow-list>li:not(:last-child)::before {display:none}.flow-list h3 svg {width:48px;height:48px;padding:12px}}
+.project-index li {padding:20px 24px;gap:12px 24px}
+.project-result {display:flex;align-items:center;gap:16px}
+.project-result strong {font-size:clamp(1.25rem,1.7vw,1.625rem)}
+.project-result p {margin-top:4px}
+.portfolio .brief {margin-top:24px}
+.portfolio .brief-role {padding:14px 24px;gap:4px 24px;align-items:center}
+.portfolio .brief-role.is-break {padding:10px 24px;border:1px dashed var(--edge);border-radius:24px}
+@media(min-width:800px){.portfolio .brief-role.is-break>div {grid-column:2/-1}}
+.portfolio .contact-email a svg,.portfolio .contact-links a svg {box-sizing:border-box;flex:none;margin:0;border-radius:50%;background:var(--paper);box-shadow:var(--sunk)}
+.portfolio .contact-email a svg {width:44px;height:44px;padding:11px}
+.portfolio .contact-links {gap:12px;margin-top:16px}
+.portfolio .contact-links a {gap:10px;min-height:48px;padding:6px 20px 6px 6px;border:1px solid var(--soft-edge);border-radius:999px;background:var(--card);box-shadow:var(--raise-sm);text-decoration:none}
+.portfolio .contact-links a svg {width:36px;height:36px;padding:9px}
+.portfolio .contact-links a svg:not(.brand-linkedin) {color:var(--accent)}
+.portfolio .contact-links a[href*="github"] svg {color:var(--ink)}
+.portfolio .contact-email {gap:8px 16px}
+.portfolio .contact-email a {gap:12px;text-decoration:none}
+.portfolio .contact-email a:hover {text-decoration:underline;text-underline-offset:4px}
+.intro-grid img {border-radius:min(28px,12%);border:1px solid var(--soft-edge);box-shadow:var(--raise)}
+.intro-tools {gap:12px 14px}
+.intro-tools>span:first-child {margin-right:8px}
+.intro-tools>span:not(:first-child) {align-items:center;justify-content:center;width:52px;height:52px;border:1px solid var(--soft-edge);border-radius:50%;background:var(--card);box-shadow:var(--raise-sm)}
+/* the two sections whose cards and form add height stay one screen tall on a laptop */
+.portfolio.home>:is(#skills,#contact) {padding-block:clamp(40px,7svh,64px)}
+@media(max-width:639px){.project-index li {grid-template-columns:minmax(0,1fr);gap:14px}}
+@media(prefers-reduced-motion:no-preference){
+  .project-index li,.flow-list>li,.portfolio .brief-role {transition:transform .18s,box-shadow .18s}
+  .project-index li:is(:hover,:focus-within) {transform:translateY(-2px);box-shadow:var(--raise-lift)}
+}

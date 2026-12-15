@@ -29,6 +29,13 @@
   --c-transform: #C2410C;
   --c-model: #15803D;
   --c-visual: #B45309;
+  /* soft surfaces: a raised card, its thin edge, and the shadows that lift or press things */
+  --card: #FFFFFF;
+  --soft-edge: rgba(9, 9, 11, 0.09);
+  --raise: 8px 10px 24px -8px rgba(15, 23, 42, 0.16), -6px -6px 16px rgba(255, 255, 255, 0.85);
+  --raise-sm: 4px 5px 12px -3px rgba(15, 23, 42, 0.18), -3px -3px 8px rgba(255, 255, 255, 0.9);
+  --raise-lift: 10px 14px 30px -8px rgba(15, 23, 42, 0.22), -6px -6px 16px rgba(255, 255, 255, 0.85);
+  --sunk: inset 2px 3px 6px rgba(15, 23, 42, 0.1), inset -2px -2px 5px rgba(255, 255, 255, 0.9);
   --wrap: 1280px;
   --gutter: 16px;
 }
@@ -54,6 +61,12 @@
   --c-transform: #FB923C;
   --c-model: #4ADE80;
   --c-visual: #FBBF24;
+  --card: #1F1F23;
+  --soft-edge: rgba(255, 255, 255, 0.1);
+  --raise: 8px 10px 24px -8px rgba(0, 0, 0, 0.7), -4px -4px 14px rgba(255, 255, 255, 0.03);
+  --raise-sm: 4px 5px 12px -3px rgba(0, 0, 0, 0.7), -3px -3px 8px rgba(255, 255, 255, 0.04);
+  --raise-lift: 10px 14px 30px -8px rgba(0, 0, 0, 0.8), -4px -4px 14px rgba(255, 255, 255, 0.04);
+  --sunk: inset 2px 3px 6px rgba(0, 0, 0, 0.5), inset -2px -2px 5px rgba(255, 255, 255, 0.04);
 }
 @media (min-width: 768px) { :root { --gutter: clamp(24px, 3vw, 48px); } }
 
@@ -644,3 +657,37 @@
 .dark .brand-linkedin { color: #5BA3E6; }
 /* the AWS wordmark is navy, so on dark paper it sits on a light chip */
 .dark img[src$="/logos/aws.svg"] { background: #fff; border-radius: 3px; padding: 2px 3px; box-sizing: content-box; }
+
+/* ═══ Soft surfaces ═══════════════════════════════════════════════════════
+   Raised cards, pill buttons and fields, round icon buttons and progress rings,
+   taken from the soft-UI kit but kept in the site's teal and DM Sans. Every
+   control keeps a visible edge (--edge, at least 3:1), so nothing depends on a
+   faint shadow alone. */
+.btn { border-radius: 999px; padding-inline: 26px; }
+.btn-line { background: var(--card); border-color: var(--edge); box-shadow: var(--raise-sm); }
+.btn-line:hover { background: var(--card); }
+.btn-primary { box-shadow: 0 8px 18px -8px color-mix(in srgb, var(--accent) 75%, transparent); }
+.btn:disabled { box-shadow: none; }
+.btn:active:not(:disabled) { transform: translateY(1px); box-shadow: none; }
+.icon-btn { border-radius: 50%; border-color: var(--soft-edge); background: var(--card); box-shadow: var(--raise-sm); }
+.icon-btn:hover { border-color: var(--edge); }
+.icon-btn:active { box-shadow: var(--sunk); }
+
+.form { padding: clamp(20px, 3vw, 32px); border: 1px solid var(--soft-edge); border-radius: 28px; background: var(--card); box-shadow: var(--raise); }
+.field input, .field textarea { padding-inline: 20px; border-radius: 999px; background: var(--paper); box-shadow: var(--sunk); }
+.field textarea { padding-block: 14px; border-radius: 22px; }
+
+.ring { position: relative; display: inline-grid; place-items: center; flex: none; width: var(--ring-size, 84px); aspect-ratio: 1; border-radius: 50%; background: var(--card); border: 1px solid var(--soft-edge); box-shadow: var(--raise-sm); }
+.ring svg { position: absolute; inset: 8%; width: 84%; height: 84%; transform: rotate(-90deg); }
+.ring-track, .ring-arc { fill: none; stroke-width: 7; }
+.ring-track { stroke: color-mix(in srgb, var(--ink) 11%, transparent); }
+.ring-arc { stroke: var(--accent); stroke-linecap: round; }
+.ring-text { position: relative; display: grid; justify-items: center; line-height: 1.15; text-align: center; font-variant-numeric: tabular-nums; }
+.ring-num { font-size: 0.9375rem; font-weight: 700; color: var(--ink); }
+.ring-cap { font-size: 0.75rem; color: var(--ink-3); }
+.figs > div { align-items: flex-start; }
+.figs dd .ring { margin-top: 2px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn, .icon-btn { transition: transform 0.16s, box-shadow 0.16s, background-color 0.16s, border-color 0.16s; }
+}

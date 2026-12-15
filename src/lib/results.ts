@@ -8,6 +8,10 @@ export type Comparison = {
   /** after ÷ before, for the bar length. */
   ratio: number;
   change: string;
+  /** How much lower the later value is, in whole percent (rounded down when the source says "under"). */
+  cut: number;
+  /** True when the source says "under", so the cut is at least this large. */
+  atLeast: boolean;
   /** True when the source gives only a percentage, so before is set to 100. */
   indexed: boolean;
 };
@@ -29,12 +33,23 @@ export function compare({ value, label }: Metric): Comparison | null {
     const [before, after] = value.split("→").map((s) => s.trim());
     /* "under N" means the cut is at least this large, so round it down. */
     const change = under ? `over ${Math.floor(cut)}% lower` : `${Math.round(cut)}% lower`;
-    return { label, before, after, ratio, change, indexed: false };
+    return { label, before, after, ratio, change, cut: under ? Math.floor(cut) : Math.round(cut), atLeast: Boolean(under), indexed: false };
   }
   const drop = v.match(/^-([\d.]+)%$/);
   if (drop) {
     const p = parseFloat(drop[1]);
-    return { label, before: "100", after: String(100 - p), ratio: 1 - p / 100, change: `${p}% lower`, indexed: true };
+    return { label, before: "100", after: String(100 - p), ratio: 1 - p / 100, change: `${p}% lower`, cut: Math.round(p), atLeast: false, indexed: true };
   }
   return null;
+}
+
+/**
+ * A figure that is a single percentage ("94%", "−95%", "+22%") as its size
+ * from 0 to 100, for a progress ring. Anything else has none.
+ */
+export function percentOf(value: string): number | null {
+  const m = value.replace(/−/g, "-").trim().match(/^[+-]?([\d.]+)%$/);
+  if (!m) return null;
+  const p = parseFloat(m[1]);
+  return p >= 0 && p <= 100 ? p : null;
 }

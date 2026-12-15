@@ -7,7 +7,8 @@ import { caseStudies, getStudy, metaOf, type CaseStudy } from "@/data/work";
 import { ArchitectureDiagram } from "@/components/work/ArchitectureFlow";
 import { CaseToc } from "@/components/work/CaseToc";
 import { Compare } from "@/components/work/Compare";
-import { compare } from "@/lib/results";
+import { Ring } from "@/components/common/Ring";
+import { compare, percentOf } from "@/lib/results";
 import { SITE_URL, pageMeta } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -106,7 +107,10 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           {pair && <Compare c={pair} large />}
           <dl className="figs">
             {rest.map((m) => (
-              <div key={m.label}><dt>{m.label}</dt><dd>{m.value}</dd></div>
+              <div key={m.label}>
+                <dt>{m.label}</dt>
+                <dd>{percentOf(m.value) === null ? m.value : <Ring percent={percentOf(m.value)!} size={96}><span className="ring-num">{m.value}</span></Ring>}</dd>
+              </div>
             ))}
           </dl>
         </section>
