@@ -8,6 +8,7 @@
 .portfolio .link:active,.portfolio .text-btn:active {opacity:.8}
 .portfolio :is(.brief,.pipe,.ledger,.certs-grid) {border-color:var(--rule)}
 .portfolio .inline-icon {width:16px;height:16px;margin:0}
+.portfolio .brief-title .inline-icon {width:1em;height:1em;margin-right:.45em;vertical-align:-.12em}
 .portfolio :is(.brief,.flow-list,.profile-note,.contact-grid,.certs-grid,.project-index) {font-variant-numeric:tabular-nums}
 .intro-grid {display:grid;gap:32px;align-items:center;grid-template-columns:minmax(0,1fr) minmax(200px,26%)}
 .intro-grid img {width:100%;max-width:300px;aspect-ratio:4/5;object-fit:cover;object-position:50% 18%;border-radius:12px;justify-self:end}
@@ -70,20 +71,30 @@
   .portfolio .profile-note,.portfolio .contact-grid,.portfolio .certs-grid {grid-template-columns:1fr}
   .project-index li {grid-template-columns:minmax(0,1fr) 200px 40px;column-gap:16px}
 }
-@media(max-width:767px){
-  .intro-grid,.project-index li,.portfolio .brief-role {grid-template-columns:minmax(0,1fr)}
+/* Small tablets and the app's side pane (about 560 to 800px) keep the wide layouts: a phone layout is only for real phones. */
+@media(min-width:560px) and (max-width:799px){
+  .intro-grid {grid-template-columns:minmax(0,1fr) 200px;gap:24px}
+  .portfolio .brief-role {grid-template-columns:minmax(120px,1fr) minmax(0,3fr)}
+  .portfolio .brief-fig {grid-column:2}
+}
+@media(max-width:639px){
+  .project-index li {grid-template-columns:minmax(0,1fr);gap:16px}
+  .project-index h3 {padding-right:32px}
+  .project-index li>svg {position:absolute;right:0;top:28px}
+}
+@media(max-width:559px){
+  .intro-grid {grid-template-columns:minmax(0,1fr)}
   .intro-grid img {width:120px;justify-self:start}
   .intro-grid .actions {gap:8px 16px}
   .intro-grid .btn {padding-inline:12px}
-  .project-index li {gap:16px}
-  .project-index h3 {padding-right:32px}
-  .project-index li>svg {position:absolute;right:0;top:28px}
   .portfolio .certs-table thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .portfolio .certs-table,.portfolio .certs-table tbody {display:block}
   .portfolio .certs-table tr {display:flex;flex-direction:column;gap:8px;padding-block:16px;border-bottom:1px solid var(--rule)}
   .portfolio .certs-table tr :is(th,td) {padding:0;border:0}
   .portfolio .certs-table tr td {margin-left:34px;text-align:left}
   .certs-table td.num::before {content:"Earned "}
+}
+@media(max-width:767px){
   .portfolio .form {min-width:0}
 }
 .lab-back {padding-block:24px}

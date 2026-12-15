@@ -586,8 +586,8 @@
 }
 
 @media screen {
-  .skip-link,.foot a,.nav-links a {min-height:44px;min-width:44px}
-  .foot a,.nav-links a {justify-content:center}
+  .skip-link,.nav-links a {min-height:44px;min-width:44px}
+  .nav-links a {justify-content:center}
   .nav .brand {min-width:0}
   .project-index h3 a {display:inline-flex;min-height:44px;align-items:center}
   .project-index h3 a:focus-visible {outline:none}
