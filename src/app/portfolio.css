@@ -1,43 +1,38 @@
 .portfolio {color:var(--ink);background:var(--paper)}
-.portfolio .sec {padding-block:80px;min-height:0;border-top:none}
-.portfolio .head {font-size:clamp(32px,3.4vw,40px)}
-.zinc-intro {display:grid;grid-template-columns:1.55fr 1fr;align-items:end;gap:48px;padding-block:80px}
-.zinc-identity,.zinc-badge,.studies-dk a>span {display:flex;gap:10px;align-items:center}
-.zinc-identity img {width:62px;height:62px;object-fit:cover;object-position:50% 16%;border-radius:50%}
-.zinc-identity strong {font-size:16px;font-weight:600}
-.zinc-identity p {font-size:13px;color:var(--ink-3)}
-.zinc-intro h1 {font-size:clamp(42px,5.1vw,64px);line-height:1.12;font-weight:600;margin-top:24px}
-.zinc-aside {padding-bottom:6px}
-.zinc-aside p {max-width:38ch;font-size:18px;line-height:1.5;margin:20px 0 24px;color:var(--ink-2)}
-.zinc-badge {width:fit-content;background:var(--wash);padding:6px 12px 6px 6px;border:1px solid var(--rule);border-radius:10000px;font-size:13px;font-weight:500}
-.zinc-badge span {background:#ff5a00;color:#09090b;font-weight:700;border-radius:50%;display:grid;place-items:center;width:28px;height:28px}
-.zinc-badge:hover,.btn-line:hover {border-color:var(--ink)}
-.zinc-aside .btn-line {border-color:var(--before);background:var(--wash)}
-.portfolio #work {padding-block:0}
-#work .wrap {display:grid;grid-template-columns:1fr auto;align-items:center}
-#work .link {grid-row:1;grid-column:2;font-size:14px}
-.studies-dk,.lab-layout {display:grid;gap:20px;grid-template-columns:repeat(3,minmax(0,1fr));grid-column:1/-1;margin-top:28px}
-.studies-dk a,.dashboard-dk,.pipeline-dk {padding:28px;border-radius:36px;background:var(--wash);border:1px solid var(--rule)}
-.studies-dk a {display:flex;flex-direction:column}
-.studies-dk a:hover {border-color:var(--edge)}
-.studies-dk a>span {margin-top:auto;font-size:14px;font-weight:600}
-.portfolio :is(.studies-dk,.lab-layout) h3 {font-size:22px;line-height:1.25;font-weight:600}
-.studies-dk p,.pipeline-dk p {font-size:15px;margin:12px 0 24px;color:var(--ink-2)}
-.plot-dk {margin:-15px -15px 24px;background:var(--paper);padding:24px;border-radius:24px;font-size:13px;font-variant-numeric:tabular-nums}
-.plot-dk strong {display:block;min-height:3em;font-weight:600}
-.plot-dk div {display:grid;grid-template-columns:44px 1fr 52px;align-items:center;gap:6px;margin-top:12px}
-.plot-dk b {text-align:right;font-weight:600}
-.plot-dk i {height:18px;background:var(--before);border-radius:20px}
-.plot-dk div:last-child i {background:var(--ink)}
-.impact-dk {display:grid;grid-template-columns:repeat(3,1fr);margin-block:80px;text-align:center}
-.impact-dk div,.dashboard-dk dl div {display:flex;flex-direction:column-reverse}
-.impact-dk div+div {border-left:1px solid var(--before)}
-.impact-dk dd {font-size:clamp(36px,5vw,64px);font-weight:600;line-height:1.12}
-.impact-dk dt {font-size:14px;color:var(--ink-3);margin-top:8px}
-#lab {--paper:#09090b;--ink:#fff;--ink-2:#ececee;--wash:#18181b;--accent:#fff;--rule:#3f3f46;--edge:#71717a;color-scheme:dark;background:var(--paper);color:var(--ink)}
+.portfolio .sec {padding-block:clamp(52px,6vw,80px);min-height:0;border-top:1px solid var(--rule)}
+.portfolio .head {font-size:clamp(28px,3vw,36px)}
+.profile-intro {display:grid;grid-template-columns:1fr minmax(220px,29%);gap:7%;align-items:center;padding-block:clamp(56px,6vw,84px)}
+.profile-intro img {width:100%;max-width:300px;aspect-ratio:4/5;object-fit:cover;object-position:50% 18%;border-radius:36px;justify-self:center}
+.intro-location,.project-index p,.demo-link {color:var(--ink-3);font-size:14px}
+.profile-intro h1 {font-size:clamp(36px,5.3vw,64px);font-weight:600;line-height:1.1;margin:18px 0 22px;letter-spacing:-.025em}
+.intro-description {max-width:48ch;font-size:clamp(17px,1.5vw,20px);line-height:1.5;text-wrap:pretty;color:var(--ink-2)}
+.profile-intro .actions {margin-top:28px;gap:24px}
+.selected-work {padding-bottom:clamp(52px,6vw,80px)}
+.work-heading {display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+.work-heading a,.profile-intro .link {font-size:14px}
+.project-index {background:var(--wash);border:1px solid var(--rule);border-radius:30px;padding-inline:clamp(20px,3vw,40px)}
+.project-index li+li {border-top:1px solid var(--rule)}
+.project-index a {display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,27%) 24px;gap:20px;align-items:center;padding-block:26px}
+.project-index h3,.project-result strong {font-size:clamp(18px,1.65vw,22px);font-weight:600;line-height:1.3}
+.project-index p {margin-top:6px}
+.project-result {font-variant-numeric:tabular-nums}
+.project-index a:hover h3 {text-decoration:underline;text-underline-offset:4px}
+.demo-link {margin-top:20px}
+.profile-note {display:grid;grid-template-columns:1fr 2fr;gap:36px}
+.profile-note p {font-size:17px;line-height:1.65;max-width:67ch}
+.profile-note p+p {margin-top:14px}
+.portfolio #about,.portfolio #certifications {background:var(--wash)}
+.lab-back {padding-block:24px}
+.portfolio #lab.sec {min-height:calc(100svh - 135px)}
+.lab-layout {display:grid;gap:20px;margin-top:28px}
+.lab-layout h2 {font-size:22px;line-height:1.25;font-weight:600}
+.dashboard-dk,.pipeline-dk {padding:28px;border-radius:30px;background:var(--wash);border:1px solid var(--rule)}
+.pipeline-dk p {margin:12px 0 24px;color:var(--ink-2)}
+.dashboard-dk dl div {display:flex;flex-direction:column-reverse}
+#lab.sec {--paper:#09090b;--ink:#fff;--ink-2:#ececee;--wash:#18181b;--accent:#fff;--rule:#3f3f46;--edge:#71717a;color-scheme:dark;background:var(--paper);color:var(--ink)}
 #lab .eyeline {margin-bottom:12px;color:#d4d4d8;font-size:14px}
 .lab-layout {grid-template-columns:1.45fr 1fr}
-.zinc-landscape {height:clamp(220px,28vw,410px);background:url("/images/alpine.jpg") center 95% /cover no-repeat;border-radius:56px}
+
 .dashboard-dk {color:var(--ink);min-width:0}
 .lab-row,.dashboard-dk dl,.bars-dk {display:flex;align-items:center;justify-content:space-between;gap:8px}
 .dashboard-dk select {border:1px solid var(--edge);background:var(--paper);border-radius:14px;padding:8px 12px;cursor:pointer}
@@ -57,33 +52,21 @@
 .stages-dk button:hover {border-color:var(--accent)}
 .stages-dk button[aria-pressed=true] {background:var(--accent);color:var(--paper)}
 
-@media(max-width:1030px){
-  .zinc-intro {gap:24px;grid-template-columns:1.3fr 1fr}
-  .zinc-intro h1 {font-size:4.95vw}
-  .zinc-aside .btn {padding-inline:14px}
-  .studies-dk {display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 16px}
-  .studies-dk a {flex:0 0 min(85%,356px);scroll-snap-align:start}
-  #work .wrap {grid-template-columns:minmax(0,1fr) auto}
-  .lab-layout {grid-template-columns:1fr}
-}
-@media(max-width:800px){
-  .zinc-intro {grid-template-columns:1fr;padding-block:48px;gap:20px}
-  .zinc-intro h1 {font-size:clamp(28px,9.3vw,58px)}
-  .zinc-aside p {font-size:16px;margin-block:14px 20px}
-  .portfolio .sec {padding-block:48px}
-  .impact-dk {margin-block:44px;align-items:start}
-  .impact-dk dt {font-size:12px;padding-inline:4px}
-  .impact-dk dd {font-size:clamp(26px,7.8vw,42px)}
-  .zinc-landscape {border-radius:36px}
+
+@media(max-width:960px) {.lab-layout {grid-template-columns:1fr}}
+@media(max-width:740px){
+  .profile-intro {display:flex;flex-direction:column-reverse;align-items:flex-start;gap:18px;padding-block:38px 50px}
+  .profile-intro img {width:84px;height:84px;border-radius:50%}
+  .profile-intro h1 {font-size:clamp(29px,9.4vw,50px);margin-block:14px 18px}
+  .profile-intro .btn {padding-inline:14px}
+  .project-index a {grid-template-columns:1fr 22px;align-items:start;gap:12px}
+  .project-index svg {grid-column:2;grid-row:1}
+  .project-result {grid-column:1/-1;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .project-result strong {font-size:16px}
+  .project-result p {margin:0;font-size:13px}
+  .profile-note {grid-template-columns:1fr;gap:20px}
   .dashboard-dk,.pipeline-dk {padding:20px}
   .bars-dk {gap:3px;font-size:12px}
   .stages-dk button {padding:10px;gap:6px;min-height:46px}
-}
-@media(max-width:540px){
-  #work .wrap {display:block}
-  .studies-dk {margin-block:16px}
-  .plot-dk {padding:16px}
-  .zinc-aside .actions {gap:8px}
-  .zinc-aside .btn {padding-inline:12px;font-size:13px}
 }
 @media(max-width:390px){.stages-dk {grid-template-columns:1fr}}

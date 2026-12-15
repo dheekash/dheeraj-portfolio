@@ -21,11 +21,11 @@ export function DataLab() {
     <section id="lab" className="sec" aria-labelledby="lab-heading">
       <div className="wrap">
         <p className="eyeline">Interactive data lab</p>
-        <h2 id="lab-heading" className="head">A week on the factory floor</h2>
+        <h1 id="lab-heading" className="head">A week on the factory floor</h1>
         <div className="lab-layout">
           <div className="dashboard-dk">
             <div className="lab-row">
-              <h3>Daily output</h3>
+              <h2>Daily output</h2>
               <select aria-label="Production line" value={line} onChange={e=>setLine(Number(e.target.value))}>
                 {lines.map((_,i)=><option key={i} value={i}>Line {i+1}</option>)}
               </select>
@@ -45,7 +45,7 @@ export function DataLab() {
             </details>
           </div>
           <div className="pipeline-dk">
-            <h3>Inside the manufacturing project</h3>
+            <h2>Inside the manufacturing project</h2>
             <p>Select a stage to explore the reporting pipeline.</p>
             <div className="stages-dk">
               {flow.map((item,i)=><button key={i} type="button" aria-pressed={i===step} onClick={()=>setStep(i)}>

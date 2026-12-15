@@ -9,11 +9,9 @@ import { CV_PDF, CV_PDF_NAME } from "@/lib/site";
 
 const links = [
   { id: "work", label: "Projects" },
-  { id: "lab", label: "Data lab" },
-  { id: "skills", label: "Skills" },
   { id: "experience", label: "Experience" },
-  { id: "certifications", label: "Certifications" },
   { id: "about", label: "About" },
+  { id: "lab", label: "Data Lab" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -24,11 +22,11 @@ const links = [
 export function Navbar() {
   const pathname = usePathname();
   const onHome = pathname === "/";
-  const href = (id: string) => (onHome ? `#${id}` : `/#${id}`);
+  const href = (id: string) => id === "lab" ? "/lab" : (onHome ? `#${id}` : `/#${id}`);
   /* Away from home, mark the section the current page belongs to */
   const area = /^\/(projects|work)(\/|$)/.test(pathname)
     ? "work"
-    : /^\/(experience|certifications)$/.test(pathname)
+    : /^\/(experience|certifications|lab)$/.test(pathname)
       ? pathname.slice(1)
       : "";
 
@@ -46,7 +44,7 @@ export function Navbar() {
   /* Active section: whichever one crosses the middle of the screen. */
   useEffect(() => {
     if (!onHome) return;
-    const els = ["top", ...links.map((l) => l.id)]
+    const els = ["top", ...links.filter((l) => l.id !== "lab").map((l) => l.id)]
       .map((id) => document.getElementById(id))
       .filter(Boolean) as HTMLElement[];
     const io = new IntersectionObserver(
