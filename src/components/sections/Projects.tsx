@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Tool } from "@/components/common/Mark";
+import { Ring } from "@/components/common/Ring";
+import { compare } from "@/lib/results";
 import { caseStudies, getStudy } from "@/data/work";
 
 const featured = [
@@ -21,6 +23,7 @@ export function Projects() {
           {featured.map(({slug,tools,label}) => {
             const study = getStudy(slug)!;
             const demo = slug === "manufacturing-analytics-suite";
+            const pair = compare(study.impact[0]);
             return (
               <li key={slug}>
                 <div>
@@ -28,7 +31,15 @@ export function Projects() {
                   <p className="tool-list">{tools.filter(tool => study.stack.includes(tool)).map(tool => <Tool key={tool} name={tool} />)}</p>
                   <p>{[study.client, study.year, study.role?.replace(/^Built at Amazon as /, "").replace(/^Built at Amplify Analytix as /, "Amplify Analytix · ").replace(/\.$/, "")].filter(Boolean).join(" · ")}</p>
                 </div>
-                <div className="project-result"><strong>{study.impact[0].value}</strong><p>{label}</p></div>
+                <div className="project-result">
+                  {pair && (
+                    <Ring percent={pair.cut} size={88} decorative>
+                      <span className="ring-num">{pair.cut}%{pair.atLeast && "+"}</span>
+                      <span className="ring-cap">lower</span>
+                    </Ring>
+                  )}
+                  <div><strong>{study.impact[0].value}</strong><p>{label}</p></div>
+                </div>
                 <ArrowRight aria-hidden size={20} />
                 {demo && <Link className="link demo-link" href="/lab">Live demo <ArrowRight aria-hidden size={16}/><span className="sr-only"> with sample manufacturing data</span></Link>}
               </li>

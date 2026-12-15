@@ -16,6 +16,8 @@ From 1000px wide and 620px tall, each home section (`.screen`) fills the window 
 
 Tokens are at the top of `src/app/globals.css`.
 
+Soft surfaces (2026-12-16, from a soft-UI kit the owner supplied; shapes and shadows only, the kit's lavender and Nunito were not used): raised white cards (`--card`, `--raise`, thin `--soft-edge`) for the skills stages, home project rows and role rows; pill buttons and fields, round icon buttons and round badges for icons and contact links; progress rings (`Ring.tsx`) for results that are percentages. Rules: every control keeps a visible edge (`--edge`, 3:1 or more), the ring only repeats a number that is also written beside it, and the home sections must stay one laptop screen tall (skills and contact have reduced padding for this). Rings use only figures already on the site (`compare()` cut, or a single percentage), never new ones.
+
 Current colour (2026-12-16, replaces the "no accent" bullets below): teal `#0F766E` (`#2DD4BF` in dark) for buttons, links, the current menu item and key numbers; green `#166534` only for results that improved; red `#B42318` only for errors; soft teal, warm and blue tints behind the Skills, Experience and Contact sections on the home page; pipeline stages in the colour of their tools (`--c-*`). Logos always show in their own colours: never put a greyscale or black filter on one. Real logos are the vendors' own files in `public/logos` (Microsoft's unaltered) or simple-icons; where a tool has no logo it gets a grey line icon.
 
 - Light (default): paper `#FFFFFF`, wash `#F5F6F7`, ink `#14161A`, secondary `#3F444C` / `#626872`, rules `#DADDE1`, control edges `#82888F`, before-bars `#8E949C`, improvement `#136C34`.
