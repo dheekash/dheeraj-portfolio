@@ -1,8 +1,8 @@
-.portfolio {background:var(--paper);color:var(--ink);font-size:16px;line-height:1.6}
+.portfolio {background:var(--paper);color:var(--ink);font-size:1rem;line-height:1.6}
 .portfolio :is(.sec,.profile-intro) {min-height:0;padding-block:var(--section-space);border:0}
 /* alternate the bands down the home page, whatever the order */
 .portfolio.home>section:nth-child(even) {background:var(--wash)}
-.portfolio .head {font-size:clamp(28px,3vw,44px);line-height:1.2}
+.portfolio .head {font-size:clamp(1.75rem,3.2vw,3rem);line-height:1.2}
 .portfolio :is(.link,summary,.text-btn) {min-height:44px;display:inline-flex;align-items:center;gap:8px}
 .portfolio .link {text-decoration:underline;text-underline-offset:4px}
 .portfolio .link:hover,.portfolio .text-btn:hover {text-decoration-thickness:2px}
@@ -13,21 +13,21 @@
 .portfolio :is(.brief,.flow-list,.profile-note,.contact-grid,.certs-grid,.project-index) {font-variant-numeric:tabular-nums}
 .intro-grid {display:grid;gap:32px;align-items:center;grid-template-columns:minmax(0,1fr) minmax(200px,26%)}
 .intro-grid img {width:100%;max-width:clamp(240px,22vw,380px);aspect-ratio:4/5;object-fit:cover;object-position:50% 18%;border-radius:12px;justify-self:end}
-.intro-location,.project-index p,.issuer-note,#message-hint {color:var(--ink-3);font-size:14px}
-.intro-grid h1 {font-size:clamp(40px,5vw,76px);line-height:1.1;letter-spacing:-.035em;font-weight:600;margin:16px 0 32px}
-.intro-description {max-width:54ch;font-size:clamp(16px,1.5vw,18px);text-wrap:pretty}
+.intro-location,.project-index p,.issuer-note,#message-hint {color:var(--ink-3);font-size:.875rem}
+.intro-grid h1 {font-size:clamp(2.5rem,5vw,4.75rem);line-height:1.1;letter-spacing:-.035em;font-weight:600;margin:16px 0 32px}
+.intro-description {max-width:54ch;font-size:clamp(1.0625rem,1.6vw,1.5rem);text-wrap:pretty}
 .intro-grid .actions {margin-top:24px;gap:16px}
 .work-heading {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .project-index,.portfolio .brief {margin-top:32px;border-top:1px solid var(--rule)}
 .project-index li,.portfolio .brief-role {display:grid;gap:8px 24px;padding:24px 0;align-items:start;border-bottom:1px solid var(--rule)}
 .project-index li {position:relative;grid-template-columns:minmax(0,1fr) 240px 40px;align-items:center;transition:background-color .16s}
 .project-index li>svg {justify-self:center}
-.project-index h3,.portfolio .brief-title,.portfolio .brief-role.is-break .brief-title,.flow-list h3 {font-size:clamp(20px,1.7vw,26px);line-height:1.25;font-weight:600}
+.project-index h3,.portfolio .brief-title,.portfolio .brief-role.is-break .brief-title,.flow-list h3 {font-size:clamp(1.25rem,1.8vw,1.75rem);line-height:1.25;font-weight:600}
 .project-index h3 a::after {position:absolute;inset:0;content:""}
 .project-index li:is(:hover,:focus-within) {background:var(--paper)}
 .project-index li:is(:hover,:focus-within) h3 a {text-decoration:underline;text-underline-offset:4px}
 .project-index p {margin-top:8px}
-.project-result strong {display:block;font-size:clamp(23px,2vw,28px);line-height:1.2;font-weight:600}
+.project-result strong {display:block;font-size:clamp(1.45rem,2vw,1.85rem);line-height:1.2;font-weight:600}
 .demo-link {position:relative;z-index:1;justify-self:start;grid-column:1}
 .portfolio .brief-role {align-items:start}
 .portfolio .brief-fig span {display:block;margin:8px 0 0}
@@ -37,8 +37,8 @@
 .flow-list>li:not(:last-child)::before {content:"";position:absolute;background:var(--rule);top:12px;left:24px;width:100%;height:1px}
 .flow-list h3 {position:relative;display:flex;flex-direction:column;gap:16px}
 .flow-list h3 svg {background:var(--wash)}
-.flow-list ul li {display:flex;align-items:center;gap:8px;font-size:14px;margin-bottom:8px}
-.flow-list .used-in {margin-top:auto;color:var(--ink-3);font-size:14px}
+.flow-list ul li {display:flex;align-items:center;gap:8px;font-size:.875rem;margin-bottom:8px}
+.flow-list .used-in {margin-top:auto;color:var(--ink-3);font-size:.875rem}
 .flow-list .link {display:flex;color:var(--ink)}
 .more {margin-top:24px}
 .more summary {font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
@@ -47,14 +47,14 @@
 .portfolio .mark {filter:brightness(0);width:20px;height:20px;flex:none}
 .dark .portfolio .mark {filter:brightness(0) invert(1)}
 .portfolio .profile-note {display:grid;grid-template-columns:1fr 2fr;gap:32px}
-.profile-note p {font-size:17px;max-width:70ch}
+.profile-note p {font-size:clamp(1.0625rem,1.2vw,1.25rem);max-width:70ch}
 .profile-note p+p {margin-top:16px}
 .issuer-note {margin-top:32px}
 .portfolio .certs-grid {margin-top:16px}
-.portfolio .certs-table :is(th,td),.portfolio .edu h3 {font-size:16px}
+.portfolio .certs-table :is(th,td),.portfolio .edu h3 {font-size:1rem}
 .portfolio .certs-table .link {display:flex}
-.portfolio .contact-email {font-size:clamp(16px,1.5vw,18px)}
-.form .field :is(input,textarea) {font-size:16px}
+.portfolio .contact-email {font-size:clamp(1rem,1.5vw,1.25rem)}
+.form .field :is(input,textarea) {font-size:1rem}
 .form .field-error {font-weight:600}
 .form-status {overflow-wrap:anywhere}
 .form .form-status a {overflow-wrap:anywhere;display:block;max-width:100%}
@@ -101,12 +101,12 @@
 .lab-back {padding-block:24px}
 .portfolio #lab.sec {min-height:calc(100svh - 135px)}
 .lab-layout {display:grid;gap:20px;margin-top:28px}
-.lab-layout h2 {font-size:22px;line-height:1.25;font-weight:600}
+.lab-layout h2 {font-size:1.375rem;line-height:1.25;font-weight:600}
 .dashboard-dk,.pipeline-dk {padding:22px;border-radius:12px;background:var(--wash);border:0}
 .pipeline-dk p {margin:12px 0 24px;color:var(--ink-2)}
 .dashboard-dk dl div {display:flex;flex-direction:column-reverse}
 #lab.sec {--paper:#09090b;--ink:#fff;--ink-2:#ececee;--wash:#18181b;--accent:#fff;--rule:#3f3f46;--edge:#71717a;color-scheme:dark;background:var(--paper);color:var(--ink)}
-#lab .eyeline {margin-bottom:12px;color:#d4d4d8;font-size:14px}
+#lab .eyeline {margin-bottom:12px;color:#d4d4d8;font-size:.875rem}
 .lab-layout {grid-template-columns:1.45fr 1fr}
 
 .dashboard-dk {color:var(--ink);min-width:0}
@@ -133,7 +133,15 @@
 
 @media(max-width:740px){
   .dashboard-dk,.pipeline-dk {padding:16px}
-  .bars-dk {gap:3px;font-size:12px}
+  .bars-dk {gap:3px;font-size:.75rem}
   .stages-dk button {padding:10px;gap:6px;min-height:46px}
 }
 @media(max-width:390px){.stages-dk {grid-template-columns:1fr}}
+
+/* Each home section is a screen of its own: it fills the window under the bar, its content centred,
+   with a rule between neighbours. Scrolling settles on the top of a section (only when you stop near
+   one, so a section taller than the window still scrolls freely), and a link to a section lands it
+   just under the bar. Nothing of the next section shows at the bottom of a settled screen. */
+.portfolio.home>section{min-height:calc(100svh - var(--header-height));display:flex;flex-direction:column;justify-content:center;scroll-margin-top:var(--header-height);scroll-snap-align:start}
+.portfolio.home>section+section{border-top:1px solid var(--rule)}
+html:has(.portfolio.home){scroll-snap-type:y proximity}

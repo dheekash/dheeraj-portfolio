@@ -28,6 +28,10 @@ IBM Plex Sans 400/500/600 for everything read, with tabular figures for results.
 
 The page fills the window: content runs to `--wrap: 1680px` with side gutters of 16px on phones, 24px from 768px and 28px from 1024px (`globals.css`, last `@media screen` block). Keep text measures capped so wide screens get wider rows, not longer lines. Check at 676px (the Claude app's preview pane), 1536px and 1920px.
 
+## Type and screens
+
+Text sizes are in rem, so the root size sets the scale: 17px, 18px from 1280px, 20px from 1900px (`globals.css`). Nothing on the home page goes under about 15px; write new sizes in rem, not px. Each home section is a screen of its own (`.portfolio.home > section` in `portfolio.css`): at least the window height under the bar, content centred, a rule between sections, and scrolling settles on a section's top when you stop near it (`scroll-snap-type: y proximity`, so a taller section still scrolls freely). Anchor links scroll smoothly except for visitors who ask for reduced motion. The menu switches from the hamburger at 1140px because seven links need the room.
+
 Note (2026-12-16): the home page was restyled after this file was written (DM Sans, light zinc, `portfolio.css` on top of `globals.css`, a `/lab` data page). Where the sections above on colour, type and one-screen sections disagree with the code, the code is right.
 
 ## Layout: each section has its own
