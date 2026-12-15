@@ -12,8 +12,7 @@ export function Projects() {
   return (
     <section id="work" className="sec" aria-labelledby="work-title">
       <div className="wrap">
-        <p className="eyeline">Selected work</p>
-        <h2 className="head" id="work-title">What changed after delivery</h2>
+        <h2 className="head" id="work-title">Selected projects</h2>
         <div className="studies-dk">
           {featured.map(({slug,before,after,ratio,summary}) => {
             const study = getStudy(slug)!;

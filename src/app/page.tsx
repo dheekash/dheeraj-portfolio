@@ -14,8 +14,16 @@ export default function HomePage() {
     <div className="portfolio">
       <Hero />
       <Projects />
+      <dl className="wrap impact-dk">
+        {[
+          ["7.5+", "Years in analytics"],
+          ["15", "Markets supported"],
+          ["200+", "Manufacturing report users"],
+        ].map(([value,label]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+      </dl>
       <DataLab />
       <Technologies />
+      <div className="wrap zinc-landscape" aria-hidden="true" />
       <Experience />
       <CertificationsSection />
       <AboutSection />

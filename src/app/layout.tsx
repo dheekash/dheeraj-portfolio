@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, Inter } from "next/font/google";
+import { DM_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
@@ -18,18 +18,13 @@ const isoMonth = (earned: string) => {
 };
 import "./globals.css";
 
-const sans = Inter({
+const sans = DM_Sans({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-dm",
   display: "swap",
 });
 
-const mono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400"],
-  variable: "--font-plex-mono",
-  display: "swap",
-});
+
 
 const siteUrl = SITE_URL;
 const title = `Dheeraj Kashyap | ${resume.headline} | Power BI & Microsoft Fabric`;
@@ -40,7 +35,7 @@ const shortDescription =
    Light is the default theme; ThemeProvider keeps this in sync when the
    visitor switches. */
 export const viewport: Viewport = {
-  themeColor: "#171721",
+  themeColor: "#f4f4f5",
 };
 
 export const metadata: Metadata = {
@@ -143,13 +138,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={`dark ${sans.variable} ${mono.variable}`}>
+    <html lang="en" suppressHydrationWarning className={sans.variable}>
       <head>
-        {/* Apply a saved light preference before paint. */}
+        {/* Apply a saved dark preference before paint. */}
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "(function(){try{if(localStorage.getItem('theme')==='light'){document.documentElement.classList.remove('dark')}}catch(e){}})()",
+              "(function(){try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark')}}catch(e){}})()",
           }}
         />
         <script

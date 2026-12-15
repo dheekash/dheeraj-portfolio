@@ -1,29 +1,24 @@
-import { ArrowDownRight, Download } from "lucide-react";
-import { CV_PDF, CV_PDF_NAME } from "@/lib/site";
+import Image from "next/image";
+import { ArrowUpRight, ArrowDown } from "lucide-react";
+import { allCredentials } from "@/data/credentials";
 
 export function Hero() {
   return (
-    <section id="top" className="intro-dk" aria-labelledby="hero-title">
-      <div className="alpine">
-        <div className="wrap">
-          <p className="eyeline">Dheeraj Kashyap · Bengaluru, India</p>
-          <h1 id="hero-title">Senior BI &amp;<br/> Analytics Engineer</h1>
-          <p className="lead-dk">I build data platforms and dashboards that turn hours of reporting into minutes.</p>
-          <div className="actions">
-            <a className="btn" href="#work">Explore projects <ArrowDownRight size={18} aria-hidden /></a>
-            <a className="btn" href={CV_PDF} download={CV_PDF_NAME}><Download size={17} aria-hidden />Download CV</a>
-          </div>
+    <section id="top" className="wrap zinc-intro" aria-labelledby="hero-title">
+      <div>
+        <div className="zinc-identity">
+          <Image src="/images/portrait.webp" alt="Dheeraj Kashyap" width={1000} height={1340} sizes="64px" priority />
+          <div><strong>Dheeraj Kashyap</strong><p>Bengaluru, India · Open to remote work</p></div>
         </div>
+        <h1 id="hero-title">Senior BI &amp;<br/> Analytics Engineer</h1>
       </div>
-      <div className="wrap">
-        <dl className="impact-dk">
-          {[
-            ["7.5+", "Years in analytics"],
-            ["15", "Markets supported"],
-            ["200+", "Manufacturing report users"],
-            ["94%", "Less time per report refresh"],
-          ].map(([value,label]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
-        </dl>
+      <div className="zinc-aside">
+        <a href="#certifications" className="zinc-badge"><span>{allCredentials.length}</span> certifications <ArrowUpRight size={15} aria-hidden /></a>
+        <p>I build data platforms and dashboards that turn hours of reporting into minutes.</p>
+        <div className="actions">
+          <a className="btn btn-primary" href="#work">Explore projects <ArrowDown size={16} aria-hidden /></a>
+          <a className="btn btn-line" href="#contact">Contact me <ArrowUpRight size={16} aria-hidden /></a>
+        </div>
       </div>
     </section>
   );
