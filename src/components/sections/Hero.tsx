@@ -1,5 +1,9 @@
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
+import { Mark } from "@/components/common/Mark";
+
+/* The tools behind the work, shown by their own logos. */
+const WORKS_WITH = ["Power BI", "Microsoft Fabric", "Snowflake", "Databricks", "Azure Data Factory", "Python"];
 
 export function Hero() {
   return (
@@ -13,6 +17,12 @@ export function Hero() {
           <a className="btn btn-primary" href="/lab">Try the live dashboard <ArrowRight size={16} aria-hidden /></a>
           <a className="link" href="#contact">Contact me</a>
         </div>
+        <p className="intro-tools">
+          <span>Works with</span>
+          {WORKS_WITH.map((t) => (
+            <span key={t} title={t}><Mark name={t} size={28} /><span className="sr-only">{t}</span></span>
+          ))}
+        </p>
       </div>
       <Image src="/images/portrait.webp" alt="Portrait of Dheeraj Kashyap" width={1000} height={1340} sizes="(max-width: 740px) 120px, 300px" priority />
       </div>

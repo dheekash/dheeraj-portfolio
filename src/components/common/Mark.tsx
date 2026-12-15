@@ -5,15 +5,15 @@ import {
   siScikitlearn, siSnowflake, type SimpleIcon,
 } from "simple-icons";
 import {
-  ChartColumn, Cloud, Database, FolderOpen, Funnel, HardDrive, Layers, Lock, Network, Radio,
-  Sheet, Sigma, Workflow, Zap, type LucideIcon,
+  ChartColumn, Database, Funnel, HardDrive, Layers, Lock, Network, Radio, Sigma, Workflow, Zap, type LucideIcon,
 } from "lucide-react";
 
 /**
  * Logos and icons that identify a tool, always shown beside or standing in
  * for its name. Microsoft's official icon files (public/logos) are used
  * unaltered, as its terms require; other vendors' marks come from
- * simple-icons in their own colours. Server-only: reads the filesystem at
+ * simple-icons, and AWS, dbt, Excel and SharePoint from Iconify's logo sets,
+ * all in their own colours. Server-only: reads the filesystem at
  * build time.
  */
 const brand: Record<string, SimpleIcon> = {
@@ -39,11 +39,9 @@ const concept: Record<string, LucideIcon> = {
   "delta-lake": Layers,
   "delta-live-tables": Layers,
   "azure-synapse": Database,
-  aws: Cloud,
   "adls-gen2": HardDrive,
   "azure-event-hubs": Radio,
   sql: Database,
-  dbt: Workflow,
   sqlmesh: Network,
   dax: Sigma,
   "star-schema": Network,
@@ -51,8 +49,6 @@ const concept: Record<string, LucideIcon> = {
   "row-and-object-level-security": Lock,
   "power-query": Funnel,
   ibcs: ChartColumn,
-  excel: Sheet,
-  sharepoint: FolderOpen,
 };
 
 const slugOf = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
