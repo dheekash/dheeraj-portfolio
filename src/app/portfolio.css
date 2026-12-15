@@ -1,8 +1,16 @@
+/* Keep the home page, navigation and footer on the same narrow gutters.
+   Preserve the reading width of case studies and the printable CV. */
+@media screen {
+  body:has(.profile-intro) {
+    --wrap: 100%;
+    --gutter: clamp(16px, 1.5vw, 28px);
+  }
+}
 .portfolio {color:var(--ink);background:var(--paper)}
 .portfolio .sec {padding-block:clamp(40px,5vw,64px);min-height:0;border-top:1px solid var(--rule)}
 .portfolio .head {font-size:clamp(28px,3vw,36px)}
-.profile-intro {display:grid;grid-template-columns:1fr minmax(220px,29%);gap:7%;align-items:center;padding-block:clamp(44px,5vw,68px)}
-.profile-intro img {width:100%;max-width:300px;aspect-ratio:4/5;object-fit:cover;object-position:50% 18%;border-radius:12px;justify-self:center}
+.profile-intro {display:grid;grid-template-columns:1fr minmax(220px,29%);gap:7%;align-items:center;padding-block:clamp(28px,2.5vw,44px)}
+.profile-intro img {width:100%;max-width:300px;aspect-ratio:4/5;object-fit:cover;object-position:50% 18%;border-radius:12px;justify-self:end}
 .intro-location,.project-index p,.demo-link {color:var(--ink-3);font-size:14px}
 .profile-intro h1 {font-size:clamp(36px,5.3vw,64px);font-weight:600;line-height:1.1;margin:18px 0 22px;letter-spacing:-.025em}
 .intro-description {max-width:48ch;font-size:clamp(17px,1.5vw,20px);line-height:1.5;text-wrap:pretty;color:var(--ink-2)}
