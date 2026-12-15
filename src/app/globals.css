@@ -6,36 +6,38 @@
 }
 
 /* ═══ Tokens ══════════════════════════════════════════════════════════
-   Drawn like a good report (after the IBCS notation on the résumé): black
-   ink on white, grey for the earlier value, and one colour, green, used
+   Drawn like a good report (after the IBCS notation on the résumé): graphite
+   ink on ivory, grey for the earlier value, and one colour, green, used
    only to mark an improvement. */
 :root {
   color-scheme: light;
-  --paper: #FFFFFF;
-  --wash: #F5F6F7;
-  --ink: #14161A;
-  --ink-2: #3F444C;
-  --ink-3: #626872;
-  --rule: #DADDE1;
-  --edge: #82888F;
-  --before: #8E949C;
+  --paper: #FBF9F5;
+  --wash: #F0EBE5;
+  --ink: #242328;
+  --ink-2: #474349;
+  --ink-3: #665F61;
+  --rule: #DCD5CC;
+  --edge: #837A75;
+  --before: #817873;
   --good: #136C34;
   --bad: #A8321F;
+  --accent: #812E45;
   --wrap: 100rem;
   --gutter: 20px;
 }
 .dark {
   color-scheme: dark;
-  --paper: #17191C;
-  --wash: #1E2125;
-  --ink: #ECEEF1;
-  --ink-2: #C3C8CF;
-  --ink-3: #9AA0A9;
-  --rule: #31353C;
-  --edge: #757C86;
-  --before: #6C737D;
+  --paper: #201E22;
+  --wash: #2C292E;
+  --ink: #FAF6EF;
+  --ink-2: #DAD3D0;
+  --ink-3: #BAB1B0;
+  --rule: #474147;
+  --edge: #948A89;
+  --before: #968C8B;
   --good: #5CC97F;
   --bad: #F2907C;
+  --accent: #F1AABC;
 }
 @media (min-width: 768px) { :root { --gutter: clamp(32px, 6vw - 30px, 96px); } }
 

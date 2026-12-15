@@ -43,7 +43,10 @@ const shortDescription =
    Light is the default theme; ThemeProvider keeps this in sync when the
    visitor switches. */
 export const viewport: Viewport = {
-  themeColor: "#FFFFFF",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#FBF9F5" },
+    { media: "(prefers-color-scheme: dark)", color: "#201E22" },
+  ],
 };
 
 export const metadata: Metadata = {
