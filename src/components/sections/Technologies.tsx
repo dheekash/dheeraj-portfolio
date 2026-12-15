@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowDownToLine, Boxes, ChartColumn, Database, Shuffle } from "lucide-react";
-import { Mark } from "@/components/common/Mark";
+import { Mark, Tool } from "@/components/common/Mark";
 import { getStudy } from "@/data/work";
 import { alongside, layers } from "@/data/skills";
 
@@ -36,7 +36,7 @@ export function Technologies() {
           <summary>More tools</summary>
           <dl className="ledger">
             {[...layers.map((layer,i) => ({...layer, items: layer.items.filter(t=>!stages[i].tools.includes(t))})),...alongside].map(group =>
-              <div key={group.tag}><dt>{group.tag}</dt><dd>{group.items.join(", ")}</dd></div>
+              <div key={group.tag}><dt>{group.tag}</dt><dd className="tool-list">{group.items.map(t => <Tool key={t} name={t} />)}</dd></div>
             )}
           </dl>
         </details>

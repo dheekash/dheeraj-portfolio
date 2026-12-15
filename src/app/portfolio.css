@@ -36,7 +36,7 @@
 .flow-list>li {position:relative;display:flex;flex-direction:column;gap:16px;align-items:start}
 .flow-list>li:not(:last-child)::before {content:"";position:absolute;background:var(--rule);top:12px;left:24px;width:100%;height:1px}
 .flow-list h3 {position:relative;display:flex;flex-direction:column;gap:16px}
-.flow-list h3 svg {background:var(--wash)}
+.flow-list h3 svg {background:var(--tint-teal)}
 .flow-list ul li {display:flex;align-items:center;gap:8px;font-size:.875rem;margin-bottom:8px}
 .flow-list .used-in {margin-top:auto;color:var(--ink-3);font-size:.875rem}
 .flow-list .link {display:flex;color:var(--ink)}
@@ -44,8 +44,7 @@
 .more summary {font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .more summary::before {content:"+"}
 .more[open] summary::before {content:"−"}
-.portfolio .mark {filter:brightness(0);width:20px;height:20px;flex:none}
-.dark .portfolio .mark {filter:brightness(0) invert(1)}
+.portfolio .mark {flex:none}
 .portfolio .profile-note {display:grid;grid-template-columns:1fr 2fr;gap:32px}
 .profile-note p {font-size:clamp(1.0625rem,1.2vw,1.25rem);max-width:70ch}
 .profile-note p+p {margin-top:16px}
@@ -145,3 +144,20 @@
 .portfolio.home>section{min-height:calc(100svh - var(--header-height));display:flex;flex-direction:column;justify-content:center;scroll-margin-top:var(--header-height);scroll-snap-align:start}
 .portfolio.home>section+section{border-top:1px solid var(--rule)}
 html:has(.portfolio.home){scroll-snap-type:y proximity}
+
+/* Colour on the home page: soft tints behind alternating sections, results in green, key numbers in teal,
+   each pipeline stage in the colour of the tools it uses, and the tools' logos under the hero. */
+.portfolio.home>#skills{background:var(--tint-teal)}
+.portfolio.home>#experience{background:var(--tint-warm)}
+.portfolio.home>#contact{background:var(--tint-blue)}
+.intro-location{color:var(--accent);font-weight:600}
+.project-result strong{color:var(--good)}
+.portfolio .brief-fig strong{color:var(--accent)}
+.flow-list>li:nth-child(1) h3 svg{color:var(--c-ingest)}
+.flow-list>li:nth-child(2) h3 svg{color:var(--c-store)}
+.flow-list>li:nth-child(3) h3 svg{color:var(--c-transform)}
+.flow-list>li:nth-child(4) h3 svg{color:var(--c-model)}
+.flow-list>li:nth-child(5) h3 svg{color:var(--c-visual)}
+.intro-tools{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:36px;color:var(--ink-3);font-size:.875rem}
+.intro-tools .mark{display:block;width:28px;height:28px;object-fit:contain}
+.intro-tools>span:not(:first-child){display:inline-flex}

@@ -16,9 +16,19 @@
   --rule: #ececee;
   --edge: #71717a;
   --before: #a1a1aa;
-  --accent: var(--ink);
-  --good: var(--ink);
-  --bad: var(--ink);
+  --accent: #0F766E;
+  --accent-strong: #115E59;
+  --on-accent: #FFFFFF;
+  --good: #166534;
+  --bad: #B42318;
+  --tint-teal: #EAF4F2;
+  --tint-warm: #FBF5E8;
+  --tint-blue: #EBF1FA;
+  --c-ingest: #0F6CBD;
+  --c-store: #0E87B1;
+  --c-transform: #C2410C;
+  --c-model: #15803D;
+  --c-visual: #B45309;
   --wrap: 1280px;
   --gutter: 16px;
 }
@@ -31,6 +41,19 @@
   --ink-3: #d4d4d8;
   --rule: #3f3f46;
   --edge: #a1a1aa;
+  --accent: #2DD4BF;
+  --accent-strong: #5EEAD4;
+  --on-accent: #04201E;
+  --good: #4ADE80;
+  --bad: #F97066;
+  --tint-teal: #0B1D1B;
+  --tint-warm: #1B170A;
+  --tint-blue: #0C1726;
+  --c-ingest: #60A5FA;
+  --c-store: #38BDF8;
+  --c-transform: #FB923C;
+  --c-model: #4ADE80;
+  --c-visual: #FBBF24;
 }
 @media (min-width: 768px) { :root { --gutter: clamp(24px, 3vw, 48px); } }
 
@@ -551,7 +574,6 @@
   .field input,.field textarea {background:var(--wash)}
   .head {font-weight:600;letter-spacing:normal;line-height:1.16}
   .nav-links a:hover,.nav-links a[aria-current="true"] {text-decoration:underline;text-underline-offset:6px;border-color:transparent}
-  .portfolio img[src*="/logos/"] {filter:grayscale(1)}
 }
 @media screen {
   :root {--section-space:56px;--header-height:60px;--gutter:16px;--wrap:1680px;--rule:#d4d4d8;--ink-3:#52525b;--edge:#71717a}
@@ -606,3 +628,19 @@
 @media(max-width:298px) {
   .nav .brand-name {white-space:normal}
 }
+
+/* ═══ Colour ═══════════════════════════════════════════════════════════
+   Teal for what you can act on and the numbers that matter, green for results that
+   improved, red only for errors, soft tints behind alternating home sections, and
+   each tool in its own logo colours. */
+.link { text-decoration-color: color-mix(in srgb, var(--accent) 55%, transparent); }
+.link:hover { color: var(--accent); text-decoration-color: currentColor; }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn-primary:hover:not(:disabled) { background: var(--accent-strong); border-color: var(--accent-strong); color: var(--on-accent); }
+.nav-links a[aria-current="true"] { color: var(--accent); text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+.cmp-row.is-after .cmp-bar { background: var(--accent); }
+.figs dd { color: var(--accent); }
+.brand-linkedin { color: #0A66C2; }
+.dark .brand-linkedin { color: #5BA3E6; }
+/* the AWS wordmark is navy, so on dark paper it sits on a light chip */
+.dark img[src$="/logos/aws.svg"] { background: #fff; border-radius: 3px; padding: 2px 3px; box-sizing: content-box; }

@@ -16,6 +16,8 @@ From 1000px wide and 620px tall, each home section (`.screen`) fills the window 
 
 Tokens are at the top of `src/app/globals.css`.
 
+Current colour (2026-12-16, replaces the "no accent" bullets below): teal `#0F766E` (`#2DD4BF` in dark) for buttons, links, the current menu item and key numbers; green `#166534` only for results that improved; red `#B42318` only for errors; soft teal, warm and blue tints behind the Skills, Experience and Contact sections on the home page; pipeline stages in the colour of their tools (`--c-*`). Logos always show in their own colours: never put a greyscale or black filter on one. Real logos are the vendors' own files in `public/logos` (Microsoft's unaltered) or simple-icons; where a tool has no logo it gets a grey line icon.
+
 - Light (default): paper `#FFFFFF`, wash `#F5F6F7`, ink `#14161A`, secondary `#3F444C` / `#626872`, rules `#DADDE1`, control edges `#82888F`, before-bars `#8E949C`, improvement `#136C34`.
 - Dark (chosen with the toggle): graphite `#17191C`, not black, with the same roles.
 - No accent or brand colour. Green means "this got better" and nothing else. Buttons are ink.

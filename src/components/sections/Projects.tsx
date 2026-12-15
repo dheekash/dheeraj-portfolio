@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { Tool } from "@/components/common/Mark";
 import { caseStudies, getStudy } from "@/data/work";
 
 const featured = [
@@ -24,7 +25,7 @@ export function Projects() {
               <li key={slug}>
                 <div>
                   <h3><Link href={"/work/"+slug}>{study.title}</Link></h3>
-                  <p>{tools.filter(tool => study.stack.includes(tool)).join(" · ")}</p>
+                  <p className="tool-list">{tools.filter(tool => study.stack.includes(tool)).map(tool => <Tool key={tool} name={tool} />)}</p>
                   <p>{[study.client, study.year, study.role?.replace(/^Built at Amazon as /, "").replace(/^Built at Amplify Analytix as /, "Amplify Analytix · ").replace(/\.$/, "")].filter(Boolean).join(" · ")}</p>
                 </div>
                 <div className="project-result"><strong>{study.impact[0].value}</strong><p>{label}</p></div>
