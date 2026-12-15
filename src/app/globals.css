@@ -367,7 +367,7 @@
 }
 
 /* ═══ Contact ══════════════════════════════════════════════════════════ */
-.contact { background: var(--wash); }
+/* no background of its own: on the home page the bands alternate by position (portfolio.css) */
 .contact-grid { display: grid; gap: 48px; }
 .contact .ledger { margin-top: 32px; }
 .contact-email { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; margin-top: 24px; font-size: clamp(1.0625rem, 0.95rem + 0.6vw, 1.3125rem); font-weight: 600; overflow-wrap: anywhere; }
