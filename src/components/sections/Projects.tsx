@@ -1,30 +1,38 @@
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { caseStudies, getStudy } from "@/data/work";
-import { Legend, ProjectRow } from "@/components/work/ProjectRow";
 
-/* The three shown on the home page: two the résumé covers and the Amazon
-   platform. The rest are one click away. */
-const ON_HOME = ["fabric-lakehouse-migration", "seller-analytics-platform", "manufacturing-analytics-suite"];
+const featured = [
+  { slug: "fabric-lakehouse-migration", before: "12%", after: "<1%", ratio: 1/12, summary: "I migrated six source systems to Microsoft Fabric and added automated checks to over 200 SQLMesh models." },
+  { slug: "seller-analytics-platform", before: "100", after: "30", ratio: .3, summary: "I built self-service reporting across ten marketplaces using Snowflake and more than 100 DAX measures." },
+  { slug: "manufacturing-analytics-suite", before: "4 hrs", after: "15 min", ratio: 15/240, summary: "I connected factory data to Power BI and aligned production metrics across 15 markets." },
+];
 
-/** A short list of projects, sized to one screen; the full set has its own page. */
 export function Projects() {
   return (
-    <section id="work" className="sec screen" aria-labelledby="work-title">
+    <section id="work" className="sec" aria-labelledby="work-title">
       <div className="wrap">
-        <div className="head-row">
-          <h2 id="work-title" className="head">Projects, measured before and after</h2>
-          <Legend />
+        <p className="eyeline">Selected work</p>
+        <h2 className="head" id="work-title">What changed after delivery</h2>
+        <div className="studies-dk">
+          {featured.map(({slug,before,after,ratio,summary}) => {
+            const study = getStudy(slug)!;
+            return (
+              <Link key={slug} href={"/work/"+slug}>
+                <div className="plot-dk">
+                  <strong>{study.impact[0].label}{before === "100" && " (index)"}</strong>
+                  {[[before,"Before"],[after,"After"]].map(([value,label],i) =>
+                    <div key={label}><span>{label}</span><i style={{width: (i ? ratio*100 : 100)+"%"}}/><b>{value}</b></div>
+                  )}
+                </div>
+                <h3>{study.title}</h3>
+                <p>{summary}</p>
+                <span>Read case study <ArrowUpRight size={18} aria-hidden /></span>
+              </Link>
+            );
+          })}
         </div>
-
-        <ol className="projects is-brief">
-          {ON_HOME.map((slug) => (
-            <ProjectRow key={slug} study={getStudy(slug)!} level={3} brief />
-          ))}
-        </ol>
-
-        <p className="see-all">
-          <Link className="btn btn-line" href="/projects">See all {caseStudies.length} projects</Link>
-        </p>
+        <Link className="link" href="/projects">See all {caseStudies.length} projects</Link>
       </div>
     </section>
   );

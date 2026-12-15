@@ -1,5 +1,5 @@
 import { Hero } from "@/components/sections/Hero";
-import { Forest } from "@/components/sections/Forest";
+import { DataLab } from "./DataLab";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { Technologies } from "@/components/sections/Technologies";
 import { Projects } from "@/components/sections/Projects";
@@ -7,23 +7,19 @@ import { Experience } from "@/components/sections/Experience";
 import { CertificationsSection } from "@/components/sections/CertificationsSection";
 import { ContactSection } from "@/components/sections/ContactSection";
 
-/**
- * The classic portfolio order:
- *   Hero → About → Skills → Projects → Experience →
- *   Certifications & education → Contact.
- * The forest band below the hero is scenery, not a section.
- */
+import "./portfolio.css";
+
 export default function HomePage() {
   return (
-    <>
+    <div className="portfolio">
       <Hero />
-      <Forest />
-      <AboutSection />
-      <Technologies />
       <Projects />
+      <DataLab />
+      <Technologies />
       <Experience />
       <CertificationsSection />
+      <AboutSection />
       <ContactSection />
-    </>
+    </div>
   );
 }

@@ -1,62 +1,38 @@
 import Image from "next/image";
-import { Award, Briefcase, Download, Globe, Mail, MapPin } from "lucide-react";
-import { Tool } from "@/components/common/Mark";
-import { GithubIcon, LinkedinIcon } from "@/components/common/BrandIcons";
+import { ArrowDownRight, Download, ArrowUpRight } from "lucide-react";
 import { profile } from "@/data/profile";
-import { resume } from "@/data/resume";
-import { allCredentials } from "@/data/credentials";
 import { CV_PDF, CV_PDF_NAME } from "@/lib/site";
 
-/**
- * Who this is and how to reach him: name and résumé headline, what he
- * builds, the record in one sentence, and the portrait. On phones the
- * portrait shrinks to sit beside the name, so the first screen still shows
- * face, role and both actions.
- */
 export function Hero() {
   return (
-    <section id="top" className="hero screen" aria-labelledby="hero-title">
-      <div className="wrap hero-grid">
-        <div className="hero-id">
-          <h1 id="hero-title" className="hero-name">Dheeraj Kashyap</h1>
-          <p className="hero-role">{resume.headline}</p>
-        </div>
-
-        <div className="hero-photo">
-          <Image
-            src="/images/portrait.webp"
-            alt="Portrait of Dheeraj Kashyap"
-            width={1000}
-            height={1340}
-            priority
-            sizes="(min-width: 900px) 40vw, 104px"
-          />
-        </div>
-
-        <div className="hero-copy">
-          <p className="hero-lede">
-            I build reporting that cuts hours to minutes, with <Tool name="Power BI" />,{" "}
-            <Tool name="Microsoft Fabric" />, <Tool name="Snowflake" /> and <Tool name="Databricks" />.
-          </p>
-          <ul className="hero-points">
-            <li><Briefcase aria-hidden />7+ years in enterprise analytics</li>
-            <li><Award aria-hidden />{allCredentials.length} certifications</li>
-            <li><Globe aria-hidden />Work across 15 country markets</li>
-            <li><MapPin aria-hidden />Open to full-time BI roles and consulting, Bengaluru or remote</li>
-          </ul>
-          <div className="actions">
-            <a href="#contact" className="btn btn-primary"><Mail size={18} aria-hidden />Contact me</a>
-            <a href={CV_PDF} download={CV_PDF_NAME} className="btn btn-line"><Download size={18} aria-hidden />Download CV (PDF)</a>
+    <section id="top" className="intro-dk" aria-labelledby="hero-title">
+      <div className="wrap">
+        <div className="intro-layout">
+          <div>
+            <p className="eyeline">Dheeraj Kashyap · Bengaluru, India</p>
+            <h1 id="hero-title">Senior BI &amp;<br/><span>Analytics Engineer</span></h1>
+            <p className="lead-dk">I build data platforms and dashboards that turn hours of reporting into minutes.</p>
+            <p className="tools-dk">Power BI &nbsp; / &nbsp; Microsoft Fabric &nbsp; / &nbsp; Snowflake &nbsp; / &nbsp; Databricks</p>
+            <div className="actions">
+              <a className="btn btn-primary" href="#work">Explore projects <ArrowDownRight size={18} aria-hidden /></a>
+              <a className="btn btn-line" href={CV_PDF} download={CV_PDF_NAME}><Download size={17} aria-hidden />Download CV</a>
+              <a className="link" href="#contact">Contact me</a>
+            </div>
+            <p className="networks"><a href={profile.linkedinUrl}>LinkedIn <ArrowUpRight size={15}/></a><a href={profile.githubUrl}>GitHub <ArrowUpRight size={15}/></a></p>
           </div>
-          <p className="hero-links">
-            <a className="link" href={profile.linkedinUrl} target="_blank" rel="noopener noreferrer">
-              <LinkedinIcon />LinkedIn<span className="sr-only"> (opens in a new tab)</span>
-            </a>
-            <a className="link" href={profile.githubUrl} target="_blank" rel="noopener noreferrer">
-              <GithubIcon />GitHub<span className="sr-only"> (opens in a new tab)</span>
-            </a>
-          </p>
+          <figure className="portrait-dk">
+            <Image src="/images/portrait.webp" alt="Dheeraj Kashyap" width={1000} height={1340} priority sizes="(max-width: 800px) 88px, 360px"/>
+            <figcaption>Open to BI roles and consulting</figcaption>
+          </figure>
         </div>
+        <dl className="impact-dk">
+          {[
+            ["7.5+", "Years in analytics"],
+            ["15", "Markets supported"],
+            ["200+", "Manufacturing report users"],
+            ["94%", "Less time per report refresh"],
+          ].map(([value,label]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+        </dl>
       </div>
     </section>
   );

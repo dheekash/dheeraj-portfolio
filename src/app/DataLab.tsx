@@ -1,0 +1,61 @@
+"use client";
+
+import { useState } from "react";
+import { getStudy } from "@/data/work";
+
+const lines = [
+  [820, 910, 850, 940, 980, 920, 970],
+  [710, 750, 810, 730, 850, 880, 890],
+  [905, 930, 950, 865, 920, 980, 995],
+];
+const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+const flow = getStudy("manufacturing-analytics-suite")!.flow;
+
+export function DataLab() {
+  const [line, setLine] = useState(0);
+  const [step, setStep] = useState(0);
+  const values = lines[line];
+  const total = values.reduce((sum, n) => sum+n, 0);
+  const peak = Math.max(...values);
+  return (
+    <section id="lab" className="sec" aria-labelledby="lab-heading">
+      <div className="wrap">
+        <p className="eyeline">Interactive data lab</p>
+        <h2 id="lab-heading" className="head">A week on the factory floor</h2>
+        <div className="lab-layout">
+          <div className="dashboard-dk">
+            <div className="lab-row">
+              <h3>Daily output</h3>
+              <select aria-label="Production line" value={line} onChange={e=>setLine(Number(e.target.value))}>
+                {lines.map((_,i)=><option key={i} value={i}>Line {i+1}</option>)}
+              </select>
+            </div>
+            <p>Sample data · 1,000 units of daily capacity per line</p>
+            <dl aria-live="polite">
+              <div><dt>Units</dt><dd>{total.toLocaleString("en-US")}</dd></div>
+              <div><dt>Capacity used</dt><dd>{(total/70).toFixed(1)}%</dd></div>
+              <div><dt>Peak day</dt><dd>{days[values.indexOf(peak)]}</dd></div>
+            </dl>
+            <div className="bars-dk">
+              {values.map((v,i)=><div key={i}><span>{days[i]}</span><i style={{height:v/10+"%"}}/><b>{v}</b></div>)}
+            </div>
+            <details><summary>How capacity is calculated</summary>
+              <p>Weekly output divided by the available capacity of 7,000 units. The equivalent DAX measure for one selected line and week is</p>
+              <code>Capacity used = DIVIDE(SUM(Output[Units]), 7000)</code>
+            </details>
+          </div>
+          <div className="pipeline-dk">
+            <h3>Inside the manufacturing project</h3>
+            <p>Select a stage to explore the reporting pipeline.</p>
+            <div className="stages-dk">
+              {flow.map((item,i)=><button key={i} type="button" aria-pressed={i===step} onClick={()=>setStep(i)}>
+                <span>0{i+1}</span>{item.node}
+              </button>)}
+            </div>
+            <div aria-live="polite"><strong>{flow[step].stage}</strong><p>{flow[step].detail}</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
