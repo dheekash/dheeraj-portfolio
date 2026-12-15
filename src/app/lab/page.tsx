@@ -2,7 +2,8 @@ import Link from "next/link";
 import { DataLab } from "../DataLab";
 import "../portfolio.css";
 
-export const metadata = { title: "Manufacturing Data Lab | Dheeraj Kashyap" };
+/* The site template adds " | Dheeraj Kashyap" */
+export const metadata = { title: "Manufacturing Data Lab" };
 
 export default function LabPage() {
   return (
