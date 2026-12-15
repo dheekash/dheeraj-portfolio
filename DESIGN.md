@@ -26,7 +26,9 @@ IBM Plex Sans 400/500/600 for everything read, with tabular figures for results.
 
 ## Width
 
-The page fills the window: content runs to `--wrap: 100rem` with side gutters of 20px on phones and 32px to 96px above that. Root type grows with the window from 100% to 125%, so wide screens get larger content rather than wider margins or longer lines. Extra width becomes columns: About facts move beside the text from 1280px, role figures move to the right from 1200px, and case studies set "What I built" in two columns from 1280px. Keep text measures capped.
+The page fills the window: content runs to `--wrap: 1680px` with side gutters of 16px on phones, 24px from 768px and 28px from 1024px (`globals.css`, last `@media screen` block). Keep text measures capped so wide screens get wider rows, not longer lines. Check at 676px (the Claude app's preview pane), 1536px and 1920px.
+
+Note (2026-12-16): the home page was restyled after this file was written (DM Sans, light zinc, `portfolio.css` on top of `globals.css`, a `/lab` data page). Where the sections above on colour, type and one-screen sections disagree with the code, the code is right.
 
 ## Layout: each section has its own
 

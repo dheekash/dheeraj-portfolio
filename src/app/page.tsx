@@ -10,12 +10,12 @@ import "./portfolio.css";
 
 export default function HomePage() {
   return (
-    <div className="portfolio">
+    <div className="portfolio home">
       <Hero />
+      <AboutSection />
+      <Technologies />
       <Projects />
       <Experience />
-      <Technologies />
-      <AboutSection />
       <CertificationsSection />
       <ContactSection />
     </div>

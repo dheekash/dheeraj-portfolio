@@ -12,8 +12,8 @@ export function Footer() {
         <p>Dheeraj Kashyap, Bengaluru. Updated {updated}.</p>
         <nav aria-label="Footer">
           <ul>
-            {["Projects", "Experience", "About", "Certifications", "Data Lab", "Contact", "CV"].map((name,i) => (
-              <li key={name}><Link href={["/#work","/#experience","/#about","/#certifications","/lab","/#contact","/cv"][i]}>{name}</Link></li>
+            {["About", "Skills", "Projects", "Experience", "Certifications", "Data Lab", "Contact", "CV"].map((name,i) => (
+              <li key={name}><Link href={["/#about","/#skills","/#work","/#experience","/#certifications","/lab","/#contact","/cv"][i]}>{name}</Link></li>
             ))}
             <li><a href={profile.linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn<span className="sr-only"> (opens in a new tab)</span></a></li>
             <li><a href={profile.githubUrl} target="_blank" rel="noopener noreferrer">GitHub<span className="sr-only"> (opens in a new tab)</span></a></li>

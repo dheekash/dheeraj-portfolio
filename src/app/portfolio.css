@@ -1,6 +1,7 @@
 .portfolio {background:var(--paper);color:var(--ink);font-size:16px;line-height:1.6}
 .portfolio :is(.sec,.profile-intro) {min-height:0;padding-block:var(--section-space);border:0}
-.portfolio :is(#work,#skills,#certifications) {background:var(--wash)}
+/* alternate the bands down the home page, whatever the order */
+.portfolio.home>section:nth-child(even) {background:var(--wash)}
 .portfolio .head {font-size:clamp(28px,3vw,44px);line-height:1.2}
 .portfolio :is(.link,summary,.text-btn) {min-height:44px;display:inline-flex;align-items:center;gap:8px}
 .portfolio .link {text-decoration:underline;text-underline-offset:4px}
@@ -11,7 +12,7 @@
 .portfolio .brief-title .inline-icon {width:1em;height:1em;margin-right:.45em;vertical-align:-.12em}
 .portfolio :is(.brief,.flow-list,.profile-note,.contact-grid,.certs-grid,.project-index) {font-variant-numeric:tabular-nums}
 .intro-grid {display:grid;gap:32px;align-items:center;grid-template-columns:minmax(0,1fr) minmax(200px,26%)}
-.intro-grid img {width:100%;max-width:300px;aspect-ratio:4/5;object-fit:cover;object-position:50% 18%;border-radius:12px;justify-self:end}
+.intro-grid img {width:100%;max-width:clamp(240px,22vw,380px);aspect-ratio:4/5;object-fit:cover;object-position:50% 18%;border-radius:12px;justify-self:end}
 .intro-location,.project-index p,.issuer-note,#message-hint {color:var(--ink-3);font-size:14px}
 .intro-grid h1 {font-size:clamp(40px,5vw,76px);line-height:1.1;letter-spacing:-.035em;font-weight:600;margin:16px 0 32px}
 .intro-description {max-width:54ch;font-size:clamp(16px,1.5vw,18px);text-wrap:pretty}

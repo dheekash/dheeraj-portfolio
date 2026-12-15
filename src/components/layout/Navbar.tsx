@@ -8,9 +8,10 @@ import { Logo } from "@/components/common/Logo";
 import { CV_PDF, CV_PDF_NAME } from "@/lib/site";
 
 const links = [
+  { id: "about", label: "About" },
+  { id: "skills", label: "Skills" },
   { id: "work", label: "Projects" },
   { id: "experience", label: "Experience" },
-  { id: "about", label: "About" },
   { id: "certifications", label: "Certifications" },
   { id: "lab", label: "Data Lab" },
   { id: "contact", label: "Contact" },
