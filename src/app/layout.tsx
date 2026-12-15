@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
+import { IBM_Plex_Mono, Inter } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
@@ -18,12 +18,9 @@ const isoMonth = (earned: string) => {
 };
 import "./globals.css";
 
-/* One family: IBM Plex Sans for everything people read, with tabular
-   figures for the results; its monospace only for code samples. */
-const sans = IBM_Plex_Sans({
+const sans = Inter({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-plex-sans",
+  variable: "--font-inter",
   display: "swap",
 });
 
@@ -43,10 +40,7 @@ const shortDescription =
    Light is the default theme; ThemeProvider keeps this in sync when the
    visitor switches. */
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FBF9F5" },
-    { media: "(prefers-color-scheme: dark)", color: "#201E22" },
-  ],
+  themeColor: "#171721",
 };
 
 export const metadata: Metadata = {
@@ -149,14 +143,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${sans.variable} ${mono.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`dark ${sans.variable} ${mono.variable}`}>
       <head>
-        {/* Light is the default. Dark is applied before paint only when the
-            visitor chose it on an earlier visit. */}
+        {/* Apply a saved light preference before paint. */}
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "(function(){try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark')}}catch(e){}})()",
+              "(function(){try{if(localStorage.getItem('theme')==='light'){document.documentElement.classList.remove('dark')}}catch(e){}})()",
           }}
         />
         <script

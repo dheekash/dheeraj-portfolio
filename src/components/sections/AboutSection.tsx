@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Factory, MapPin, Target, Wrench } from "lucide-react";
 import { Tool } from "@/components/common/Mark";
 
@@ -11,7 +12,10 @@ export function AboutSection() {
   return (
     <section id="about" className="sec screen" aria-labelledby="about-title">
       <div className="wrap about-grid">
-        <h2 id="about-title" className="head">From support-floor reports to Fabric lakehouses</h2>
+        <div>
+          <Image className="about-photo" src="/images/portrait.webp" alt="Dheeraj Kashyap" width={1000} height={1340} sizes="160px"/>
+          <h2 id="about-title" className="head">From support-floor reports to Fabric lakehouses</h2>
+        </div>
 
         <div className="about-body">
           <div className="prose">

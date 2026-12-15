@@ -6,7 +6,7 @@ type Theme = "light" | "dark";
 
 /* Keeps <meta name="theme-color"> on the page background so browser chrome
    matches the page. */
-const THEME_COLOR: Record<Theme, string> = { light: "#FFFFFF", dark: "#17191C" };
+const THEME_COLOR: Record<Theme, string> = { light: "#f6f6fa", dark: "#171721" };
 
 function syncThemeColor(theme: Theme) {
   let tag = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
@@ -19,17 +19,13 @@ function syncThemeColor(theme: Theme) {
 }
 
 const ThemeContext = createContext<{ theme: Theme; toggle: () => void }>({
-  theme: "light",
+  theme: "dark",
   toggle: () => {},
 });
 
-/**
- * Light is the default and needs no class. Dark is opt-in: an inline script
- * in layout.tsx adds `.dark` to <html> before paint when the visitor chose it
- * on an earlier visit. This provider mirrors that into React state.
- */
+/* Respect the saved theme applied before first paint. */
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>("light");
+  const [theme, setTheme] = useState<Theme>("dark");
 
   useEffect(() => {
     const current: Theme = document.documentElement.classList.contains("dark") ? "dark" : "light";
