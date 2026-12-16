@@ -182,6 +182,8 @@ html:has(.portfolio.home){scroll-snap-type:y proximity}
 @media(prefers-reduced-motion:no-preference){
   .project-index li,.portfolio .brief-role {transition:transform .18s,box-shadow .18s}
   .project-index li:is(:hover,:focus-within) {transform:translateY(-2px);box-shadow:var(--raise-lift)}
+  .project-index li>svg {transition:transform .18s}
+  .project-index li:is(:hover,:focus-within)>svg {transform:translateX(4px)}
 }
 
 /*
@@ -259,3 +261,12 @@ html:has(.portfolio.home){scroll-snap-type:y proximity}
 .portfolio .brief-scope {margin-top:2px;color:var(--ink-3);font-size:.875rem}
 @media(min-width:800px){.portfolio .brief-role:not(.is-break) {padding-block:11px}}
 .cert-code {margin-left:8px;color:var(--ink-3);font-size:.875rem;font-weight:400;white-space:nowrap}
+
+/* five cards side by side are tight on small laptops: less padding, smaller type, no button icon */
+@media(min-width:1024px) and (max-width:1279px){
+  .flow-list.uv-cards {gap:14px}
+  .uv-cards>li {padding-inline:10px}
+  .uv-cards ul li,.uv-cards .case-btn {font-size:.8125rem}
+  .uv-cards .case-btn {padding-inline:6px}
+  .uv-cards .case-btn svg {display:none}
+}
