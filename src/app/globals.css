@@ -369,6 +369,20 @@
 .brief-when { font-size: 0.9375rem; color: var(--ink-3); font-variant-numeric: tabular-nums; }
 .brief-title { font-size: 1.1875rem; font-weight: 600; line-height: 1.3; }
 .brief-company { color: var(--ink-2); }
+/* The logo sits above the job title, and beside it from laptop width up. */
+.brief-main { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.brief-main > div { min-width: 0; }
+.company-logo { display: grid; place-items: center; flex: none; width: 132px; height: 48px; background: #fff; color: #475569; border: 1px solid var(--rule); border-radius: 12px; font-size: 1.375rem; font-weight: 600; }
+.company-logo img { width: auto; height: auto; max-width: 116px; max-height: 38px; }
+.company-logo.is-icon { width: auto; height: 32px; background: none; border: 0; color: var(--ink); }
+.company-logo.is-icon svg { width: 28px; height: 28px; }
+@media (max-width: 1023px) { .brief-role.is-break .brief-main { flex-direction: row; align-items: center; gap: 12px; } }
+@media (min-width: 1024px) {
+  .brief-main { flex-direction: row; align-items: center; gap: 16px; }
+  .company-logo { height: 56px; }
+  .company-logo img { max-height: 42px; }
+  .company-logo.is-icon { width: 132px; height: 32px; }
+}
 .brief-fig .inline-icon { width: 1.4em; height: 1.4em; margin-right: 0.55em; vertical-align: -0.28em; }
 .brief-fig span { margin-left: 6px; font-size: 0.875rem; color: var(--ink-3); }
 .brief-fig strong { font-size: 1.5rem; font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums; }
