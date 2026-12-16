@@ -53,6 +53,7 @@ Note (2026-12-16): the home page was restyled after this file was written (DM Sa
 - **Added 2026-12-16 (fourth audit):** one corner rule: cards and the form box 18px, form fields 12px, buttons and tags fully rounded. The skill-card zoom and blur are off when the visitor asks for reduced motion.
 - **Added 2026-12-16:** university logos beside each degree (`SchoolLogo.tsx`), in their own colours on a white chip (stacked above the text on phones, left off the printed CV). Files: `deakin-university.svg` from the Deakin article on English Wikipedia, `reva-university.png` from Wikimedia Commons. Both are the universities' marks.
 - **Added 2026-12-16:** employer logos beside each home Experience row, with no tile behind them: above the job title below 1024px, beside it from there up. They are inline vectors (`companyMarks.tsx`): DataStream, Frontizo and Amplify Analytix redrawn from the companies' logos (DataStream and Frontizo images supplied by the owner), Amazon from `Amazon_icon.svg` on Wikimedia Commons. Colours are the `.mk-*` classes; dark mode lightens the dark ones and keeps the hue. All are the companies' marks.
+- **Alignment (2026-12-16):** the home project cards give results a fixed 18rem column from 1024px, so rings and results start at one point; employer logos share a left edge.
 - **Contact:** the only full contact block and form on the site, on a wash background.
 - **Case studies:** title and facts ledger, large before and after pair, section list, architecture as a line of steps, outcome, previous and next.
 

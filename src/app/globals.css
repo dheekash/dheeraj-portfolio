@@ -379,7 +379,7 @@
 @media (max-width: 1023px) { .brief-role.is-break .brief-main { flex-direction: row; align-items: center; gap: 12px; } }
 @media (min-width: 1024px) {
   .brief-main { flex-direction: row; align-items: center; gap: 16px; }
-  .company-logo { justify-content: center; width: 132px; }
+  .company-logo { width: 144px; }
 }
 /* Company mark colours; the dark ones are lightened in dark mode. */
 .mk-ds-back { color: #215968; }

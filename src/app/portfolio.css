@@ -266,3 +266,7 @@ html:has(.portfolio.home){scroll-snap-type:y proximity}
   .uv-cards .case-btn {padding-inline:6px}
   .uv-cards .case-btn svg {display:none}
 }
+/* One fixed results column, so rings and results line up across the cards; long labels wrap beside the ring. */
+@media(min-width:1024px){
+  .portfolio .project-index li {grid-template-columns:minmax(0,1fr) 18rem 40px;column-gap:20px}
+}
