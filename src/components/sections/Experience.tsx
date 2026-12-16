@@ -14,7 +14,7 @@ export function Experience() {
 
         <ol className="brief" aria-label="Roles, newest first">
           {roles.map((r) => (
-            <li key={r.company + r.start} className={r.isBreak ? "brief-role is-break" : "brief-role"}>
+            <li key={r.company + r.start} className={r.isBreak ? "brief-role is-break" : r.end === "Present" ? "brief-role is-current" : "brief-role"}>
               <p className="brief-when">{r.start} to {r.end}</p>
               <div>
                 <h3 className="brief-title">

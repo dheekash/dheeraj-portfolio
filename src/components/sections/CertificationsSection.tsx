@@ -14,19 +14,11 @@ const productOf: Record<string, string> = {
   "Airflow 3": "Apache Airflow",
 };
 
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-/** "Sep 2021" as a month count, for ordering. */
-const monthIndex = (earned: string) => {
-  const [m, y] = earned.split(" ");
-  return Number(y) * 12 + MONTHS.indexOf(m);
-};
-
-/* The key credentials for BI and data platforms (those with a product logo
-   above; the Azure administrator certificate stays in the full list),
-   newest first. */
-const key = flagshipCredentials
-  .filter((c) => c.code in productOf)
-  .sort((a, b) => monthIndex(b.earned) - monthIndex(a.earned));
+/* The key credentials for BI and data platforms, the closest to the headline
+   role first. The full list, the Azure administrator certificate included,
+   is on /certifications. */
+const ORDER = ["DP-700", "DP-600", "PL-300", "DE-A", "SnowPro", "Airflow 3"];
+const key = ORDER.flatMap((code) => flagshipCredentials.filter((c) => c.code === code));
 
 /**
  * Certifications as a table with education beside it. Status is not shown
@@ -44,7 +36,7 @@ export function CertificationsSection() {
         <div className="certs-grid">
           <div>
             <table className="table certs-table">
-              <caption className="sr-only">Key certifications, newest first</caption>
+              <caption className="sr-only">Key certifications</caption>
               <thead>
                 <tr>
                   <th scope="col">Certification</th>
