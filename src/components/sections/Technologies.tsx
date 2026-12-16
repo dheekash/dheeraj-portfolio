@@ -40,6 +40,7 @@ export function Technologies() {
             );
           })}
         </ol>
+        <div className="more-row">
         <details className="more">
           <summary>More tools</summary>
           <dl className="ledger">
@@ -48,6 +49,8 @@ export function Technologies() {
             )}
           </dl>
         </details>
+        <p className="across">Governance and delivery: row- and object-level security, Git, Azure DevOps, CI/CD and UAT.</p>
+        </div>
       </div>
     </section>
   );

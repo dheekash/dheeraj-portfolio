@@ -21,9 +21,6 @@
   --on-accent: #FFFFFF;
   --good: #166534;
   --bad: #B42318;
-  --tint-teal: #EAF4F2;
-  --tint-warm: #FBF5E8;
-  --tint-blue: #EBF1FA;
   --c-ingest: #0F6CBD;
   --c-store: #0E87B1;
   --c-transform: #C2410C;
@@ -53,9 +50,6 @@
   --on-accent: #04201E;
   --good: #4ADE80;
   --bad: #F97066;
-  --tint-teal: #0B1D1B;
-  --tint-warm: #1B170A;
-  --tint-blue: #0C1726;
   --c-ingest: #60A5FA;
   --c-store: #38BDF8;
   --c-transform: #FB923C;
@@ -192,7 +186,7 @@
 .logo-db { fill: var(--paper); stroke: var(--ink); }
 .logo-db.is-before { fill: var(--before); stroke: var(--paper); }
 
-.foot { border-top: 1px solid var(--rule); padding-block: 20px; font-size: 0.875rem; color: var(--ink-3); }
+.foot { border-top: 1px solid var(--rule); padding-block: 36px; font-size: 0.9375rem; color: var(--ink-3); }
 .foot-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; }
 .foot ul { display: flex; flex-wrap: wrap; gap: 0 20px; }
 .foot a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink-2); text-decoration: none; }
@@ -695,7 +689,7 @@
  * MIT License, Copyright (c) cssbuttons-io (cssbuttons.io)
  * The lifting pill. The hover green is a shade darker than the original so the white text stays readable.
  */
-.uv-pill { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 1.3em 3em; font: inherit; font-size: 12px; font-weight: 500; letter-spacing: 2.5px; text-transform: uppercase; text-decoration: none; color: #000; background-color: #fff; border: none; border-radius: 45px; box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1); transition: all 0.3s ease 0s; cursor: pointer; }
+.uv-pill { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 1.3em 3em; font: inherit; font-size: 13px; font-weight: 500; letter-spacing: 2.5px; text-transform: uppercase; text-decoration: none; color: #000; background-color: #fff; border: none; border-radius: 45px; box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1); transition: all 0.3s ease 0s; cursor: pointer; }
 .uv-pill:hover { background-color: #12835a; box-shadow: 0 15px 20px rgba(46, 229, 157, 0.4); color: #fff; transform: translateY(-7px); }
 .uv-pill:active { transform: translateY(-1px); }
 
@@ -730,3 +724,8 @@
 [aria-expanded="true"] > .uv-burger > span:first-child { rotate: 225deg; translate: -12px -1px; }
 [aria-expanded="true"] > .uv-burger > span:nth-child(2) { rotate: -45deg; }
 [aria-expanded="true"] > .uv-burger > span:last-child { rotate: 225deg; translate: 12px 1px; }
+
+/* Contact reads as the header's one call to action */
+.nav-links a[href$="#contact"] { min-height: 40px; min-width: 44px; justify-content: center; padding-inline: 16px; border: 1px solid var(--edge); border-radius: 999px; text-decoration: none; }
+.nav-links a[href$="#contact"]:hover { border-color: var(--ink); }
+.nav-links a[href$="#contact"][aria-current="true"] { border-color: var(--accent); }

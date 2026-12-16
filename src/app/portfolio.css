@@ -44,6 +44,8 @@
 .portfolio .profile-note {display:grid;grid-template-columns:1fr 2fr;gap:32px}
 .profile-note p {font-size:clamp(1.0625rem,1.2vw,1.25rem);max-width:70ch}
 .profile-note p+p {margin-top:16px}
+/* a screen of its own: larger type, with the first paragraph as the lead */
+@media(min-width:800px){.profile-note p {font-size:clamp(1.125rem,1.35vw,1.375rem);line-height:1.6;max-width:62ch}.profile-note p:first-child {font-size:clamp(1.375rem,2.1vw,2rem);line-height:1.45;max-width:44ch}.profile-note p+p {margin-top:24px}}
 .issuer-note {margin-top:32px}
 .portfolio .certs-grid {margin-top:16px}
 .portfolio .certs-table :is(th,td),.portfolio .edu h3 {font-size:1rem}
@@ -140,11 +142,8 @@
 .portfolio.home>section+section{border-top:1px solid var(--rule)}
 html:has(.portfolio.home){scroll-snap-type:y proximity}
 
-/* Colour on the home page: soft tints behind alternating sections, results in green, key numbers in teal,
+/* Colour on the home page: sections alternate grey and white, results in green, key numbers in teal,
    each pipeline stage in the colour of the tools it uses, and the tools' logos under the hero. */
-.portfolio.home>#skills{background:var(--tint-teal)}
-.portfolio.home>#experience{background:var(--tint-warm)}
-.portfolio.home>#contact{background:var(--tint-blue)}
 .intro-location{color:var(--accent);font-weight:600}
 .project-result strong{color:var(--good)}
 .portfolio .brief-fig strong{color:var(--accent)}
@@ -242,3 +241,10 @@ html:has(.portfolio.home){scroll-snap-type:y proximity}
   .flow-list.uv-cards h3 svg {width:48px;height:48px;padding:12px}
   .uv-cards .used-in strong {min-height:0}
 }
+
+/* the current role stands out from the earlier ones */
+.portfolio .brief-role.is-current {background:color-mix(in srgb,var(--accent) 7%,var(--card));border-color:color-mix(in srgb,var(--accent) 50%,transparent)}
+/* governance line beside "More tools"; it drops below when the list is open */
+.more-row {display:flex;flex-wrap:wrap;align-items:baseline;gap:0 32px}
+.more-row .more[open] {flex-basis:100%}
+.across {margin-top:12px;color:var(--ink-3);font-size:.875rem}
