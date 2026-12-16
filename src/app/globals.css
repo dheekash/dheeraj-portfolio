@@ -717,3 +717,16 @@
 @keyframes uv-dl-drop { 0% { transform: translateY(-10px); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
 .foot-in { padding-right: 60px; }
 @media print { .uv-dl { display: none; } }
+
+/*
+ * From Uiverse.io by Shubh0408 - https://uiverse.io/Shubh0408/angry-owl-36
+ * MIT License, Copyright (c) Shubh0408 (shubham)
+ * The menu button's three bars turning into a cross (component: MenuIcon).
+ */
+.uv-burger { display: flex; flex-direction: column; gap: 8px; width: 32px; }
+.uv-burger > span { height: 3px; width: 100%; border-radius: 16px; background: var(--ink); transition: 500ms; }
+.uv-burger > span:first-child { width: 50%; transform-origin: right; }
+.uv-burger > span:last-child { width: 50%; align-self: flex-end; transform-origin: left; }
+[aria-expanded="true"] > .uv-burger > span:first-child { rotate: 225deg; translate: -12px -1px; }
+[aria-expanded="true"] > .uv-burger > span:nth-child(2) { rotate: -45deg; }
+[aria-expanded="true"] > .uv-burger > span:last-child { rotate: 225deg; translate: 12px 1px; }
