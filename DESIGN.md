@@ -49,6 +49,7 @@ Note (2026-12-16): the home page was restyled after this file was written (DM Sa
 - **Experience:** ledger, newest first. Home: dates, title and company, one figure. `/experience`: dates in the margin, three figures and every result per role, nothing folded.
 - **Certifications:** a table with vendor logos, education beside it. On the home page the ones closest to the headline role come first (DP-700, DP-600, PL-300), then Databricks, Snowflake and Airflow.
 - **Added 2026-12-16 (second audit):** home project cards carry the case study’s one-line summary, with tools and role on one line under it; the current role shows its first résumé line; Microsoft certifications show their exam code; governance and delivery is a row of chips under the skill cards; card shadows are lighter.
+- **Added 2026-12-16 (third audit):** the floating download button uses the accent colour and shows “CV” under the arrow; the arrow on a home project card moves on hover; between 1024px and 1279px the five skill cards use tighter spacing and drop the button icon.
 - **Contact:** the only full contact block and form on the site, on a wash background.
 - **Case studies:** title and facts ledger, large before and after pair, section list, architecture as a line of steps, outcome, previous and next.
 
