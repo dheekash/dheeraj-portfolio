@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowDownToLine, Boxes, ChartColumn, Database, Shuffle } from "lucide-react";
+import { ArrowDownToLine, BookOpen, Boxes, ChartColumn, Database, Shuffle } from "lucide-react";
 import { Mark, Tool } from "@/components/common/Mark";
 import { getStudy } from "@/data/work";
 import { alongside, layers } from "@/data/skills";
@@ -17,7 +17,7 @@ export function Technologies() {
     <section id="skills" className="sec" aria-labelledby="skills-title">
       <div className="wrap">
         <h2 id="skills-title" className="head">How I take data from source to decision</h2>
-        {/* Coloured hover cards from Uiverse.io by kamehame-ha; credit and styles in portfolio.css */}
+        {/* Hover behaviour from Uiverse.io by kamehame-ha; credit and styles in portfolio.css */}
         <ol className="flow-list uv-cards">
           {layers.map(({tag,line},i) => {
             const { Icon, slug, tools } = stages[i];
@@ -28,7 +28,14 @@ export function Technologies() {
                 <h3><Icon aria-hidden size={24}/>{tag}</h3>
                 <p>{line}</p>
                 <ul>{tools.map(tool => <li key={tool}><Mark name={tool} />{tool}</li>)}</ul>
-                {study && match && <p className="used-in">Used in <Link className="link" href={"/work/"+slug}>{study.title}</Link></p>}
+                {study && match && (
+                  <div className="used-in">
+                    <p>Used in: <strong>{study.title}</strong></p>
+                    <Link className="case-btn" href={"/work/"+slug}>
+                      <BookOpen aria-hidden size={16}/>Read case study<span className="sr-only">: {study.title}</span>
+                    </Link>
+                  </div>
+                )}
               </li>
             );
           })}
