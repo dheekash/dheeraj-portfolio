@@ -2,9 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
 import { ThemeSwitch } from "@/components/common/ThemeSwitch";
 import { Logo } from "@/components/common/Logo";
+import { MenuIcon } from "@/components/common/MenuIcon";
 
 const links = [
   { id: "about", label: "About" },
@@ -99,7 +99,7 @@ export function Navbar() {
           aria-label={open ? "Close menu" : "Open menu"}
           onClick={() => setOpen((o) => !o)}
         >
-          {open ? <X size={20} aria-hidden /> : <Menu size={20} aria-hidden />}
+          <MenuIcon />
         </button>
       </div>
 
