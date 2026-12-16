@@ -6,7 +6,7 @@ type Theme = "light" | "dark";
 
 /* Keeps <meta name="theme-color"> on the page background so browser chrome
    matches the page. */
-const THEME_COLOR: Record<Theme, string> = { light: "#f4f4f5", dark: "#09090b" };
+const THEME_COLOR: Record<Theme, string> = { light: "#F4F6FA", dark: "#0B1120" };
 
 function syncThemeColor(theme: Theme) {
   let tag = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');

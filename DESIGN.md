@@ -20,11 +20,11 @@ Uiverse.io elements (2026-12-16, chosen by the owner; keep each credit comment):
 
 Soft surfaces (2026-12-16, from a soft-UI kit the owner supplied; shapes and shadows only, the kit's lavender and Nunito were not used): raised white cards (`--card`, `--raise`, thin `--soft-edge`) for the skills stages, home project rows and role rows; pill buttons and fields, round icon buttons and round badges for icons and contact links; progress rings (`Ring.tsx`) for results that are percentages. Rules: every control keeps a visible edge (`--edge`, 3:1 or more), the ring only repeats a number that is also written beside it, and the home sections must stay one laptop screen tall (skills and contact have reduced padding for this). Rings use only figures already on the site (`compare()` cut, or a single percentage), never new ones.
 
-Current colour (2026-12-16, replaces the "no accent" bullets below): teal `#0F766E` (`#2DD4BF` in dark) for buttons, links, the current menu item and key numbers; green `#166534` only for results that improved; red `#B42318` only for errors; home sections alternate white and light grey with no colour tints (the owner's choice, 2026-12-16); pipeline stages in the colour of their tools (`--c-*`). Logos always show in their own colours: never put a greyscale or black filter on one. Real logos are the vendors' own files in `public/logos` (Microsoft's unaltered) or simple-icons; where a tool has no logo it gets a grey line icon.
+Colour: Cobalt & Slate (2026-12-16, supplied by the owner; replaces the teal accent). One accent for buttons, links, the current menu item, key numbers and “after” bars; teal (`--good`) only for results that improved; red only for errors. Home sections alternate white and pale slate. Logos always show in their own colours.
 
-- Light (default): paper `#FFFFFF`, wash `#F5F6F7`, ink `#14161A`, secondary `#3F444C` / `#626872`, rules `#DADDE1`, control edges `#82888F`, before-bars `#8E949C`, improvement `#136C34`.
-- Dark (chosen with the toggle): graphite `#17191C`, not black, with the same roles.
-- No accent or brand colour. Green means "this got better" and nothing else. Buttons are ink.
+- Light (default): paper `#F4F6FA`, wash and cards `#FFFFFF`, ink `#0F172A`, secondary `#475569`, rules `#E2E8F0`, control edges `#64748B`, accent `#1D4ED8` (hover `#1E40AF`, soft tint `#DBEAFE`), improvement `#0F766E`.
+- Dark: paper `#0B1120`, wash `#111827`, cards `#172033`, rules `#1E293B`, accent `#60A5FA`, improvement `#2DD4BF`.
+- Pipeline stages (`--c-*`): Ingest `#2563EB`, Store `#0891B2`, Transform `#D97706`, Model `#059669`, Visualise `#7C3AED`, lighter in dark. They colour icons and card edges, not body text.
 
 ## Type
 

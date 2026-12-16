@@ -101,7 +101,7 @@
 .dashboard-dk,.pipeline-dk {padding:22px;border-radius:12px;background:var(--wash);border:0}
 .pipeline-dk p {margin:12px 0 24px;color:var(--ink-2)}
 .dashboard-dk dl div {display:flex;flex-direction:column-reverse}
-#lab.sec {--paper:#09090b;--ink:#fff;--ink-2:#ececee;--wash:#18181b;--accent:#fff;--rule:#3f3f46;--edge:#71717a;color-scheme:dark;background:var(--paper);color:var(--ink)}
+#lab.sec {--paper:#0B1120;--ink:#F8FAFC;--ink-2:#E2E8F0;--wash:#111827;--accent:#fff;--rule:#1E293B;--edge:#64748B;color-scheme:dark;background:var(--paper);color:var(--ink)}
 #lab .eyeline {margin-bottom:12px;color:#d4d4d8;font-size:.875rem}
 .lab-layout {grid-template-columns:1.45fr 1fr}
 
@@ -215,13 +215,10 @@ html:has(.portfolio.home){scroll-snap-type:y proximity}
  */
 .uv-cards>li {align-items:center;gap:10px;padding:16px 14px 14px;text-align:center;color:var(--ink);background:var(--card);border:1px solid var(--soft-edge);border-top:3px solid var(--stage);box-shadow:var(--raise);border-radius:18px;transition:400ms}
 .uv-cards>li:nth-child(1) {--stage:var(--c-ingest)}
-.uv-cards>li:nth-child(2) {--stage:var(--accent)}
-.uv-cards>li:nth-child(3) {--stage:#D9690A}
-.uv-cards>li:nth-child(4) {--stage:#16A34A}
-.uv-cards>li:nth-child(5) {--stage:#CA8A04}
-.dark .uv-cards>li:nth-child(3) {--stage:var(--c-transform)}
-.dark .uv-cards>li:nth-child(4) {--stage:var(--c-model)}
-.dark .uv-cards>li:nth-child(5) {--stage:var(--c-visual)}
+.uv-cards>li:nth-child(2) {--stage:var(--c-store)}
+.uv-cards>li:nth-child(3) {--stage:var(--c-transform)}
+.uv-cards>li:nth-child(4) {--stage:var(--c-model)}
+.uv-cards>li:nth-child(5) {--stage:var(--c-visual)}
 .flow-list.uv-cards h3 {align-items:center;justify-content:center;gap:8px}
 .flow-list.uv-cards h3 svg {box-sizing:border-box;flex:none;width:56px;height:56px;padding:15px;color:var(--stage);background:color-mix(in srgb,var(--stage) 11%,var(--card));border-radius:50%}
 .flow-list.uv-cards ul {display:flex;flex-direction:column;align-items:flex-start;align-self:center}
@@ -245,7 +242,7 @@ html:has(.portfolio.home){scroll-snap-type:y proximity}
 }
 
 /* the current role stands out from the earlier ones */
-.portfolio .brief-role.is-current {background:color-mix(in srgb,var(--accent) 7%,var(--card));border-color:color-mix(in srgb,var(--accent) 50%,transparent)}
+.portfolio .brief-role.is-current {background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 50%,transparent)}
 /* governance line beside "More tools"; it drops below when the list is open */
 .more-row {display:flex;flex-wrap:wrap;align-items:baseline;gap:0 32px}
 .more-row .more[open] {flex-basis:100%}

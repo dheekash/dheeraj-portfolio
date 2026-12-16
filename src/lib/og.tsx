@@ -8,12 +8,13 @@ import type { Comparison } from "@/lib/results";
 export const OG_SIZE = { width: 1200, height: 630 };
 export const OG = {
   paper: "#FFFFFF",
-  ink: "#14161A",
-  ink2: "#3F444C",
-  ink3: "#626872",
-  rule: "#DADDE1",
-  before: "#8E949C",
-  good: "#136C34",
+  ink: "#0F172A",
+  ink2: "#1E293B",
+  ink3: "#475569",
+  rule: "#E2E8F0",
+  before: "#94A3B8",
+  good: "#0F766E",
+  accent: "#1D4ED8",
 };
 export const OG_HOST = SITE_URL.replace(/^https?:\/\//, "");
 
@@ -80,7 +81,7 @@ export function OgCompare({ c }: { c: Comparison }) {
         <div style={{ display: "flex", color: OG.good, fontWeight: 700 }}>{c.change}</div>
       </div>
       {row("Before", c.before, TRACK, OG.before)}
-      {row("After", c.after, TRACK * c.ratio, OG.ink)}
+      {row("After", c.after, TRACK * c.ratio, OG.accent)}
     </div>
   );
 }

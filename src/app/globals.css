@@ -8,27 +8,28 @@
 /* Neutral surfaces shared by the portfolio and case studies. */
 :root {
   color-scheme: light;
-  --paper: #f4f4f5;
-  --wash: #ffffff;
-  --ink: #09090b;
-  --ink-2: #18181b;
-  --ink-3: #52525b;
-  --rule: #ececee;
-  --edge: #71717a;
-  --before: #a1a1aa;
-  --accent: #0F766E;
-  --accent-strong: #115E59;
+  --paper: #F4F6FA;
+  --wash: #FFFFFF;
+  --ink: #0F172A;
+  --ink-2: #1E293B;
+  --ink-3: #475569;
+  --rule: #E2E8F0;
+  --edge: #64748B;
+  --before: #94A3B8;
+  --accent: #1D4ED8;
+  --accent-strong: #1E40AF;
+  --accent-soft: #DBEAFE;
   --on-accent: #FFFFFF;
-  --good: #166534;
+  --good: #0F766E;
   --bad: #B42318;
-  --c-ingest: #0F6CBD;
-  --c-store: #0E87B1;
-  --c-transform: #C2410C;
-  --c-model: #15803D;
-  --c-visual: #B45309;
+  --c-ingest: #2563EB;
+  --c-store: #0891B2;
+  --c-transform: #D97706;
+  --c-model: #059669;
+  --c-visual: #7C3AED;
   /* soft surfaces: a raised card, its thin edge, and the shadows that lift or press things */
   --card: #FFFFFF;
-  --soft-edge: rgba(9, 9, 11, 0.09);
+  --soft-edge: rgba(15, 23, 42, 0.09);
   --raise: 8px 10px 24px -8px rgba(15, 23, 42, 0.11), -6px -6px 16px rgba(255, 255, 255, 0.85);
   --raise-sm: 4px 5px 12px -3px rgba(15, 23, 42, 0.13), -3px -3px 8px rgba(255, 255, 255, 0.9);
   --raise-lift: 10px 14px 30px -8px rgba(15, 23, 42, 0.17), -6px -6px 16px rgba(255, 255, 255, 0.85);
@@ -38,24 +39,25 @@
 }
 .dark {
   color-scheme: dark;
-  --paper: #09090b;
-  --wash: #18181b;
-  --ink: #fff;
-  --ink-2: #ececee;
-  --ink-3: #d4d4d8;
-  --rule: #3f3f46;
-  --edge: #a1a1aa;
-  --accent: #2DD4BF;
-  --accent-strong: #5EEAD4;
-  --on-accent: #04201E;
-  --good: #4ADE80;
+  --paper: #0B1120;
+  --wash: #111827;
+  --ink: #F8FAFC;
+  --ink-2: #E2E8F0;
+  --ink-3: #94A3B8;
+  --rule: #1E293B;
+  --edge: #64748B;
+  --accent: #60A5FA;
+  --accent-strong: #93C5FD;
+  --accent-soft: #172554;
+  --on-accent: #0B1120;
+  --good: #2DD4BF;
   --bad: #F97066;
   --c-ingest: #60A5FA;
-  --c-store: #38BDF8;
-  --c-transform: #FB923C;
-  --c-model: #4ADE80;
-  --c-visual: #FBBF24;
-  --card: #1F1F23;
+  --c-store: #22D3EE;
+  --c-transform: #FBBF24;
+  --c-model: #34D399;
+  --c-visual: #A78BFA;
+  --card: #172033;
   --soft-edge: rgba(255, 255, 255, 0.1);
   --raise: 8px 10px 24px -8px rgba(0, 0, 0, 0.7), -4px -4px 14px rgba(255, 255, 255, 0.03);
   --raise-sm: 4px 5px 12px -3px rgba(0, 0, 0, 0.7), -3px -3px 8px rgba(255, 255, 255, 0.04);
@@ -287,7 +289,7 @@
 /* ═══ Projects ═════════════════════════════════════════════════════════ */
 .legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; margin-top: 16px; font-size: 0.875rem; color: var(--ink-3); }
 .swatch { display: inline-block; width: 24px; height: 11px; margin-right: 8px; background: var(--before); }
-.swatch.is-after { background: var(--ink); }
+.swatch.is-after { background: var(--accent); }
 .filter { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 32px; border-bottom: 1px solid var(--ink); }
 .filter button { min-height: 48px; padding: 0; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--ink-3); font: inherit; font-size: 0.9375rem; cursor: pointer; }
 .filter button:hover { color: var(--ink); }
@@ -581,9 +583,8 @@
   .nav-links a:hover,.nav-links a[aria-current="true"] {text-decoration:underline;text-underline-offset:6px;border-color:transparent}
 }
 @media screen {
-  :root {--section-space:56px;--header-height:60px;--gutter:16px;--wrap:1680px;--rule:#d4d4d8;--ink-3:#52525b;--edge:#71717a}
-  .dark {--ink-3:#a1a1aa;--rule:#3f3f46;--edge:#71717a}
-  html {scroll-padding-top:0}
+  :root {--section-space:56px;--header-height:60px;--gutter:16px;--wrap:1680px}
+    html {scroll-padding-top:0}
   :is(main,section,[id]):target {scroll-margin-top:calc(var(--header-height) + 8px)}
   :is(a,button,summary,select,input,textarea) {scroll-margin-top:calc(var(--header-height) + 8px)}
   .nav-in {min-height:calc(var(--header-height) - 1px);gap:12px}
@@ -690,7 +691,7 @@
  * The lifting pill. The hover green is a shade darker than the original so the white text stays readable.
  */
 .uv-pill { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 1.3em 3em; font: inherit; font-size: 13px; font-weight: 500; letter-spacing: 2.5px; text-transform: uppercase; text-decoration: none; color: #000; background-color: #fff; border: none; border-radius: 45px; box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1); transition: all 0.3s ease 0s; cursor: pointer; }
-.uv-pill:hover { background-color: #12835a; box-shadow: 0 15px 20px rgba(46, 229, 157, 0.4); color: #fff; transform: translateY(-7px); }
+.uv-pill:hover { background-color: var(--accent); box-shadow: 0 15px 20px color-mix(in srgb, var(--accent) 35%, transparent); color: var(--on-accent); transform: translateY(-7px); }
 .uv-pill:active { transform: translateY(-1px); }
 
 /*
