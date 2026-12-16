@@ -31,7 +31,7 @@ export default function ProjectsPage() {
 
       <div className="actions">
         <Link href="/#contact" className="btn btn-primary">Contact me</Link>
-        <a href={CV_PDF} download={CV_PDF_NAME} className="btn btn-line">Download CV (PDF)</a>
+        <a href={CV_PDF} download={CV_PDF_NAME} className="uv-pill">Download CV (PDF)</a>
       </div>
     </div>
   );

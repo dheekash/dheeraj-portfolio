@@ -21,7 +21,7 @@ export default function ExperiencePage() {
       <JobList />
 
       <div className="actions">
-        <a href={CV_PDF} download={CV_PDF_NAME} className="btn btn-primary">Download CV (PDF)</a>
+        <a href={CV_PDF} download={CV_PDF_NAME} className="uv-pill">Download CV (PDF)</a>
         <Link href="/#contact" className="btn btn-line">Contact me</Link>
       </div>
     </div>

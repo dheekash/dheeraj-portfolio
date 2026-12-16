@@ -150,22 +150,13 @@ html:has(.portfolio.home){scroll-snap-type:y proximity}
 .intro-location{color:var(--accent);font-weight:600}
 .project-result strong{color:var(--good)}
 .portfolio .brief-fig strong{color:var(--accent)}
-.flow-list>li:nth-child(1) h3 svg{color:var(--c-ingest)}
-.flow-list>li:nth-child(2) h3 svg{color:var(--c-store)}
-.flow-list>li:nth-child(3) h3 svg{color:var(--c-transform)}
-.flow-list>li:nth-child(4) h3 svg{color:var(--c-model)}
-.flow-list>li:nth-child(5) h3 svg{color:var(--c-visual)}
 .intro-tools{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:36px;color:var(--ink-3);font-size:.875rem}
 .intro-tools .mark{display:block;width:28px;height:28px;object-fit:contain}
 .intro-tools>span:not(:first-child){display:inline-flex}
 
 /* Soft surfaces on the home page: the skills stages, project and role rows become raised cards,
    icons and contact links sit in round badges, and the tools under the hero are round chips. */
-.flow-list>li,.project-index li,.portfolio .brief-role:not(.is-break) {background:var(--card);border:1px solid var(--soft-edge);border-radius:24px;box-shadow:var(--raise)}
-.flow-list>li {padding:20px 18px 18px;gap:14px}
-.flow-list h3 svg {box-sizing:border-box;flex:none;width:56px;height:56px;padding:16px;border-radius:50%;background:var(--card);border:1px solid var(--soft-edge);box-shadow:var(--raise-sm)}
-.flow-list>li:not(:last-child)::before {content:"";position:absolute;top:49px;left:100%;width:24px;height:2px;background:color-mix(in srgb,var(--accent) 45%,transparent)}
-@media(max-width:1023px){.flow-list>li:not(:last-child)::before {display:none}.flow-list h3 svg {width:48px;height:48px;padding:12px}}
+.project-index li,.portfolio .brief-role:not(.is-break) {background:var(--card);border:1px solid var(--soft-edge);border-radius:24px;box-shadow:var(--raise)}
 .project-index li {padding:20px 24px;gap:12px 24px}
 .project-result {display:flex;align-items:center;gap:16px}
 .project-result strong {font-size:clamp(1.25rem,1.7vw,1.625rem)}
@@ -174,10 +165,10 @@ html:has(.portfolio.home){scroll-snap-type:y proximity}
 .portfolio .brief-role {padding:14px 24px;gap:4px 24px;align-items:center}
 .portfolio .brief-role.is-break {padding:10px 24px;border:1px dashed var(--edge);border-radius:24px}
 @media(min-width:800px){.portfolio .brief-role.is-break>div {grid-column:2/-1}}
-.portfolio .contact-email a svg,.portfolio .contact-links a svg {box-sizing:border-box;flex:none;margin:0;border-radius:50%;background:var(--paper);box-shadow:var(--sunk)}
+.portfolio .contact-email a svg,.portfolio .contact-links a:not(.uv-pill) svg {box-sizing:border-box;flex:none;margin:0;border-radius:50%;background:var(--paper);box-shadow:var(--sunk)}
 .portfolio .contact-email a svg {width:44px;height:44px;padding:11px}
 .portfolio .contact-links {gap:12px;margin-top:16px}
-.portfolio .contact-links a {gap:10px;min-height:48px;padding:6px 20px 6px 6px;border:1px solid var(--soft-edge);border-radius:999px;background:var(--card);box-shadow:var(--raise-sm);text-decoration:none}
+.portfolio .contact-links a:not(.uv-pill) {gap:10px;min-height:48px;padding:6px 20px 6px 6px;border:1px solid var(--soft-edge);border-radius:999px;background:var(--card);box-shadow:var(--raise-sm);text-decoration:none}
 .portfolio .contact-links a svg {width:36px;height:36px;padding:9px}
 .portfolio .contact-links a svg:not(.brand-linkedin) {color:var(--accent)}
 .portfolio .contact-links a[href*="github"] svg {color:var(--ink)}
@@ -189,9 +180,57 @@ html:has(.portfolio.home){scroll-snap-type:y proximity}
 .intro-tools>span:first-child {margin-right:8px}
 .intro-tools>span:not(:first-child) {align-items:center;justify-content:center;width:52px;height:52px;border:1px solid var(--soft-edge);border-radius:50%;background:var(--card);box-shadow:var(--raise-sm)}
 /* the two sections whose cards and form add height stay one screen tall on a laptop */
-.portfolio.home>:is(#skills,#contact) {padding-block:clamp(40px,7svh,64px)}
+.portfolio.home>:is(#top,#skills,#contact) {padding-block:clamp(40px,7svh,64px)}
 @media(max-width:639px){.project-index li {grid-template-columns:minmax(0,1fr);gap:14px}}
 @media(prefers-reduced-motion:no-preference){
-  .project-index li,.flow-list>li,.portfolio .brief-role {transition:transform .18s,box-shadow .18s}
+  .project-index li,.portfolio .brief-role {transition:transform .18s,box-shadow .18s}
   .project-index li:is(:hover,:focus-within) {transform:translateY(-2px);box-shadow:var(--raise-lift)}
+}
+
+/*
+ * From Uiverse.io by kennyotsu - https://uiverse.io/kennyotsu/fresh-lizard-20
+ * MIT License, Copyright (c) kennyotsu (kotsu)
+ * Rotating words in the hero (component: WordLoader). Reduced motion stops it, through the global rule.
+ */
+.uv-loader-card {--uv-bg:#111;display:inline-block;max-width:100%;margin-bottom:20px;padding:.5rem 1.5rem;background-color:var(--uv-bg);border-radius:1.25rem}
+.intro-grid h1:has(+.uv-loader-card) {margin-bottom:20px}
+.uv-loader {display:flex;box-sizing:content-box;height:40px;padding:10px;font-size:25px;font-weight:500;line-height:40px;color:rgb(124,124,124);border-radius:8px}
+.uv-words {position:relative;overflow:hidden}
+.uv-words::after {content:"";position:absolute;inset:0;z-index:20;background:linear-gradient(var(--uv-bg) 10%,transparent 30%,transparent 70%,var(--uv-bg) 90%)}
+.uv-word {display:block;height:100%;padding-left:6px;white-space:nowrap;color:#956afa;animation:uv-words 4s infinite}
+@keyframes uv-words {
+  10% {transform:translateY(-102%)} 25% {transform:translateY(-100%)}
+  35% {transform:translateY(-202%)} 50% {transform:translateY(-200%)}
+  60% {transform:translateY(-302%)} 75% {transform:translateY(-300%)}
+  85% {transform:translateY(-402%)} 100% {transform:translateY(-400%)}
+}
+.dark .uv-loader-card {box-shadow:0 0 0 1px var(--soft-edge)}
+@media(max-width:559px){.uv-loader-card {padding:.25rem .5rem}.uv-loader {font-size:20px}}
+/* six tool chips stay on one line beside the portrait */
+@media(min-width:560px) and (max-width:799px){.intro-tools {gap:10px}.intro-tools>span:first-child {margin-right:2px}.intro-tools>span:not(:first-child) {width:44px;height:44px}}
+
+/*
+ * From Uiverse.io by kamehame-ha - https://uiverse.io/kamehame-ha/chilly-snake-91
+ * MIT License, Copyright (c) kamehame-ha (kameHame HA)
+ * Solid coloured cards for the five pipeline stages: the one under the pointer grows, the others blur.
+ * The red, blue and green are a shade darker than the original so small white text stays readable.
+ */
+.uv-cards>li {--uv:#e11d48;align-items:center;gap:14px;padding:22px 16px 16px;text-align:center;color:#fff;background:var(--uv);border-radius:10px;transition:400ms}
+.uv-cards>li:nth-child(3n+2) {--uv:#2563eb}
+.uv-cards>li:nth-child(3n) {--uv:#15803d}
+.uv-cards h3 {align-items:center;justify-content:center}
+.uv-cards h3 svg {box-sizing:border-box;flex:none;width:56px;height:56px;padding:16px;color:var(--uv);background:#fff;border-radius:50%}
+.uv-cards ul {display:flex;flex-direction:column;align-items:center}
+.uv-cards ul .mark {box-sizing:content-box;padding:3px;background:#fff;border-radius:6px}
+.portfolio .uv-cards .used-in {color:#fff}
+.portfolio .uv-cards .link {justify-content:center;color:#fff;text-decoration-color:rgba(255,255,255,.75)}
+.uv-cards :focus-visible {outline-color:#fff}
+.uv-cards>li:focus-within {transform:scale(1.05)}
+@media(hover:hover){
+  .uv-cards>li:hover {transform:scale(1.1)}
+  .uv-cards:has(>li:hover)>li:not(:hover) {filter:blur(10px);transform:scale(.9)}
+}
+@media(max-width:1023px){
+  .uv-cards ul {flex-direction:row;justify-content:center}
+  .uv-cards h3 svg {width:48px;height:48px;padding:12px}
 }

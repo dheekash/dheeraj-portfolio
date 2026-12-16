@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { Mark } from "@/components/common/Mark";
+import { WordLoader } from "@/components/common/WordLoader";
 
 /* The tools behind the work, shown by their own logos. */
 const WORKS_WITH = ["Power BI", "Microsoft Fabric", "Snowflake", "Databricks", "Azure Data Factory", "Python"];
@@ -12,6 +13,7 @@ export function Hero() {
       <div>
         <p className="intro-location">Dheeraj Kashyap · Bengaluru, India</p>
         <h1 id="hero-title">Senior BI &amp;<br/>Analytics Engineer</h1>
+        <WordLoader />
         <p className="intro-description">I build data pipelines and Power BI dashboards, including one that cut report refresh from 4 hours to 15 minutes.</p>
         <div className="actions">
           <a className="btn btn-primary" href="/lab">Try the live dashboard <ArrowRight size={16} aria-hidden /></a>

@@ -25,7 +25,7 @@ export default function CvPage() {
       <div className="cv-tools">
         <Link href="/" className="link back">Back to the site</Link>
         <span className="actions">
-          <a href={CV_PDF} download={CV_PDF_NAME} className="btn btn-primary">Download PDF</a>
+          <a href={CV_PDF} download={CV_PDF_NAME} className="uv-pill">Download PDF</a>
           <PrintButton />
         </span>
       </div>
