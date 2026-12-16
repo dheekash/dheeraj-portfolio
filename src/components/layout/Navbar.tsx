@@ -2,10 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { Download, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { ThemeSwitch } from "@/components/common/ThemeSwitch";
 import { Logo } from "@/components/common/Logo";
-import { CV_PDF, CV_PDF_NAME } from "@/lib/site";
 
 const links = [
   { id: "about", label: "About" },
@@ -18,8 +17,8 @@ const links = [
 ];
 
 /**
- * A plain top bar that stays with the page: name, section links, the CV and
- * the theme toggle. Below 1024px the links move into a menu.
+ * A plain top bar that stays with the page: name, section links and the
+ * theme toggle. Below 1024px the links move into a menu.
  */
 export function Navbar() {
   const menuButton = useRef<HTMLButtonElement>(null);
@@ -89,7 +88,6 @@ export function Navbar() {
               {l.label}
             </a>
           ))}
-          <a href={CV_PDF} download={CV_PDF_NAME} className="nav-cv"><Download aria-hidden className="inline-icon" />Download CV</a>
         </nav>
 
         <ThemeSwitch />
@@ -111,7 +109,6 @@ export function Navbar() {
             {links.map((l) => (
               <li key={l.id}><a href={href(l.id)} aria-current={(onHome ? active : area) === l.id ? "true" : undefined} onClick={() => setOpen(false)}>{l.label}</a></li>
             ))}
-            <li><a href={CV_PDF} download={CV_PDF_NAME} onClick={() => setOpen(false)}>Download CV (PDF)</a></li>
           </ul>
         </nav>
       )}

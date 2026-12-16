@@ -1,4 +1,4 @@
-import { Clock, Download, Laptop, Mail, MapPin } from "lucide-react";
+import { Clock, Laptop, Mail, MapPin } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/common/BrandIcons";
 import { profile } from "@/data/profile";
 import { CV_PDF, CV_PDF_NAME } from "@/lib/site";
@@ -33,7 +33,7 @@ export function ContactSection() {
             <a className="link" href={profile.githubUrl} target="_blank" rel="noopener noreferrer">
               <GithubIcon />GitHub<span className="sr-only"> (opens in a new tab)</span>
             </a>
-            <a className="link" href={CV_PDF} download={CV_PDF_NAME}><Download aria-hidden className="inline-icon" />Download CV (PDF)</a>
+            <a className="uv-pill" href={CV_PDF} download={CV_PDF_NAME}>Download CV (PDF)</a>
           </p>
         </div>
         <ContactForm />

@@ -17,7 +17,8 @@ export function Technologies() {
     <section id="skills" className="sec" aria-labelledby="skills-title">
       <div className="wrap">
         <h2 id="skills-title" className="head">How I take data from source to decision</h2>
-        <ol className="flow-list">
+        {/* Coloured hover cards from Uiverse.io by kamehame-ha; credit and styles in portfolio.css */}
+        <ol className="flow-list uv-cards">
           {layers.map(({tag,line},i) => {
             const { Icon, slug, tools } = stages[i];
             const study = getStudy(slug);
