@@ -663,9 +663,9 @@
 .icon-btn:hover { border-color: var(--edge); }
 .icon-btn:active { box-shadow: var(--sunk); }
 
-.form { padding: clamp(20px, 3vw, 32px); border: 1px solid var(--soft-edge); border-radius: 28px; background: var(--card); box-shadow: var(--raise); }
-.field input, .field textarea { padding-inline: 20px; border-radius: 999px; background: var(--paper); box-shadow: var(--sunk); }
-.field textarea { padding-block: 14px; border-radius: 22px; }
+.form { padding: clamp(20px, 3vw, 32px); border: 1px solid var(--soft-edge); border-radius: 18px; background: var(--card); box-shadow: var(--raise); }
+.field input, .field textarea { padding-inline: 16px; border-radius: 12px; background: var(--paper); box-shadow: var(--sunk); }
+.field textarea { padding-block: 14px; }
 
 .ring { position: relative; display: inline-grid; place-items: center; flex: none; width: var(--ring-size, 84px); aspect-ratio: 1; border-radius: 50%; background: var(--card); border: 1px solid var(--soft-edge); box-shadow: var(--raise-sm); }
 .ring svg { position: absolute; inset: 8%; width: 84%; height: 84%; transform: rotate(-90deg); }

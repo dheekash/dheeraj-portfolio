@@ -153,14 +153,14 @@ html:has(.portfolio.home){scroll-snap-type:y proximity}
 
 /* Soft surfaces on the home page: the skills stages, project and role rows become raised cards,
    icons and contact links sit in round badges, and the tools under the hero are round chips. */
-.project-index li,.portfolio .brief-role:not(.is-break) {background:var(--card);border:1px solid var(--soft-edge);border-radius:24px;box-shadow:var(--raise)}
+.project-index li,.portfolio .brief-role:not(.is-break) {background:var(--card);border:1px solid var(--soft-edge);border-radius:18px;box-shadow:var(--raise)}
 .project-index li {padding:20px 24px;gap:12px 24px}
 .project-result {display:flex;align-items:center;gap:16px}
 .project-result strong {font-size:clamp(1.25rem,1.7vw,1.625rem)}
 .project-result p {margin-top:4px}
 .portfolio .brief {margin-top:24px}
 .portfolio .brief-role {padding:14px 24px;gap:4px 24px;align-items:center}
-.portfolio .brief-role.is-break {padding:10px 24px;border:1px dashed var(--edge);border-radius:24px}
+.portfolio .brief-role.is-break {padding:10px 24px;border:1px dashed var(--edge);border-radius:18px}
 @media(min-width:800px){.portfolio .brief-role.is-break>div {grid-column:2/-1}}
 .portfolio .contact-email a svg,.portfolio .contact-links a:not(.uv-pill) svg {box-sizing:border-box;flex:none;margin:0;border-radius:50%;background:var(--paper);box-shadow:var(--sunk)}
 .portfolio .contact-email a svg {width:44px;height:44px;padding:11px}
@@ -232,8 +232,8 @@ html:has(.portfolio.home){scroll-snap-type:y proximity}
 .case-btn {display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:240px;min-height:40px;padding:6px 12px;color:var(--accent);font-weight:500;border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);border-radius:999px}
 .case-btn svg {flex:none}
 .case-btn:hover {color:var(--card);background:var(--accent)}
-.uv-cards>li:focus-within {transform:scale(1.05)}
-@media(hover:hover){
+@media(prefers-reduced-motion:no-preference){.uv-cards>li:focus-within {transform:scale(1.05)}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
   .uv-cards>li:hover {transform:scale(1.1)}
   .uv-cards:has(>li:hover)>li:not(:hover) {filter:blur(10px);transform:scale(.9)}
 }
