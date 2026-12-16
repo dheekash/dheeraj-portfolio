@@ -9,7 +9,7 @@ export function Footer() {
   return (
     <footer className="foot">
       <div className="wrap foot-in">
-        <p>Dheeraj Kashyap, Bengaluru. Updated {updated}.</p>
+        <p>Dheeraj Kashyap, Senior BI &amp; Analytics Engineer, Bengaluru. Updated {updated}.</p>
         <nav aria-label="Footer">
           <ul>
             {["About", "Skills", "Projects", "Experience", "Certifications", "Data Lab", "Contact", "CV"].map((name,i) => (

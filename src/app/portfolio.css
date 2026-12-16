@@ -247,4 +247,15 @@ html:has(.portfolio.home){scroll-snap-type:y proximity}
 /* governance line beside "More tools"; it drops below when the list is open */
 .more-row {display:flex;flex-wrap:wrap;align-items:baseline;gap:0 32px}
 .more-row .more[open] {flex-basis:100%}
-.across {margin-top:12px;color:var(--ink-3);font-size:.875rem}
+.across {display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:16px;font-size:.875rem}
+.across p {font-weight:600}
+.across ul {display:flex;flex-wrap:wrap;gap:8px}
+.across li {padding:1px 12px;border:1px solid var(--rule);border-radius:999px;background:var(--card)}
+
+/* context under each home project, the current role's scope, and exam codes */
+.portfolio .project-index .work-summary {color:var(--ink-2);font-size:.9375rem}
+.work-meta {display:flex;flex-wrap:wrap;align-items:center;column-gap:24px}
+.portfolio .brief-company {font-size:1rem}
+.portfolio .brief-scope {margin-top:2px;color:var(--ink-3);font-size:.875rem}
+@media(min-width:800px){.portfolio .brief-role:not(.is-break) {padding-block:11px}}
+.cert-code {margin-left:8px;color:var(--ink-3);font-size:.875rem;font-weight:400;white-space:nowrap}

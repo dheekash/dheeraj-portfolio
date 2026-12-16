@@ -14,7 +14,7 @@ export function Hero() {
         <p className="intro-location">Dheeraj Kashyap · Bengaluru, India</p>
         <h1 id="hero-title">Senior BI &amp;<br/>Analytics Engineer</h1>
         <WordLoader />
-        <p className="intro-description">I build data pipelines and Power BI dashboards, including one that cut report refresh from 4 hours to 15 minutes.</p>
+        <p className="intro-description">I build data pipelines, semantic models and Power BI dashboards, including one that cut report refresh from 4 hours to 15 minutes.</p>
         <div className="actions">
           <a className="btn btn-primary" href="/lab">Try the live dashboard <ArrowRight size={16} aria-hidden /></a>
           <a className="link" href="#contact">Contact me</a>

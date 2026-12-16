@@ -55,6 +55,7 @@ export function CertificationsSection() {
                             {c.name}<span className="sr-only"> ({c.code}, issuer site, opens in a new tab)</span>
                           </a>
                         ) : c.name}
+                        {/^[A-Z]{2}-\d{3}$/.test(c.code) && <span className="cert-code" aria-hidden>{c.code}</span>}
                       </span>
                     </th>
                     <td translate="no">{c.issuer}</td>

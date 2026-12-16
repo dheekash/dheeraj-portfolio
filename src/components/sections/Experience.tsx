@@ -26,6 +26,7 @@ export function Experience() {
                     <span translate="no">{r.company}</span>
                   </p>
                 )}
+                {r.current && r.bullets[0] && <p className="brief-scope">{r.bullets[0]}</p>}
               </div>
               {r.figures[0] && (
                 <p className="brief-fig">

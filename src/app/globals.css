@@ -29,9 +29,9 @@
   /* soft surfaces: a raised card, its thin edge, and the shadows that lift or press things */
   --card: #FFFFFF;
   --soft-edge: rgba(9, 9, 11, 0.09);
-  --raise: 8px 10px 24px -8px rgba(15, 23, 42, 0.16), -6px -6px 16px rgba(255, 255, 255, 0.85);
-  --raise-sm: 4px 5px 12px -3px rgba(15, 23, 42, 0.18), -3px -3px 8px rgba(255, 255, 255, 0.9);
-  --raise-lift: 10px 14px 30px -8px rgba(15, 23, 42, 0.22), -6px -6px 16px rgba(255, 255, 255, 0.85);
+  --raise: 8px 10px 24px -8px rgba(15, 23, 42, 0.11), -6px -6px 16px rgba(255, 255, 255, 0.85);
+  --raise-sm: 4px 5px 12px -3px rgba(15, 23, 42, 0.13), -3px -3px 8px rgba(255, 255, 255, 0.9);
+  --raise-lift: 10px 14px 30px -8px rgba(15, 23, 42, 0.17), -6px -6px 16px rgba(255, 255, 255, 0.85);
   --sunk: inset 2px 3px 6px rgba(15, 23, 42, 0.1), inset -2px -2px 5px rgba(255, 255, 255, 0.9);
   --wrap: 1280px;
   --gutter: 16px;
@@ -189,7 +189,7 @@
 .foot { border-top: 1px solid var(--rule); padding-block: 36px; font-size: 0.9375rem; color: var(--ink-3); }
 .foot-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; }
 .foot ul { display: flex; flex-wrap: wrap; gap: 0 20px; }
-.foot a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink-2); text-decoration: none; }
+.foot a { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; min-height: 44px; color: var(--ink-2); text-decoration: none; }
 .foot a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 0.22em; }
 
 /* ═══ Hero ═════════════════════════════════════════════════════════════ */
