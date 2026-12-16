@@ -51,6 +51,7 @@ Note (2026-12-16): the home page was restyled after this file was written (DM Sa
 - **Added 2026-12-16 (second audit):** home project cards carry the case study’s one-line summary, with tools and role on one line under it; the current role shows its first résumé line; Microsoft certifications show their exam code; governance and delivery is a row of chips under the skill cards; card shadows are lighter.
 - **Added 2026-12-16 (third audit):** the floating download button uses the accent colour and shows “CV” under the arrow; the arrow on a home project card moves on hover; between 1024px and 1279px the five skill cards use tighter spacing and drop the button icon.
 - **Added 2026-12-16 (fourth audit):** one corner rule: cards and the form box 18px, form fields 12px, buttons and tags fully rounded. The skill-card zoom and blur are off when the visitor asks for reduced motion.
+- **Added 2026-12-16:** university logos beside each degree (`SchoolLogo.tsx`), in their own colours on a white chip (stacked above the text on phones, left off the printed CV). Files: `deakin-university.svg` from the Deakin article on English Wikipedia, `reva-university.png` from Wikimedia Commons. Both are the universities' marks.
 - **Contact:** the only full contact block and form on the site, on a wash background.
 - **Case studies:** title and facts ledger, large before and after pair, section list, architecture as a line of steps, outcome, previous and next.
 

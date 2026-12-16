@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { GraduationCap } from "lucide-react";
+import { SchoolLogo } from "@/components/common/SchoolLogo";
 import { resume } from "@/data/resume";
 import { allCredentials, flagshipCredentials } from "@/data/credentials";
 import { Mark } from "@/components/common/Mark";
@@ -74,7 +74,7 @@ export function CertificationsSection() {
             <ul>
               {resume.education.map((e) => (
                 <li key={e.degree}>
-                  <GraduationCap aria-hidden />
+                  <SchoolLogo school={e.school} />
                   <strong>{e.degree}</strong>
                   <span>{e.school}, {e.years}</span>
                 </li>

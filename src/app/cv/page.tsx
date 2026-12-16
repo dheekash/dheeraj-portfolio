@@ -4,6 +4,7 @@ import { profile } from "@/data/profile";
 import { resume } from "@/data/resume";
 import { CV_PDF, CV_PDF_NAME, SITE_URL, pageMeta } from "@/lib/site";
 import { PrintButton } from "@/components/common/PrintButton";
+import { SchoolLogo } from "@/components/common/SchoolLogo";
 
 export const metadata: Metadata = pageMeta({
   title: "CV",
@@ -110,7 +111,10 @@ export default function CvPage() {
             <h2>Education</h2>
             <ul className="cv-certs">
               {resume.education.map((e) => (
-                <li key={e.degree}><strong>{e.degree}</strong><br /><span className="cv-muted">{e.school}, {e.years}</span></li>
+                <li key={e.degree} className="cv-school">
+                  <SchoolLogo school={e.school} />
+                  <p><strong>{e.degree}</strong><br /><span className="cv-muted">{e.school}, {e.years}</span></p>
+                </li>
               ))}
             </ul>
           </section>
