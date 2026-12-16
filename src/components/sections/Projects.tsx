@@ -28,8 +28,11 @@ export function Projects() {
               <li key={slug}>
                 <div>
                   <h3><Link href={"/work/"+slug}>{study.title}</Link></h3>
-                  <p className="tool-list">{tools.filter(tool => study.stack.includes(tool)).map(tool => <Tool key={tool} name={tool} />)}</p>
-                  <p>{[study.client, study.year, study.role?.replace(/^Built at Amazon as /, "").replace(/^Built at Amplify Analytix as /, "Amplify Analytix · ").replace(/\.$/, "")].filter(Boolean).join(" · ")}</p>
+                  <p className="work-summary">{study.summary}</p>
+                  <div className="work-meta">
+                    <p className="tool-list">{tools.filter(tool => study.stack.includes(tool)).map(tool => <Tool key={tool} name={tool} />)}</p>
+                    <p>{[study.client, study.year, study.role?.replace(/^Built at Amazon as /, "").replace(/^Built at Amplify Analytix as /, "Amplify Analytix · ").replace(/\.$/, "")].filter(Boolean).join(" · ")}</p>
+                  </div>
                 </div>
                 <div className="project-result">
                   {pair && (

@@ -49,7 +49,10 @@ export function Technologies() {
             )}
           </dl>
         </details>
-        <p className="across">Governance and delivery: row- and object-level security, Git, Azure DevOps, CI/CD and UAT.</p>
+        <div className="across">
+          <p>Governance and delivery</p>
+          <ul>{["Row- and object-level security", "Git", "Azure DevOps", "CI/CD", "UAT"].map(item => <li key={item}>{item}</li>)}</ul>
+        </div>
         </div>
       </div>
     </section>
