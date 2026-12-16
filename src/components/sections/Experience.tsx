@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { GraduationCap } from "lucide-react";
 import { roles, since } from "@/data/roles";
+import { CompanyLogo } from "@/components/common/CompanyLogo";
 
 /**
  * Work history in brief, sized to one screen: one line per role with its
@@ -16,17 +16,17 @@ export function Experience() {
           {roles.map((r) => (
             <li key={r.company + r.start} className={r.isBreak ? "brief-role is-break" : r.end === "Present" ? "brief-role is-current" : "brief-role"}>
               <p className="brief-when">{r.start} to {r.end}</p>
-              <div>
-                <h3 className="brief-title">
-                  {r.isBreak && <GraduationCap aria-hidden className="inline-icon" />}
-                  {r.title}
-                </h3>
-                {!r.isBreak && (
-                  <p className="brief-company">
-                    <span translate="no">{r.company}</span>
-                  </p>
-                )}
-                {r.current && r.bullets[0] && <p className="brief-scope">{r.bullets[0]}</p>}
+              <div className="brief-main">
+                <CompanyLogo company={r.company} isBreak={r.isBreak} />
+                <div>
+                  <h3 className="brief-title">{r.title}</h3>
+                  {!r.isBreak && (
+                    <p className="brief-company">
+                      <span translate="no">{r.company}</span>
+                    </p>
+                  )}
+                  {r.current && r.bullets[0] && <p className="brief-scope">{r.bullets[0]}</p>}
+                </div>
               </div>
               {r.figures[0] && (
                 <p className="brief-fig">

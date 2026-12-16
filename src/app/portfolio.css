@@ -9,7 +9,6 @@
 .portfolio .link:active,.portfolio .text-btn:active {opacity:.8}
 .portfolio :is(.brief,.pipe,.ledger,.certs-grid) {border-color:var(--rule)}
 .portfolio .inline-icon {width:16px;height:16px;margin:0}
-.portfolio .brief-title .inline-icon {width:1em;height:1em;margin-right:.45em;vertical-align:-.12em}
 .portfolio :is(.brief,.flow-list,.profile-note,.contact-grid,.certs-grid,.project-index) {font-variant-numeric:tabular-nums}
 .intro-grid {display:grid;gap:32px;align-items:center;grid-template-columns:minmax(0,1fr) minmax(200px,26%)}
 .intro-grid img {width:100%;max-width:clamp(240px,22vw,380px);aspect-ratio:4/5;object-fit:cover;object-position:50% 18%;border-radius:12px;justify-self:end}
@@ -56,7 +55,7 @@
 .form-status {overflow-wrap:anywhere}
 .form .form-status a {overflow-wrap:anywhere;display:block;max-width:100%}
 @media(min-width:800px){
-  .portfolio .brief-role {grid-template-columns:minmax(160px,1fr) minmax(0,2fr) minmax(188px,1fr)}
+  .portfolio .brief-role {grid-template-columns:minmax(160px,1fr) minmax(0,2.6fr) minmax(188px,1fr)}
 }
 @media(max-width:1023px){
   .flow-list {grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:16px}
