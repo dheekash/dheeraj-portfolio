@@ -35,7 +35,7 @@ const shortDescription =
    System preference is the default theme; ThemeProvider keeps this in sync when the
    visitor switches. */
 export const viewport: Viewport = {
-  themeColor: "#f4f4f5",
+  themeColor: "#F4F6FA",
 };
 
 export const metadata: Metadata = {
