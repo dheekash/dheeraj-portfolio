@@ -211,20 +211,25 @@ html:has(.portfolio.home){scroll-snap-type:y proximity}
 /*
  * From Uiverse.io by kamehame-ha - https://uiverse.io/kamehame-ha/chilly-snake-91
  * MIT License, Copyright (c) kamehame-ha (kameHame HA)
- * Solid cards for the five pipeline stages, in the site's teal: the one under the pointer grows, the others blur.
+ * Cards for the five pipeline stages: the one under the pointer grows and fills with teal, the others blur.
+ * At rest they are neutral, with teal only on the icon and the link.
  */
-.uv-cards>li {--uv:#0F766E;align-items:center;gap:14px;padding:22px 16px 16px;text-align:center;color:#fff;background:var(--uv);border-radius:10px;transition:400ms}
+.uv-cards>li {--uv:#0F766E;align-items:center;gap:14px;padding:22px 16px 16px;text-align:center;color:var(--ink);background:var(--card);border:1px solid var(--soft-edge);box-shadow:var(--raise);border-radius:10px;transition:400ms}
 .dark .uv-cards>li {--uv:#115E59}
 .uv-cards h3 {align-items:center;justify-content:center}
-.uv-cards h3 svg {box-sizing:border-box;flex:none;width:56px;height:56px;padding:16px;color:var(--uv);background:#fff;border-radius:50%}
+.uv-cards h3 svg {box-sizing:border-box;flex:none;width:56px;height:56px;padding:16px;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--card));border-radius:50%;transition:400ms}
 .uv-cards ul {display:flex;flex-direction:column;align-items:center}
-.uv-cards ul .mark {box-sizing:content-box;padding:3px;background:#fff;border-radius:6px}
-.portfolio .uv-cards .used-in {color:#fff}
-.portfolio .uv-cards .link {justify-content:center;color:#fff;text-decoration-color:rgba(255,255,255,.75)}
-.uv-cards :focus-visible {outline-color:#fff}
-.uv-cards>li:focus-within {transform:scale(1.05)}
+.uv-cards ul .mark {box-sizing:content-box;padding:3px;color:#3f3f46;background:#fff;border-radius:6px}
+.portfolio .uv-cards .link {justify-content:center;color:var(--accent)}
+.uv-cards>li:focus-within {color:#fff;background:var(--uv);transform:scale(1.05)}
+.portfolio .uv-cards>li:focus-within :is(.used-in,.link) {color:#fff}
+.uv-cards>li:focus-within h3 svg {color:var(--uv);background:#fff}
+.uv-cards>li:focus-within :focus-visible {outline-color:#fff}
 @media(hover:hover){
-  .uv-cards>li:hover {transform:scale(1.1)}
+  .uv-cards>li:hover {color:#fff;background:var(--uv);transform:scale(1.1)}
+  .portfolio .uv-cards>li:hover :is(.used-in,.link) {color:#fff}
+  .uv-cards>li:hover h3 svg {color:var(--uv);background:#fff}
+  .uv-cards>li:hover :focus-visible {outline-color:#fff}
   .uv-cards:has(>li:hover)>li:not(:hover) {filter:blur(10px);transform:scale(.9)}
 }
 @media(max-width:1023px){
