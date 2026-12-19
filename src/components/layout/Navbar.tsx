@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { ThemeSwitch } from "@/components/common/ThemeSwitch";
 import { Logo } from "@/components/common/Logo";
 import { MenuIcon } from "@/components/common/MenuIcon";
+import { ReadingProgress } from "@/components/common/ReadingProgress";
 
 const links = [
   { id: "about", label: "About" },
@@ -112,6 +113,7 @@ export function Navbar() {
           </ul>
         </nav>
       )}
+      <ReadingProgress />
     </header>
   );
 }

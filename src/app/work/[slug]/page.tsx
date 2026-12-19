@@ -88,7 +88,10 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       <header className="wrap case-head">
-        <p><Link className="link back" href="/projects">All projects</Link></p>
+        <p className="case-crumb">
+          <Link className="link back" href="/projects">All projects</Link>
+          <span>Project {i + 1} of {caseStudies.length}</span>
+        </p>
         <div className="case-intro">
           <div>
             <h1 className="page-title">{s.title}</h1>
