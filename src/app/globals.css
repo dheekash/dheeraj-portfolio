@@ -189,9 +189,14 @@
 .logo-db.is-before { fill: var(--before); stroke: var(--paper); }
 
 .foot { border-top: 1px solid var(--rule); padding-block: 36px; font-size: 0.9375rem; color: var(--ink-3); }
-.foot-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; }
-.foot ul { display: flex; flex-wrap: wrap; gap: 0 20px; }
-.foot a { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; min-height: 44px; color: var(--ink-2); text-decoration: none; }
+.foot-in { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 20px 56px; }
+.foot-id { display: grid; justify-items: start; max-width: 30ch; }
+.foot-groups { display: flex; flex-wrap: wrap; gap: 20px 56px; }
+.foot-h { font-weight: 600; color: var(--ink); }
+/* Every link is a 44px target, wide as well as tall (Fitts's law); the negative margin keeps the text on the column edge. */
+.foot ul { display: flex; flex-wrap: wrap; max-width: 36rem; margin-inline: -10px; }
+.foot a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding-inline: 10px; color: var(--ink-2); text-decoration: none; }
+.foot-id a { margin-inline: -10px; }
 .foot a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 0.22em; }
 
 /* ═══ Hero ═════════════════════════════════════════════════════════════ */
@@ -769,6 +774,19 @@
 [aria-expanded="true"] > .uv-burger > span:last-child { rotate: 225deg; translate: 12px 1px; }
 
 /* Contact reads as the header's one call to action */
-.nav-links a[href$="#contact"] { min-height: 40px; min-width: 44px; justify-content: center; padding-inline: 16px; border: 1px solid var(--edge); border-radius: 999px; text-decoration: none; }
+.nav-links a[href$="#contact"] { min-height: 44px; min-width: 44px; justify-content: center; padding-inline: 16px; border: 1px solid var(--edge); border-radius: 999px; text-decoration: none; }
 .nav-links a[href$="#contact"]:hover { border-color: var(--ink); }
 .nav-links a[href$="#contact"][aria-current="true"] { border-color: var(--accent); }
+
+/* ═══ Laws of UX pass (2026-12-20) ═════════════════════════════════════ */
+/* Goal-gradient effect: how far down the page you are. Follows the scroll with no easing. */
+.read-progress { position: absolute; inset: auto 0 -1px 0; height: 3px; pointer-events: none; }
+.read-progress span { display: block; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; }
+/* Working memory: show what has been seen. Only colour can change on a visited link. */
+.proj-title a:visited, .neighbour:visited .neighbour-title { color: var(--ink-3); }
+/* Goal-gradient and Zeigarnik: where this project sits in the set */
+.case-crumb { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; }
+.case-crumb span { font-size: 0.9375rem; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+/* Peak-end rule: the ending of the contact form says what happens next */
+.form-next { color: var(--ink-2); }
+.form-done .form-title:focus { outline: none; }

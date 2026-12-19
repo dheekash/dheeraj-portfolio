@@ -13,6 +13,8 @@ const stages = [
 ];
 
 export function Technologies() {
+  const moreGroups = [...layers.map((layer,i) => ({...layer, items: layer.items.filter(t=>!stages[i].tools.includes(t))})),...alongside];
+  const moreCount = moreGroups.reduce((n, g) => n + g.items.length, 0);
   return (
     <section id="skills" className="sec" aria-labelledby="skills-title">
       <div className="wrap">
@@ -42,9 +44,9 @@ export function Technologies() {
         </ol>
         <div className="more-row">
         <details className="more">
-          <summary>More tools</summary>
+          <summary>More tools <span className="more-count">({moreCount})</span></summary>
           <dl className="ledger">
-            {[...layers.map((layer,i) => ({...layer, items: layer.items.filter(t=>!stages[i].tools.includes(t))})),...alongside].map(group =>
+            {moreGroups.map(group =>
               <div key={group.tag}><dt>{group.tag}</dt><dd className="tool-list">{group.items.map(t => <Tool key={t} name={t} />)}</dd></div>
             )}
           </dl>

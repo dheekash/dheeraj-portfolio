@@ -57,6 +57,21 @@ Note (2026-12-16): the home page was restyled after this file was written (DM Sa
 - **Contact:** the only full contact block and form on the site, on a wash background.
 - **Case studies:** title and facts ledger, large before and after pair, section list, architecture as a line of steps, outcome, previous and next.
 
+## Laws of UX (lawsofux.com, applied 2026-12-20)
+
+The site already followed most of the laws (Jakob's: conventional header, logo home, skip link; Common region: bordered cards; Pareto: three of six projects on the home page; Von Restorff: one primary button per screen; Hick's: a collapsed "More tools"). The pass added:
+
+| Law | Where |
+|---|---|
+| Goal-gradient | A 3px reading-progress line on the header, on every long page; "Project N of 6" on case studies |
+| Fitts's | Every link and button is a 44px target in both directions, including the header Contact and the footer |
+| Chunking, Miller's, Occam's | The footer's eleven loose links are two labelled groups (six and four) |
+| Peak-end, Doherty | The contact form ends with what happens next (reply within 24 hours, to the address given), a CV link and LinkedIn; focus and view move to it |
+| Zeigarnik | "More tools (26)" says how much is folded away |
+| Working memory | Visited project titles turn to the secondary text colour (the only property a visited link allows) |
+
+When adding something new, check it against these before shipping: fewer choices on screen, one emphasised action, groups no larger than about seven, feedback at once, and a clear sense of where you are and what is left.
+
 ## Icons
 
 Icons identify something: a tool (its vendor's logo, in its own colour, from `public/logos` or simple-icons; a grey line icon when there is none), a pipeline or architecture step, the area of a project, the kind of a result (green only when it got better), or a way to get in touch. `Mark` and `Tool` in `components/common/Mark.tsx` hold the tool marks. They sit beside the name, never in a coloured square or circle, never on a section heading, and never as filler. Do not use a logo for a product it is not (simple-icons' "Delta" is the airline).

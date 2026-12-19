@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { profile } from "@/data/profile";
+import { CV_PDF, CV_PDF_NAME } from "@/lib/site";
 import { Loader2, Send } from "lucide-react";
 
 type Status = "idle" | "submitting" | "success" | "error";
@@ -41,6 +42,17 @@ export function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [serverError, setServerError] = useState("");
   const [company, setCompany] = useState(""); // honeypot, hidden from people
+  const [sent, setSent] = useState({ name: "", email: "" });
+  const doneTitle = useRef<HTMLParagraphElement>(null);
+
+  /* The form is replaced by its ending, so keyboard and screen-reader users land on it,
+     and it is brought into the middle of the screen (the page is now shorter). */
+  useEffect(() => {
+    const el = doneTitle.current;
+    if (status !== "success" || !el) return;
+    el.focus({ preventScroll: true });
+    el.scrollIntoView({ block: "center" });
+  }, [status]);
 
   const set = (k: keyof typeof values) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
     setValues((v) => ({ ...v, [k]: e.target.value }));
@@ -82,6 +94,7 @@ export function ContactForm() {
         setServerError(typeof data.error === "string" ? data.error : "");
         throw new Error("Request failed");
       }
+      setSent({ name: t.name, email: t.email });
       setStatus("success");
       setValues({ name: "", email: "", message: "" });
     } catch {
@@ -100,8 +113,12 @@ export function ContactForm() {
   if (status === "success") {
     return (
       <div className="form-done" role="status">
-        <p className="form-title">Message sent</p>
-        <p>Thanks for getting in touch.</p>
+        <p className="form-title" tabIndex={-1} ref={doneTitle}>Message sent</p>
+        <p>Thanks{sent.name && <>, {sent.name.split(/\s+/)[0]}</>}. I usually reply within 24 hours, to {sent.email}.</p>
+        <p className="form-next">
+          While you wait: <a className="link" href={CV_PDF} download={CV_PDF_NAME}>download my CV</a> or{" "}
+          <a className="link" href={profile.linkedinUrl} target="_blank" rel="noopener noreferrer">connect on LinkedIn<span className="sr-only"> (opens in a new tab)</span></a>.
+        </p>
         <button type="button" className="text-btn" onClick={() => setStatus("idle")}>
           Send another message
         </button>
