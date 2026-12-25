@@ -9,6 +9,7 @@
  * the floating button steps aside while that pill is on screen, so two controls for
  * one action never compete (Von Restorff effect). An observer watches the pill; there
  * is no scroll listener. Hidden, it is out of the tab order too, and the pill is there.
+ * The hidden state is an inline style, so it travels with this component's own code.
  */
 "use client";
 
@@ -39,8 +40,12 @@ export function FloatingDownload() {
     };
   }, [pathname]);
 
+  const stepAside = covered
+    ? { opacity: 0, visibility: "hidden" as const, pointerEvents: "none" as const }
+    : undefined;
+
   return (
-    <a className="uv-dl" data-covered={covered || undefined} href={CV_PDF} download={CV_PDF_NAME} aria-label="Download CV (PDF)">
+    <a className="uv-dl" style={stepAside} data-covered={covered || undefined} href={CV_PDF} download={CV_PDF_NAME} aria-label="Download CV (PDF)">
       <svg className="uv-dl-icon" viewBox="0 0 384 512" height="1em" aria-hidden focusable="false">
         <path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z" />
       </svg>
