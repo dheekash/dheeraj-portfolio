@@ -11,7 +11,13 @@ export function Hero() {
     <section id="top" className="profile-intro" aria-labelledby="hero-title">
       <div className="wrap intro-grid">
       <div>
-        <p className="intro-location">Dheeraj Kashyap · Bengaluru, India</p>
+        {/* Availability first: it is what a recruiter scans for. The name is in the header. */}
+        <p className="intro-location">
+          <span>Open to full-time BI roles and consulting</span>
+          <span className="intro-sep" aria-hidden="true"> · </span>
+          <span className="sr-only">. </span>
+          <span className="intro-where">Bengaluru, India</span>
+        </p>
         <h1 id="hero-title">Senior BI &amp;<br/>Analytics Engineer</h1>
         <WordLoader />
         <p className="intro-description">I build data pipelines, semantic models and Power BI dashboards, including one that cut report refresh from 4 hours to 15 minutes.</p>
