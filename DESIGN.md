@@ -63,7 +63,7 @@ The site already followed most of the laws (Jakob's: conventional header, logo h
 
 | Law | Where |
 |---|---|
-| Goal-gradient | A 3px reading-progress line on the header, on every long page; "Project N of 6" on case studies |
+| Goal-gradient | A 3px reading-progress line on the header, on every long page (pure CSS, scroll-driven); "Project N of 6" on case studies |
 | Fitts's | Every link and button is a 44px target in both directions, including the header Contact and the footer |
 | Chunking, Miller's, Occam's | The footer's eleven loose links are two labelled groups (six and four) |
 | Peak-end, Doherty | The contact form ends with what happens next (reply within 24 hours, to the address given), a CV link and LinkedIn; focus and view move to it |
@@ -93,5 +93,9 @@ The résumé (`src/data/resume.ts`, matching the PDF) is the source of truth. Ex
 - The first screen shows who this is: name, role, photo and a way to make contact.
 - Add no figure, client, school or credential the owner has not supplied, including in metadata and structured data.
 - WCAG 2.2 AA in both themes, visible focus, keyboard operation, tap targets at least 24px (44px for primary controls).
-- Never add: gradients, glows, decorative grids or dots, backdrop blur, box shadows, pill shapes, radii above 3px, cards around text, icons in coloured squares, status dots, labels above headings, centred section headings, entrance or looping animation, emoji, stock or generated imagery, filler copy, or the same layout twice in a row.
+- Material: raised and sunken surfaces come from the `--raise`, `--raise-sm`, `--raise-lift` and `--sunk` tokens only (slate-tinted in light, black in dark). No glows, backdrop blur or gradient fills; the one gradient is the fade mask on the rotating hero word. Corners follow the single rule under Layout.
+- Motion: transform and opacity only, and reduced motion is respected. Nothing listens to the scroll event: scroll-linked effects use CSS scroll-driven animation (the reading-progress line, hidden where unsupported) and position tracking uses IntersectionObserver (the header's current-section link, the case-study contents). The hero word loader is the one ambient loop.
+- Type: DM Sans with its optical-size axis (`axes: ["opsz"]` in `layout.tsx`), so display sizes use the finer display cut. Headline tracking is tuned to it (hero h1 -0.022em); re-check it if the font setup changes.
+- Copy: no em or en dashes as separators (use "to", a comma or a hyphen), and no more than one middle dot on a line. Project meta reads "Client, year · role at employer".
+- Never add: decorative grids or dots, status dots, labels above headings, centred section headings, entrance animation, emoji, stock or generated imagery, filler copy, or the same layout twice in a row.
 - No dead code. When removing CSS, delete only the dead selector, then compare the page on screen before publishing.

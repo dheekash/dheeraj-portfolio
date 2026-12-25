@@ -38,7 +38,7 @@ export function Footer() {
               <li><Link href="/#contact">Contact</Link></li>
               <li><a href={profile.linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn<span className="sr-only"> (opens in a new tab)</span></a></li>
               <li><a href={profile.githubUrl} target="_blank" rel="noopener noreferrer">GitHub<span className="sr-only"> (opens in a new tab)</span></a></li>
-              <li><Link href="/cv">CV</Link></li>
+              <li><Link href="/cv">CV online</Link></li>
             </ul>
           </div>
         </nav>

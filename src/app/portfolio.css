@@ -13,7 +13,7 @@
 .intro-grid {display:grid;gap:32px;align-items:center;grid-template-columns:minmax(0,1fr) minmax(200px,26%)}
 .intro-grid img {width:100%;max-width:clamp(240px,22vw,380px);aspect-ratio:4/5;object-fit:cover;object-position:50% 18%;border-radius:12px;justify-self:end}
 .intro-location,.project-index p,.issuer-note,#message-hint {color:var(--ink-3);font-size:.875rem}
-.intro-grid h1 {font-size:clamp(2.5rem,5vw,4.75rem);line-height:1.1;letter-spacing:-.035em;font-weight:600;margin:16px 0 32px}
+.intro-grid h1 {font-size:clamp(2.5rem,5vw,4.75rem);line-height:1.1;letter-spacing:-.022em;font-weight:600;margin:16px 0 32px}
 .intro-description {max-width:54ch;font-size:clamp(1.0625rem,1.6vw,1.5rem);text-wrap:pretty}
 .intro-grid .actions {margin-top:24px;gap:16px}
 .work-heading {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
