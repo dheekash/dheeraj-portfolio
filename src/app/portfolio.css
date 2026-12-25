@@ -144,6 +144,8 @@ html:has(.portfolio.home){scroll-snap-type:y proximity}
 /* Colour on the home page: sections alternate grey and white, results in green, key numbers in teal,
    each pipeline stage in the colour of the tools it uses, and the tools' logos under the hero. */
 .intro-location{color:var(--accent);font-weight:600}
+/* On a phone the two parts sit on two clean lines instead of wrapping around the dot. */
+@media(max-width:559px){.intro-location .intro-where{display:block}.intro-location .intro-sep{display:none}}
 .project-result strong{color:var(--good)}
 .portfolio .brief-fig strong{color:var(--accent)}
 .intro-tools{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:36px;color:var(--ink-3);font-size:.875rem}
