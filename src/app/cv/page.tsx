@@ -71,7 +71,7 @@ export default function CvPage() {
             <div key={r.title + r.start} className="cv-role-block">
               <div className="cv-row">
                 <h3>{r.title}</h3>
-                <p className="cv-when">{r.start} – {r.end}</p>
+                <p className="cv-when">{r.start} to {r.end}</p>
               </div>
               <p className="cv-org">{r.company}, {r.where}</p>
               <ul className="cv-bullets">

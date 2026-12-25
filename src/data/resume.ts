@@ -45,7 +45,7 @@ export const resume = {
       ],
     },
     {
-      title: "Business Analyst – BI & Analytics Delivery",
+      title: "Business Analyst - BI & Analytics Delivery",
       company: "Amplify Analytix",
       where: "Bengaluru",
       start: "Jan 2025",
@@ -68,7 +68,7 @@ export const resume = {
       ],
     },
     {
-      title: "Investigation Specialist – Analytics",
+      title: "Investigation Specialist - Analytics",
       company: "Amazon",
       where: "Bengaluru",
       start: "Mar 2020",

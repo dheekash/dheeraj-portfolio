@@ -11,6 +11,17 @@ const featured = [
   { slug: "manufacturing-analytics-suite", tools: ["Azure Data Factory", "Snowflake", "dbt", "Power BI"], label: "Time per report refresh" },
 ];
 
+/* Where and when, then what the role was: one separator on the line, the rest read as phrases.
+   "Built at Amplify Analytix as Business Analyst" becomes "Business Analyst at Amplify Analytix";
+   when the client is the employer, the role stands alone. */
+function meta(study: NonNullable<ReturnType<typeof getStudy>>) {
+  const where = [study.client, study.year].filter(Boolean).join(", ");
+  const role = study.role?.replace(/\.$/, "");
+  const built = role?.match(/^Built at (.+?) as (.+)$/);
+  const mine = built ? (built[1] === study.client ? built[2] : `${built[2]} at ${built[1]}`) : role;
+  return [where, mine].filter(Boolean).join(" · ");
+}
+
 export function Projects() {
   return (
     <section id="work" className="sec selected-work" aria-labelledby="work-title">
@@ -31,7 +42,7 @@ export function Projects() {
                   <p className="work-summary">{study.summary}</p>
                   <div className="work-meta">
                     <p className="tool-list">{tools.filter(tool => study.stack.includes(tool)).map(tool => <Tool key={tool} name={tool} />)}</p>
-                    <p>{[study.client, study.year, study.role?.replace(/^Built at Amazon as /, "").replace(/^Built at Amplify Analytix as /, "Amplify Analytix · ").replace(/\.$/, "")].filter(Boolean).join(" · ")}</p>
+                    <p>{meta(study)}</p>
                   </div>
                 </div>
                 <div className="project-result">

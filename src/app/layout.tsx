@@ -20,6 +20,7 @@ import "./globals.css";
 
 const sans = DM_Sans({
   subsets: ["latin"],
+  axes: ["opsz"],
   variable: "--font-dm",
   display: "swap",
 });

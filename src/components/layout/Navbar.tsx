@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import { ThemeSwitch } from "@/components/common/ThemeSwitch";
 import { Logo } from "@/components/common/Logo";
 import { MenuIcon } from "@/components/common/MenuIcon";
-import { ReadingProgress } from "@/components/common/ReadingProgress";
 
 const links = [
   { id: "about", label: "About" },
@@ -33,31 +32,38 @@ export function Navbar() {
       ? pathname.slice(1)
       : "";
 
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [pathname]);
-
+  /* The section being read is the last one whose top has passed the line just under the bar.
+     An observer watches a one-pixel band at that line, so it speaks only when a section
+     crosses it; no scroll listener. The footer coming fully into view means the page has
+     bottomed out, which counts as Contact. */
   useEffect(() => {
     if (!onHome) return;
     const sections = links.filter(l => l.id !== "lab").map(l => document.getElementById(l.id));
+    const watched = [document.getElementById("top"), ...sections].filter((el): el is HTMLElement => !!el);
+    const foot = document.querySelector<HTMLElement>(".foot");
     const mark = () => {
       const current = sections.filter(el => el && el.getBoundingClientRect().top <= 100).pop();
       setActive(window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2
         ? "contact" : current?.id ?? "");
     };
-    mark();
-    window.addEventListener("scroll", mark, { passive: true });
-    window.addEventListener("resize", mark);
+    let band: IntersectionObserver | undefined;
+    const observe = () => {
+      band?.disconnect();
+      band = new IntersectionObserver(mark, { rootMargin: `-100px 0px ${100 - window.innerHeight}px 0px`, threshold: [0, 1] });
+      watched.forEach(el => band!.observe(el));
+      mark();
+    };
+    const bottom = new IntersectionObserver(mark, { threshold: [1] });
+    if (foot) bottom.observe(foot);
+    observe();
+    window.addEventListener("resize", observe);
     return () => {
-      window.removeEventListener("scroll", mark);
-      window.removeEventListener("resize", mark);
+      band?.disconnect();
+      bottom.disconnect();
+      window.removeEventListener("resize", observe);
     };
   }, [onHome]);
 
@@ -76,7 +82,7 @@ export function Navbar() {
   }, [open]);
 
   return (
-    <header className={scrolled || open ? "nav is-scrolled" : "nav"}>
+    <header className="nav">
       <div className="wrap nav-in">
         <a href={onHome ? "#top" : "/"} className="brand">
           <Logo size={26} />
@@ -113,7 +119,8 @@ export function Navbar() {
           </ul>
         </nav>
       )}
-      <ReadingProgress />
+      {/* How far down the page you are (Goal-gradient effect); filled by a scroll-driven animation in the CSS */}
+      <div className="read-progress" aria-hidden="true"><span /></div>
     </header>
   );
 }
