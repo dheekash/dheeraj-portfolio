@@ -195,7 +195,9 @@ html:has(.portfolio.home){scroll-snap-type:y proximity}
 .intro-grid h1:has(+.uv-loader-card) {margin-bottom:8px}
 .uv-loader {display:flex;box-sizing:content-box;height:40px;padding:10px 0;font-size:25px;font-weight:500;line-height:40px;color:var(--ink-3)}
 .uv-words {overflow:hidden;mask-image:linear-gradient(transparent 10%,#000 30%,#000 70%,transparent 90%)}
-.uv-word {display:block;height:100%;padding-left:6px;white-space:nowrap;color:var(--accent);animation:uv-words 4s infinite}
+.uv-word {display:block;height:100%;padding-left:6px;white-space:nowrap;color:var(--accent)}
+/* Reduced motion: the first word stays put, no loop. */
+@media(prefers-reduced-motion:no-preference){.uv-word {animation:uv-words 4s infinite}}
 @keyframes uv-words {
   10% {transform:translateY(-102%)} 25% {transform:translateY(-100%)}
   35% {transform:translateY(-202%)} 50% {transform:translateY(-200%)}
