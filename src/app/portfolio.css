@@ -100,19 +100,17 @@
 .dashboard-dk,.pipeline-dk {padding:22px;border-radius:12px;background:var(--wash);border:0}
 .pipeline-dk p {margin:12px 0 24px;color:var(--ink-2)}
 .dashboard-dk dl div {display:flex;flex-direction:column-reverse}
-#lab.sec {--paper:#0B1120;--ink:#F8FAFC;--ink-2:#E2E8F0;--wash:#111827;--accent:#fff;--rule:#1E293B;--edge:#64748B;color-scheme:dark;background:var(--paper);color:var(--ink)}
+#lab.sec {--paper:#0B1120;--ink:#F8FAFC;--ink-2:#E2E8F0;--ink-3:#94A3B8;--wash:#111827;--accent:#fff;--rule:#1E293B;--edge:#64748B;color-scheme:dark;background:var(--paper);color:var(--ink)}
 #lab .eyeline {margin-bottom:12px;color:#d4d4d8;font-size:.875rem}
 .lab-layout {grid-template-columns:1.45fr 1fr}
 
 .dashboard-dk {color:var(--ink);min-width:0}
-.lab-row,.dashboard-dk dl,.bars-dk {display:flex;align-items:center;justify-content:space-between;gap:8px}
+.lab-row,.dashboard-dk dl {display:flex;align-items:center;justify-content:space-between;gap:8px}
 .dashboard-dk select {border:1px solid var(--edge);background:var(--paper);border-radius:7px;padding:8px 12px;cursor:pointer}
-.dashboard-dk p,.dashboard-dk dt,.bars-dk span {font-size:.85rem;color:var(--ink-2)}
+.dashboard-dk p,.dashboard-dk dt {font-size:.85rem;color:var(--ink-2)}
 .dashboard-dk dl {margin-top:24px}
 .dashboard-dk dd {font-size:clamp(1.2rem,2vw,2rem);font-weight:600}
-.bars-dk {margin:76px 0 20px;font-size:.82rem}
-.bars-dk div {height:140px;display:flex;flex-direction:column-reverse;align-items:center;gap:5px;flex:1}
-.bars-dk i {background:var(--ink-2);width:78%;max-height:100%;flex-shrink:0;border-radius:5px 5px 0 0}
+.lab-chart {height:240px;margin:28px 0 20px;font-size:.82rem}
 .dashboard-dk details {border-top:1px solid var(--rule);padding-top:14px;font-size:.88rem}
 .dashboard-dk summary {color:var(--ink)}
 .dashboard-dk code {overflow-wrap:anywhere}
@@ -128,7 +126,7 @@
 
 @media(max-width:740px){
   .dashboard-dk,.pipeline-dk {padding:16px}
-  .bars-dk {gap:3px;font-size:.75rem}
+  .lab-chart {height:210px;font-size:.75rem}
   .stages-dk button {padding:10px;gap:6px;min-height:46px}
 }
 @media(max-width:390px){.stages-dk {grid-template-columns:1fr}}

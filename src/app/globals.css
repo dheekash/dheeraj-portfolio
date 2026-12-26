@@ -3,6 +3,14 @@
 @theme inline {
   --font-sans: var(--font-dm), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-dm), sans-serif;
+  /* Names the EvilCharts components use, mapped onto this site's own tokens so the
+     charts follow the light and dark theme without a second colour system. */
+  --color-background: var(--wash);
+  --color-foreground: var(--ink);
+  --color-muted: var(--rule);
+  --color-muted-foreground: var(--ink-3);
+  --color-border: var(--rule);
+  --color-primary: var(--accent);
 }
 
 /* Neutral surfaces shared by the portfolio and case studies. */
