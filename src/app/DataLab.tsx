@@ -1,7 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import dynamic from "next/dynamic";
 import { getStudy } from "@/data/work";
+import { CountUp } from "@/components/common/CountUp";
+
+/* The chart is the heavy part of this page. It loads after the figures and the pipeline
+   are already usable; its box has a fixed height, so nothing shifts when it arrives. */
+const LabChart = dynamic(() => import("./LabChart").then((m) => m.LabChart), { ssr: false });
 
 const lines = [
   [820, 910, 850, 940, 980, 920, 970],
@@ -17,6 +23,9 @@ export function DataLab() {
   const values = lines[line];
   const total = values.reduce((sum, n) => sum+n, 0);
   const peak = Math.max(...values);
+  const data = days.map((day, i) => ({ day, units: values[i] }));
+  const used = total/70;
+  const summary = `Line ${line+1}: ${total.toLocaleString("en-US")} units, ${used.toFixed(1)}% of capacity, peak day ${days[values.indexOf(peak)]}`;
   return (
     <section id="lab" className="sec" aria-labelledby="lab-heading">
       <div className="wrap">
@@ -31,13 +40,15 @@ export function DataLab() {
               </select>
             </div>
             <p>Sample data · 1,000 units of daily capacity per line</p>
-            <dl aria-live="polite">
-              <div><dt>Units</dt><dd>{total.toLocaleString("en-US")}</dd></div>
-              <div><dt>Capacity used</dt><dd>{(total/70).toFixed(1)}%</dd></div>
+            {/* The figures count up silently; this line is what a screen reader announces. */}
+            <p className="sr-only" aria-live="polite">{summary}</p>
+            <dl>
+              <div><dt>Units</dt><dd><CountUp value={total}/></dd></div>
+              <div><dt>Capacity used</dt><dd><CountUp value={used} decimals={1} suffix="%"/></dd></div>
               <div><dt>Peak day</dt><dd>{days[values.indexOf(peak)]}</dd></div>
             </dl>
-            <div className="bars-dk">
-              {values.map((v,i)=><div key={i}><span>{days[i]}</span><i style={{height:v/10+"%"}}/><b>{v}</b></div>)}
+            <div className="lab-chart" role="img" aria-label={`Daily output, line ${line+1}: ${days.map((d,i)=>`${d} ${values[i]}`).join(", ")} units`}>
+              <LabChart key={line} data={data} />
             </div>
             <details><summary>How capacity is calculated</summary>
               <p>Weekly output divided by the available capacity of 7,000 units. The equivalent DAX measure for one selected line and week is</p>
