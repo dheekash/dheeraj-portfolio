@@ -674,8 +674,9 @@ const CustomBar = (props: CustomBarProps) => {
 
   return (
     <g style={cursorStyle} onClick={onClick}>
-      {/* Full-height invisible rect keeps the whole column hoverable/clickable */}
-      <Rectangle {...props} fill="transparent" />
+      {/* Full-height invisible rect keeps the whole column hoverable/clickable. Only its box is
+          passed on: spreading every prop put the Bar's shared gradient id on each rect (duplicate ids). */}
+      <Rectangle x={x} y={y} width={width} height={height} fill="transparent" />
       {/* The painted bar grows in from its baseline; the hit rect above stays put */}
       {grow ? (
         <motion.g

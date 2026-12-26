@@ -32,7 +32,7 @@ export function Hero() {
           ))}
         </p>
       </div>
-      <Image src="/images/portrait.webp" alt="Portrait of Dheeraj Kashyap" width={1000} height={1340} sizes="(max-width: 740px) 120px, 300px" priority />
+      <Image src="/images/portrait.webp" alt="Portrait of Dheeraj Kashyap" width={1000} height={1340} sizes="(max-width: 559px) 120px, (max-width: 1023px) 240px, clamp(240px, 22vw, 380px)" priority />
       </div>
     </section>
   );
