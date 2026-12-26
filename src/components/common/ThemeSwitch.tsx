@@ -4,7 +4,8 @@ import { Moon, Sun } from "lucide-react";
 import { useTheme } from "@/components/providers/ThemeProvider";
 
 /**
- * Light/dark toggle: a moon when the page is light, a sun when it is dark.
+ * Light/dark toggle: a moon when the page is light, a sun when it is dark. The two icons
+ * swap in CSS (".t-icon-swap" in globals.css), keyed on the page theme class.
  * A real switch for assistive tech (role="switch", aria-checked = dark).
  */
 export function ThemeSwitch() {
@@ -20,7 +21,10 @@ export function ThemeSwitch() {
       className="icon-btn"
       onClick={toggle}
     >
-      {dark ? <Sun size={18} strokeWidth={1.8} aria-hidden /> : <Moon size={18} strokeWidth={1.8} aria-hidden />}
+      <span className="t-icon-swap" aria-hidden="true">
+        <span className="t-icon" data-icon="moon"><Moon size={18} strokeWidth={1.8} /></span>
+        <span className="t-icon" data-icon="sun"><Sun size={18} strokeWidth={1.8} /></span>
+      </span>
     </button>
   );
 }

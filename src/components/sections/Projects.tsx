@@ -2,6 +2,8 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Tool } from "@/components/common/Mark";
 import { Ring } from "@/components/common/Ring";
+import { PopOnView } from "@/components/common/PopOnView";
+import { PopText } from "@/components/common/PopText";
 import { compare } from "@/lib/results";
 import { caseStudies, getStudy } from "@/data/work";
 
@@ -45,15 +47,15 @@ export function Projects() {
                     <p>{meta(study)}</p>
                   </div>
                 </div>
-                <div className="project-result">
+                <PopOnView className="project-result">
                   {pair && (
                     <Ring percent={pair.cut} size={88} decorative>
-                      <span className="ring-num">{pair.cut}%{pair.atLeast && "+"}</span>
+                      <span className="ring-num"><PopText text={`${pair.cut}%${pair.atLeast ? "+" : ""}`} /></span>
                       <span className="ring-cap">lower</span>
                     </Ring>
                   )}
-                  <div><strong>{study.impact[0].value}</strong><p>{label}</p></div>
-                </div>
+                  <div><strong><PopText text={study.impact[0].value} /></strong><p>{label}</p></div>
+                </PopOnView>
                 <ArrowRight aria-hidden size={20} />
                 {demo && <Link className="link demo-link" href="/lab">Live demo <ArrowRight aria-hidden size={16}/><span className="sr-only"> with sample manufacturing data</span></Link>}
               </li>

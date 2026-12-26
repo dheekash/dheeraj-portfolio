@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { profile } from "@/data/profile";
 import { CV_PDF, CV_PDF_NAME } from "@/lib/site";
-import { Loader2, Send } from "lucide-react";
+import { Check, Loader2, Send } from "lucide-react";
 
 type Status = "idle" | "submitting" | "success" | "error";
 type Errors = { name?: string; email?: string; message?: string };
@@ -113,7 +113,10 @@ export function ContactForm() {
   if (status === "success") {
     return (
       <div className="form-done" role="status">
-        <p className="form-title" tabIndex={-1} ref={doneTitle}>Message sent</p>
+        <p className="form-title" tabIndex={-1} ref={doneTitle}>
+          <span className="t-success-check" data-state="in" aria-hidden="true"><Check size={20} strokeWidth={2.5} /></span>
+          Message sent
+        </p>
         <p>Thanks{sent.name && <>, {sent.name.split(/\s+/)[0]}</>}. I usually reply within 24 hours, to {sent.email}.</p>
         <p className="form-next">
           While you wait: <a className="link" href={CV_PDF} download={CV_PDF_NAME}>download my CV</a> or{" "}
@@ -184,10 +187,18 @@ export function ContactForm() {
       </p>
 
       <div className="form-actions">
-        <button type="submit" className="btn btn-primary" disabled={status === "submitting"} aria-busy={status === "submitting"}>
-          {status === "submitting" ? <Loader2 size={16} className="animate-spin" aria-hidden /> : <Send size={16} aria-hidden />}
-          {status === "submitting" ? "Sending..." : "Send message"}
+        {/* Button loading, from Transitions.dev: the label holds the width, a spinner fades in over it. */}
+        <button
+          type="submit"
+          className="btn btn-primary t-loading-btn"
+          data-state={status === "submitting" ? "loading" : "idle"}
+          disabled={status === "submitting"}
+          aria-busy={status === "submitting"}
+        >
+          <span className="t-loading-btn-label"><Send size={16} aria-hidden />Send message</span>
+          <span className="t-loading-btn-icon t-loading-btn-spin" aria-hidden="true"><Loader2 size={16} /></span>
         </button>
+        <span className="sr-only" role="status">{status === "submitting" ? "Sending your message" : ""}</span>
       </div>
     </form>
   );
