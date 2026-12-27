@@ -4,6 +4,7 @@ import { Tool } from "@/components/common/Mark";
 import { Ring } from "@/components/common/Ring";
 import { PopOnView } from "@/components/common/PopOnView";
 import { PopText } from "@/components/common/PopText";
+import { SwipeList } from "@/components/common/SwipeList";
 import { compare } from "@/lib/results";
 import { caseStudies, getStudy } from "@/data/work";
 
@@ -32,7 +33,7 @@ export function Projects() {
           <h2 className="head" id="work-title">Selected projects</h2>
           <Link className="link" href="/projects">All {caseStudies.length} projects <ArrowRight aria-hidden size={16}/></Link>
         </div>
-        <ul className="project-index">
+        <SwipeList className="project-index" noun="Project">
           {featured.map(({slug,tools,label}) => {
             const study = getStudy(slug)!;
             const demo = slug === "manufacturing-analytics-suite";
@@ -61,7 +62,7 @@ export function Projects() {
               </li>
             );
           })}
-        </ul>
+        </SwipeList>
       </div>
     </section>
   );
