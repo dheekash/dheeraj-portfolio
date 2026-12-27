@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { roles, since } from "@/data/roles";
 import { CompanyLogo } from "@/components/common/CompanyLogo";
+import { RoleRow } from "@/components/sections/RoleRow";
 
 /**
  * Work history in brief, sized to one screen: one line per role with its
- * first headline figure. The experience page has every result.
+ * first headline figure. The experience page has every result. On phones the
+ * rows fold to a line each and the figure opens with a tap (see RoleRow).
  */
 export function Experience() {
   return (
@@ -13,8 +15,15 @@ export function Experience() {
         <h2 id="experience-title" className="head">Where I&rsquo;ve worked since {since}</h2>
 
         <ol className="brief" aria-label="Roles, newest first">
-          {roles.map((r) => (
-            <li key={r.company + r.start} className={r.isBreak ? "brief-role is-break" : r.end === "Present" ? "brief-role is-current" : "brief-role"}>
+          {roles.map((r, i) => (
+            <RoleRow
+              key={r.company + r.start}
+              className={r.isBreak ? "brief-role is-break" : r.end === "Present" ? "brief-role is-current" : "brief-role"}
+              foldable={!r.isBreak && !!r.figures[0]}
+              startOpen={r.current}
+              name={r.title}
+              controls={`role-${i}-result`}
+            >
               <p className="brief-when">{r.start} to {r.end}</p>
               <div className="brief-main">
                 <CompanyLogo company={r.company} isBreak={r.isBreak} />
@@ -29,11 +38,11 @@ export function Experience() {
                 </div>
               </div>
               {r.figures[0] && (
-                <p className="brief-fig">
+                <p className="brief-fig" id={`role-${i}-result`}>
                   <strong>{r.figures[0].value}</strong> <span>{r.figures[0].label}</span>
                 </p>
               )}
-            </li>
+            </RoleRow>
           ))}
         </ol>
 

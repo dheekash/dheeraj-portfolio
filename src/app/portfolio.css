@@ -279,3 +279,38 @@ html:has(.portfolio.home){scroll-snap-type:y proximity}
 /* Zeigarnik effect: the folded tools say how many there are; visited projects read as seen. */
 .more-count {font-weight:400;color:var(--ink-3);font-variant-numeric:tabular-nums}
 .project-index h3 a:visited {color:var(--ink-3)}
+
+/* Phones (under 560px). The project cards scroll sideways one at a time with the next one peeking,
+   and the earlier roles fold to logo, dates, title and company with the result a tap away. Tablets
+   and the app's side pane keep both lists stacked, as the 560px note above says. */
+.swipe-count,.brief-toggle {display:none}
+@media(max-width:559px){
+  .project-index {grid-auto-flow:column;grid-auto-columns:min(84vw,21rem);grid-template-columns:none;gap:12px;margin:16px calc(-1*var(--gutter)) 0;padding:16px var(--gutter);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter)}
+  .project-index li {display:flex;flex-direction:column;scroll-snap-align:start}
+  .project-index .demo-link {order:1;align-self:flex-start}
+  .project-index .project-result {order:2;margin-top:auto}
+  .swipe-count {display:block;color:var(--ink-3);font-size:.875rem;font-variant-numeric:tabular-nums}
+
+  /* logo and dates share a line; the title, company and scope take the full width, with the button beside the title */
+  .portfolio .brief-role[data-fold] {position:relative;grid-template-columns:auto minmax(0,1fr) 40px;gap:6px 14px;align-items:center}
+  .brief-role[data-fold] .brief-main {display:contents}
+  .brief-role[data-fold] .company-logo {grid-column:1;grid-row:1;height:32px}
+  .brief-role[data-fold] .company-logo .mk {height:32px;max-width:112px}
+  .brief-role[data-fold] .brief-when {grid-column:2/-1;grid-row:1}
+  .brief-role[data-fold] .brief-main>div {grid-column:1/-1;grid-row:2}
+  .brief-role[data-fold] .brief-title {padding-right:54px}
+  .brief-role[data-fold] .brief-fig {grid-column:1/-1;margin-top:4px;padding-top:10px;border-top:1px solid var(--rule)}
+  .brief-role[data-fold="shut"] :is(.brief-fig,.brief-scope) {display:none}
+  /* the round button is only what you see; its ::after makes the whole card the tap target */
+  .portfolio .brief-toggle {display:inline-flex;grid-column:3;grid-row:2;align-self:start;justify-self:end;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border:1px solid var(--edge);border-radius:50%;background:var(--card);box-shadow:var(--raise-sm);color:var(--ink);cursor:pointer}
+  .brief-toggle::after {position:absolute;inset:0;border-radius:18px;content:""}
+  .brief-toggle:focus-visible {outline:none}
+  .brief-toggle:focus-visible::after {outline:2px solid var(--ink);outline-offset:2px}
+  .brief-role[data-fold="open"] .brief-toggle svg {transform:rotate(45deg)}
+}
+@media(max-width:559px) and (prefers-reduced-motion:no-preference){.brief-toggle svg {transition:transform .18s}}
+/* without script the toggle cannot work, so every result stays showing */
+@media(max-width:559px) and (scripting:none){
+  .brief-role[data-fold] :is(.brief-fig,.brief-scope) {display:revert}
+  .portfolio .brief-toggle {display:none}
+}
