@@ -1,8 +1,8 @@
 /**
  * The résumé, as written in Dheeraj_Kashyap_Resume.pdf. Used only by the
  * printable /cv page; the home page keeps its own data. Copy is kept as in
- * the résumé, with spacing and punctuation tidied. The phone number is left
- * out on purpose: the page is public.
+ * the résumé, with spacing and punctuation tidied. The phone number, client
+ * counts and client revenue figures are left out on purpose: the page is public.
  */
 
 export type ResumeRole = {
@@ -36,12 +36,12 @@ export const resume = {
       start: "Aug 2026",
       end: "Present",
       bullets: [
-        "Deliver Power BI and Microsoft Fabric solutions for 7 active client engagements across North America, Europe, and APAC.",
+        "Deliver Power BI and Microsoft Fabric solutions for active client engagements across North America, Europe, and APAC.",
         "Develop 12 Microsoft Fabric semantic models (6 in production, 6 in UAT/staging) and deploy 8 medallion lakehouse pipelines across bronze, silver, and gold layers.",
-        "Run 18 requirements workshops with 42 stakeholders across 7 clients.",
-        "Apply DAX standards and row-level security across 9 client workspaces in 4 regions for consistent, governed reporting.",
+        "Run 18 requirements workshops with client stakeholders.",
+        "Apply DAX standards and row-level security across client workspaces in 4 regions for consistent, governed reporting.",
         "Ship 7 production Power BI dashboards (Fatigue Management, Override Usage Summary, Real-Time Head Count Monitoring, Audit, Procurement, Controller & Reader) covering compliance, vendor, and incident tracking.",
-        "Deliver a Denied Access report using incremental refresh to track access-control exceptions in near real time, and manage work items in Azure DevOps across all 7 engagements.",
+        "Deliver a Denied Access report using incremental refresh to track access-control exceptions in near real time, and manage work items in Azure DevOps across all engagements.",
       ],
     },
     {
@@ -54,7 +54,7 @@ export const resume = {
         "Improved pipeline throughput by 25% and lowered compute costs by 15% against pre-migration baselines by implementing Microsoft Fabric medallion architecture, OneLake, Dataflows Gen2, partitioning, and incremental refresh.",
         "Saved 15+ hours of weekly manual reporting for client finance teams by building Power BI semantic models with 100+ DAX measures and automated variance commentary across 15 markets.",
         "Cut dashboard build time by 40% by standardizing SQLMesh transformation logic across finance, supply chain, and retail, with row- and object-level security enforced in all 15 markets.",
-        "Led requirements gathering, solution design, and UAT sign-off for 4 enterprise accounts across 15 country markets through stakeholder workshops and Agile ceremonies.",
+        "Led requirements gathering, solution design, and UAT sign-off for enterprise accounts across 15 country markets through stakeholder workshops and Agile ceremonies.",
       ],
     },
     {
@@ -112,7 +112,7 @@ export const resume = {
       client: "Stanley Black & Decker (Amplify Analytix client)",
       year: "2026",
       tech: "Snowflake, Power BI, DAX, IBCS",
-      impact: "Identified $500K+ in revenue opportunities; unified 10M+ records across 10 markets; condensed executive reporting preparation time by 60%.",
+      impact: "Unified 10M+ records across 10 markets; condensed executive reporting preparation time by 60%.",
     },
   ],
 
